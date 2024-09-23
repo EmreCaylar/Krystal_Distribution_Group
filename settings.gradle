@@ -1,4 +1,4 @@
-rootProject.name = 'template'
+rootProject.name = 'backend'
 
 include 'application'
 include 'common'
