@@ -1,4 +1,52 @@
 package be.kdg.prog6.landside.adapters.out.db;
 
-public record TruckJPAEntity() {
+import jakarta.persistence.Column;
+import jakarta.persistence.Entity;
+import jakarta.persistence.Id;
+import jakarta.persistence.Table;
+
+@Entity
+@Table(schema="app_db", name = "truck")
+public class TruckJPAEntity {
+
+    @Id
+    @Column(name = "licensePlate", updatable = false, nullable = false)
+    String licensePlate;
+
+    float grossWeight;
+    float netWeight;
+
+    public TruckJPAEntity(String licensePlate, float grossWeight, float netWeight) {
+        this.licensePlate = licensePlate;
+        this.grossWeight = grossWeight;
+        this.netWeight = netWeight;
+    }
+
+    public TruckJPAEntity() {
+
+    }
+
+    public String getLicensePlate() {
+        return licensePlate;
+    }
+
+    public void setLicensePlate(String licensePlate) {
+        this.licensePlate = licensePlate;
+    }
+
+    public float getGrossWeight() {
+        return grossWeight;
+    }
+
+    public void setGrossWeight(float grossWeight) {
+        this.grossWeight = grossWeight;
+    }
+
+    public float getNetWeight() {
+        return netWeight;
+    }
+
+    public void setNetWeight(float netWeight) {
+        this.netWeight = netWeight;
+    }
 }

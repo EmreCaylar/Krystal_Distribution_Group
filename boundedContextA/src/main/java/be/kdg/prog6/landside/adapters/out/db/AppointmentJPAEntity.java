@@ -1,5 +1,6 @@
 package be.kdg.prog6.landside.adapters.out.db;
 
+import be.kdg.prog6.landside.domain.Truck;
 import jakarta.persistence.*;
 import org.hibernate.annotations.GenericGenerator;
 
@@ -16,13 +17,18 @@ public class AppointmentJPAEntity {
             strategy = "org.hibernate.id.UUIDGenerator"
     )
     @Column(name = "appointment", updatable = false, nullable = false)
-    UUID appointment;
-    LocalDateTime dateTime;
+    private UUID appointment;
+    private LocalDateTime dateTime;
+
+    @ManyToOne
+    @JoinColumn(name = "truckLicensePLate", nullable = false)
+    private TruckJPAEntity truck;
 
 
-    public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime) {
+    public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime, TruckJPAEntity truck) {
         this.appointment = appointment;
         this.dateTime = dateTime;
+        this.truck = truck;
     }
 
     public AppointmentJPAEntity() {

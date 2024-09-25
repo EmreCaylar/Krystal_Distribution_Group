@@ -1,10 +1,11 @@
 package be.kdg.prog6.landside.ports.in;
 
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
+import be.kdg.prog6.landside.domain.Truck;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public interface MakeAppointmentUseCase {
- DeliveryAppointment createAppointment(LocalDateTime dateTime);
+ DeliveryAppointment createAppointment(LocalDateTime dateTime, Truck truck);
 }
