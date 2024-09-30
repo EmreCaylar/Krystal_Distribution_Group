@@ -1,14 +1,12 @@
 package be.kdg.prog6.boundedcontextB.adapters.out.db;
 
-import jakarta.persistence.Column;
-import jakarta.persistence.Entity;
-import jakarta.persistence.GeneratedValue;
-import jakarta.persistence.Id;
+import jakarta.persistence.*;
 import org.hibernate.annotations.GenericGenerator;
 
 import java.util.UUID;
 
 @Entity
+@Table(catalog = "warehousing", name = "warehouse")
 public class WarehouseJPAEntity {
 
     @Id
@@ -17,9 +15,34 @@ public class WarehouseJPAEntity {
             name = "UUID",
             strategy = "org.hibernate.id.UUIDGenerator"
     )
-    @Column(name = "appointment", updatable = false, nullable = false)
+    @Column(name = "warehouse", updatable = false, nullable = false)
     private UUID warehouseUUID;
 
-    private
+    private String name;
 
+
+    public WarehouseJPAEntity(UUID warehouseUUID, String name) {
+        this.warehouseUUID = warehouseUUID;
+        this.name = name;
+    }
+
+    public WarehouseJPAEntity() {
+
+    }
+
+    public UUID getWarehouseUUID() {
+        return warehouseUUID;
+    }
+
+    public void setWarehouseUUID(UUID warehouseUUID) {
+        this.warehouseUUID = warehouseUUID;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
 }

@@ -1,0 +1,14 @@
+### GET request to example server
+GET https://examples.http-client.intellij.net/get
+    ?generated-in=IntelliJ IDEA
+
+### Create an Appointment
+POST http://localhost:8080/appointment/date/2024-09-30T10:00:00/license/ABC123
+Content-Type: application/json
+
+{
+  "additionalField1": "value1",
+  "additionalField2": "value2"
+}
+
+

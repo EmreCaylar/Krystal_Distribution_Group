@@ -1,5 +1,6 @@
 package be.kdg.prog6.boundedcontextB.adapters.in;
 
+import be.kdg.prog6.boundedcontextB.domain.Warehouse;
 import be.kdg.prog6.boundedcontextB.ports.in.IncomingShipmentCommand;
 import be.kdg.prog6.boundedcontextB.ports.in.ReceiveShipmentUseCase;
 import org.slf4j.Logger;
@@ -26,7 +27,7 @@ public class BRestController {
 
     @PostMapping("/receiveShipment/amount/{amount}")
     public void receiveShipment(@PathVariable int amount){
-        receiveShipmentUseCase.receiveShipment(new IncomingShipmentCommand(amount, ));
+        receiveShipmentUseCase.receiveShipment(new IncomingShipmentCommand(amount, new Warehouse() ));
 
     }
 }

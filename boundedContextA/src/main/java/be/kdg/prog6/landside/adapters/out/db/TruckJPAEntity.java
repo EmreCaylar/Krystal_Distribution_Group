@@ -6,7 +6,7 @@ import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
 @Entity
-@Table(schema="app_db", name = "truck")
+@Table(catalog="landside", name = "truck")
 public class TruckJPAEntity {
 
     @Id
