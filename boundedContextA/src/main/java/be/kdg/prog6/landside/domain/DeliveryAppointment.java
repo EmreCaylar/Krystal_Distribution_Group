@@ -9,13 +9,20 @@ import java.util.UUID;
 public class DeliveryAppointment {
     private UUID appointmentId = UUID.randomUUID();
     private Truck truck;
-    private String warehouseId;  // Warehouse is referenced by ID
+    private int amountToBeDelivered;
+    private String materialToBeDelivered;
     private LocalDateTime appointmentTime;
     private Timestamp actualArrivalTime;
     private Timestamp departureTime;
     private float truckWeightOnArrival;
     private float netWeightDelivered;
 
+    public DeliveryAppointment(Truck truck, LocalDateTime appointmentTime,int amountToBeDelivered, String materialToBeDelivered) {
+        this.truck = truck;
+        this.amountToBeDelivered = amountToBeDelivered;
+        this.materialToBeDelivered = materialToBeDelivered;
+        this.appointmentTime = appointmentTime;
+    }
 
     public UUID getAppointmentId() {
         return appointmentId;
@@ -33,12 +40,20 @@ public class DeliveryAppointment {
         this.truck = truck;
     }
 
-    public String getWarehouseId() {
-        return warehouseId;
+    public int getAmountToBeDelivered() {
+        return amountToBeDelivered;
     }
 
-    public void setWarehouseId(String warehouseId) {
-        this.warehouseId = warehouseId;
+    public void setAmountToBeDelivered(int amountToBeDelivered) {
+        this.amountToBeDelivered = amountToBeDelivered;
+    }
+
+    public String getMaterialToBeDelivered() {
+        return materialToBeDelivered;
+    }
+
+    public void setMaterialToBeDelivered(String materialToBeDelivered) {
+        this.materialToBeDelivered = materialToBeDelivered;
     }
 
     public LocalDateTime getAppointmentTime() {
@@ -84,14 +99,12 @@ public class DeliveryAppointment {
     public DeliveryAppointment(UUID appointmentId, Truck truck, String warehouseId, LocalDateTime appointmentTime) {
         this.appointmentId = appointmentId;
         this.truck = truck;
-        this.warehouseId = warehouseId;
         this.appointmentTime = appointmentTime;
     }
 
 
     public DeliveryAppointment(Truck truck, String warehouseId, LocalDateTime appointmentTime) {
         this.truck = truck;
-        this.warehouseId = warehouseId;
         this.appointmentTime = appointmentTime;
     }
 
@@ -109,7 +122,8 @@ public class DeliveryAppointment {
         return "DeliveryAppointment{" +
                 "appointmentId=" + appointmentId +
                 ", truck=" + truck +
-                ", warehouseId='" + warehouseId + '\'' +
+                ", amountToBeDelivered=" + amountToBeDelivered +
+                ", materialToBeDelivered='" + materialToBeDelivered + '\'' +
                 ", appointmentTime=" + appointmentTime +
                 ", actualArrivalTime=" + actualArrivalTime +
                 ", departureTime=" + departureTime +

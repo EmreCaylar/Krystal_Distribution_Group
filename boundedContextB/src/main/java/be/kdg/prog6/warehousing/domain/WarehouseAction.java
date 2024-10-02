@@ -1,4 +1,4 @@
-package be.kdg.prog6.boundedcontextB.domain;
+package be.kdg.prog6.warehousing.domain;
 
 public enum WarehouseAction {
     SAVED,

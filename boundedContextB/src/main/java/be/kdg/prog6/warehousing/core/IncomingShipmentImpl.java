@@ -1,8 +1,8 @@
-package be.kdg.prog6.boundedcontextB.core;
+package be.kdg.prog6.warehousing.core;
 
-import be.kdg.prog6.boundedcontextB.ports.in.IncomingShipmentCommand;
-import be.kdg.prog6.boundedcontextB.ports.in.ReceiveShipmentUseCase;
-import be.kdg.prog6.boundedcontextB.ports.out.RegisterShipment;
+import be.kdg.prog6.warehousing.ports.in.IncomingShipmentCommand;
+import be.kdg.prog6.warehousing.ports.in.ReceiveShipmentUseCase;
+import be.kdg.prog6.warehousing.ports.out.RegisterShipment;
 import org.springframework.stereotype.Service;
 
 @Service

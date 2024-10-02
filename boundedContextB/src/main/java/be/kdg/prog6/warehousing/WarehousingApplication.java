@@ -1,13 +1,13 @@
-package be.kdg.prog6.boundedcontextB;
+package be.kdg.prog6.warehousing;
 
 import org.springframework.boot.SpringApplication;
 import org.springframework.boot.autoconfigure.SpringBootApplication;
 
 @SpringBootApplication
-public class BoundedContextBApplication {
+public class WarehousingApplication {
 
     public static void main(String[] args) {
-        SpringApplication.run(BoundedContextBApplication.class, args);
+        SpringApplication.run(WarehousingApplication.class, args);
     }
 
 }

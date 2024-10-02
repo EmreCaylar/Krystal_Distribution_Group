@@ -3,7 +3,9 @@ package be.kdg.prog6.landside.adapters.out.db;
 import be.kdg.prog6.landside.domain.Truck;
 import jakarta.persistence.*;
 import org.hibernate.annotations.GenericGenerator;
+import org.hibernate.annotations.JdbcTypeCode;
 
+import java.sql.Types;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -11,11 +13,7 @@ import java.util.UUID;
 @Table(catalog="landside", name = "appointment")
 public class AppointmentJPAEntity {
     @Id
-    @GeneratedValue(generator = "UUID")
-    @GenericGenerator(
-            name = "UUID",
-            strategy = "org.hibernate.id.UUIDGenerator"
-    )
+    @JdbcTypeCode(Types.VARCHAR)
     @Column(name = "appointment", updatable = false, nullable = false)
     private UUID appointment;
     private LocalDateTime dateTime;
@@ -23,6 +21,8 @@ public class AppointmentJPAEntity {
     @ManyToOne
     @JoinColumn(name = "truckLicensePLate", nullable = false)
     private TruckJPAEntity truck;
+
+    private boolean isCompleted;
 
 
     public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime, TruckJPAEntity truck) {
@@ -49,5 +49,31 @@ public class AppointmentJPAEntity {
 
     public void setDateTime(LocalDateTime dateTime) {
         this.dateTime = dateTime;
+    }
+
+    public TruckJPAEntity getTruck() {
+        return truck;
+    }
+
+    public void setTruck(TruckJPAEntity truck) {
+        this.truck = truck;
+    }
+
+    public boolean isCompleted() {
+        return isCompleted;
+    }
+
+    public void setCompleted(boolean completed) {
+        isCompleted = completed;
+    }
+
+    @Override
+    public String toString() {
+        return "AppointmentJPAEntity{" +
+                "appointment=" + appointment +
+                ", dateTime=" + dateTime +
+                ", truck=" + truck +
+                ", isCompleted=" + isCompleted +
+                '}';
     }
 }

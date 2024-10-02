@@ -7,5 +7,5 @@ import java.time.LocalDate;
 import java.time.LocalDateTime;
 
 public interface MakeAppointmentUseCase {
- DeliveryAppointment createAppointment(LocalDateTime dateTime, Truck truck);
+ DeliveryAppointment createAppointment(LocalDateTime dateTime, Truck truck, int amount, String material);
 }

@@ -1,6 +1,4 @@
-package be.kdg.prog6.boundedcontextB.domain;
-
-import java.util.UUID;
+package be.kdg.prog6.warehousing.domain;
 
 public class RawMaterialType {
     String name;

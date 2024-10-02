@@ -1,8 +1,8 @@
-package be.kdg.prog6.boundedcontextB.adapters.in;
+package be.kdg.prog6.warehousing.adapters.in;
 
-import be.kdg.prog6.boundedcontextB.domain.Warehouse;
-import be.kdg.prog6.boundedcontextB.ports.in.IncomingShipmentCommand;
-import be.kdg.prog6.boundedcontextB.ports.in.ReceiveShipmentUseCase;
+import be.kdg.prog6.warehousing.domain.Warehouse;
+import be.kdg.prog6.warehousing.ports.in.IncomingShipmentCommand;
+import be.kdg.prog6.warehousing.ports.in.ReceiveShipmentUseCase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.GetMapping;
@@ -11,14 +11,14 @@ import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
 
 @RestController
-public class BRestController {
+public class WarehousingController {
     private ReceiveShipmentUseCase receiveShipmentUseCase;
 
-    public BRestController(ReceiveShipmentUseCase receiveShipmentUseCase) {
+    public WarehousingController(ReceiveShipmentUseCase receiveShipmentUseCase) {
         this.receiveShipmentUseCase = receiveShipmentUseCase;
     }
 
-    private static final Logger log = LoggerFactory.getLogger(BRestController.class);
+    private static final Logger log = LoggerFactory.getLogger(WarehousingController.class);
 
     @GetMapping("/hellob")
     public void sayHelloB(){

@@ -1,6 +1,6 @@
-package be.kdg.prog6.boundedcontextB.adapters.out.db;
+package be.kdg.prog6.warehousing.adapters.out.db;
 
-import be.kdg.prog6.boundedcontextB.ports.out.RegisterShipment;
+import be.kdg.prog6.warehousing.ports.out.RegisterShipment;
 import org.springframework.stereotype.Repository;
 
 @Repository

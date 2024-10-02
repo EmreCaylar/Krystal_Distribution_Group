@@ -1,4 +1,4 @@
-package be.kdg.prog6.boundedcontextB.domain;
+package be.kdg.prog6.warehousing.domain;
 
 public enum RawMaterialTypes {
     GYPSIUM("Gypsum is a soft sulfate mineral composed of calcium sulfate dihydrate.\n" +

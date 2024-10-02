@@ -1,7 +1,6 @@
-package be.kdg.prog6.boundedcontextB.adapters.out.db;
+package be.kdg.prog6.warehousing.adapters.out.db;
 
 import jakarta.persistence.*;
-import org.hibernate.annotations.GenericGenerator;
 
 import java.util.UUID;
 
@@ -10,19 +9,15 @@ import java.util.UUID;
 public class WarehouseJPAEntity {
 
     @Id
-    @GeneratedValue(generator = "UUID")
-    @GenericGenerator(
-            name = "UUID",
-            strategy = "org.hibernate.id.UUIDGenerator"
-    )
+    @GeneratedValue(strategy = GenerationType.UUID)
     @Column(name = "warehouse", updatable = false, nullable = false)
-    private UUID warehouseUUID;
+    private UUID warehouseUUID = UUID.randomUUID();
+
 
     private String name;
 
 
-    public WarehouseJPAEntity(UUID warehouseUUID, String name) {
-        this.warehouseUUID = warehouseUUID;
+    public WarehouseJPAEntity(String name) {
         this.name = name;
     }
 
@@ -44,5 +39,17 @@ public class WarehouseJPAEntity {
 
     public void setName(String name) {
         this.name = name;
+    }
+
+    @Override
+    public String toString() {
+        return "WarehouseJPAEntity{" +
+                "warehouseUUID=" + warehouseUUID +
+                ", name='" + name + '\'' +
+                '}';
+    }
+
+    public static void main(String[] args) {
+        System.out.println(new WarehouseJPAEntity("warehouse 2"));
     }
 }

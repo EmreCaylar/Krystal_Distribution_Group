@@ -1,9 +1,8 @@
 ### GET request to example server
-GET https://examples.http-client.intellij.net/get
-    ?generated-in=IntelliJ IDEA
+GET http://localhost:8091/landside/hello
 
 ### Create an Appointment
-POST http://localhost:8080/appointment/date/2024-09-30T10:00:00/license/ABC123
+POST http://localhost:8091/landside/appointment/date/2024-09-30T10:20:00/license/Q-SAW-124/type/GYPSIUM/amount/25
 Content-Type: application/json
 
 {
