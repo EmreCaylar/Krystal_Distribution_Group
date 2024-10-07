@@ -23,7 +23,7 @@ public class GateFunctionsImpl implements GateUseCase {
     @Override
     public boolean isAllowedToEnter(String licensePlate, LocalDateTime dateTime) {
         Truck truck = truckPort.getTruck(licensePlate);
-        DeliveryAppointment appointment = appointmentPort.getAppointment(licensePlate);
+        DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
         return isWithinSameHour(appointment.getAppointmentTime(), dateTime);
     }
 

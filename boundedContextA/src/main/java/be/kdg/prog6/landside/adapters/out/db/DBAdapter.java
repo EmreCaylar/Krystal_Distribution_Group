@@ -1,5 +1,7 @@
 package be.kdg.prog6.landside.adapters.out.db;
 
+import be.kdg.prog6.landside.adapters.out.persistance.AppointmentMapper;
+import be.kdg.prog6.landside.adapters.out.persistance.TruckMapper;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.out.SaveLoadedTruck;
@@ -8,6 +10,8 @@ import be.kdg.prog6.landside.ports.out.TruckPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
+
+import java.util.UUID;
 
 @Repository
 public class DBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort {
@@ -28,20 +32,33 @@ public class DBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort {
         appointmentRepository.save(appointmentJPA);
     }
 
+
     @Override
-    public DeliveryAppointment getAppointment(String license) {
-        return appointmentRepository.getAppointmentJPAEntityByTruckAndIsCompletedFalse(license);
+    public DeliveryAppointment getAppointment(Truck truck) {
+        TruckJPAEntity truckJPA = TruckMapper.toJPAEntity(truck);
+        AppointmentJPAEntity appointmentJPA = appointmentRepository.getAppointmentJPAEntityByTruckAndIsCompletedFalse(truckJPA);
+
+        // Map JPA entity to domain model
+        return AppointmentMapper.toDomain(appointmentJPA);
     }
 
     @Override
     public void SaveTruck(Truck truck) {
-        TruckJPAEntity truckJPA = new TruckJPAEntity(truck.getLicensePlate(), truck.getGrossWeight(), truck.getNetWeight());
+        TruckJPAEntity truckJPA = TruckMapper.toJPAEntity(truck);
+        if (truckJPA.getId() == null){
+            truckJPA.setId(UUID.randomUUID());
+        }
+
+        // Persist the truck
         truckRepository.save(truckJPA);
     }
 
     @Override
     public Truck getTruck(String licensePlate) {
-        TruckJPAEntity jpa = truckRepository.findByLicensePlate(licensePlate);
-        return new Truck(licensePlate, jpa.getGrossWeight(), jpa.getNetWeight());
+        // Fetch the JPA entity from the database
+        TruckJPAEntity truckJPA = truckRepository.findByLicensePlate(licensePlate);
+
+        // Map JPA entity to domain model
+        return TruckMapper.toDomain(truckJPA);
     }
 }

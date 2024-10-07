@@ -5,11 +5,16 @@ import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
 
+import java.util.UUID;
+
 @Entity
 @Table(catalog="landside", name = "truck")
 public class TruckJPAEntity {
 
     @Id
+    @Column(name = "truckId", updatable = false, nullable = false)
+    private UUID id;
+
     @Column(name = "licensePlate", updatable = false, nullable = false)
     String licensePlate;
 
@@ -47,6 +52,21 @@ public class TruckJPAEntity {
     }
 
     public void setNetWeight(float netWeight) {
+        this.netWeight = netWeight;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public TruckJPAEntity(UUID id, String licensePlate, float grossWeight, float netWeight) {
+        this.id = id;
+        this.licensePlate = licensePlate;
+        this.grossWeight = grossWeight;
         this.netWeight = netWeight;
     }
 }

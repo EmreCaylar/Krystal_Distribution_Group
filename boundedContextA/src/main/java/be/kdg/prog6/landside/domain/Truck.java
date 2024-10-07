@@ -1,9 +1,12 @@
 package be.kdg.prog6.landside.domain;
 
+import java.util.UUID;
+
 public class Truck {
-    String licensePlate;
-    float grossWeight;
-    float netWeight;
+    private UUID id;
+    private String licensePlate;
+    private float grossWeight;
+    private float netWeight;
 
     public Truck(String licensePlate, float grossWeight, float netWeight) {
         this.licensePlate = licensePlate;
@@ -32,6 +35,21 @@ public class Truck {
     }
 
     public void setNetWeight(float netWeight) {
+        this.netWeight = netWeight;
+    }
+
+    public UUID getId() {
+        return id;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public Truck(UUID id, String licensePlate, float grossWeight, float netWeight) {
+        this.id = id;
+        this.licensePlate = licensePlate;
+        this.grossWeight = grossWeight;
         this.netWeight = netWeight;
     }
 }

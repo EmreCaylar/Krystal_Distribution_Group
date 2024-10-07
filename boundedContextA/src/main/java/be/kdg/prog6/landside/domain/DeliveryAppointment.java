@@ -16,12 +16,28 @@ public class DeliveryAppointment {
     private Timestamp departureTime;
     private float truckWeightOnArrival;
     private float netWeightDelivered;
+    private boolean completed;
 
     public DeliveryAppointment(Truck truck, LocalDateTime appointmentTime,int amountToBeDelivered, String materialToBeDelivered) {
         this.truck = truck;
         this.amountToBeDelivered = amountToBeDelivered;
         this.materialToBeDelivered = materialToBeDelivered;
         this.appointmentTime = appointmentTime;
+    }
+
+    public DeliveryAppointment(UUID appointmentId, Truck truck, LocalDateTime appointmentTime, boolean completed) {
+        this.appointmentId = appointmentId;
+        this.truck = truck;
+        this.appointmentTime = appointmentTime;
+        this.completed = completed;
+    }
+
+    public boolean isCompleted() {
+        return completed;
+    }
+
+    public void setCompleted(boolean completed) {
+        this.completed = completed;
     }
 
     public UUID getAppointmentId() {
