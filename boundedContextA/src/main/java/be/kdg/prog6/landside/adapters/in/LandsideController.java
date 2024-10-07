@@ -6,6 +6,9 @@ import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.in.GateUseCase;
 import be.kdg.prog6.landside.ports.in.MakeAppointmentUseCase;
 import be.kdg.prog6.landside.ports.in.MakeTruckUseCase;
+import org.slf4j.ILoggerFactory;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -18,6 +21,8 @@ public class LandsideController {
 private final MakeAppointmentUseCase makeAppointmentUseCase;
 private final MakeTruckUseCase makeTruckUseCase;
 private final GateUseCase gateUseCase;
+    private Logger logger = LoggerFactory.getLogger(this.getClass());
+
 
     public LandsideController(MakeAppointmentUseCase makeAppointmentUseCase, MakeTruckUseCase makeTruckUseCase, GateUseCase gateUseCase) {
         this.makeAppointmentUseCase = makeAppointmentUseCase;
@@ -32,9 +37,15 @@ private final GateUseCase gateUseCase;
 
     @PostMapping("/appointment/date/{date}/license/{licensePlate}/type/{material}/amount/{amount}")
     public void createAppointment(@PathVariable LocalDateTime date, @PathVariable String licensePlate, @PathVariable String material, @PathVariable int amount){
+        LocalDateTime roundedTime = roundToNearestHour(date);
         Truck truck = makeTruckUseCase.createTruck(licensePlate);
-        makeAppointmentUseCase.createAppointment(roundToNearestHour(date), truck, amount, material);
+        if(makeAppointmentUseCase.amountOfAppointments(roundedTime)){
+            makeAppointmentUseCase.createAppointment(roundedTime, truck, amount, material);
+        } else {
+            logger.error("The maximum amount of appointments has been reached for {}", roundedTime);
+        }
     }
+
     private static LocalDateTime roundToNearestHour(LocalDateTime dateTime) {
         int minutes = dateTime.getMinute();
         if (minutes >= 30) {

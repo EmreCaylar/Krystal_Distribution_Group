@@ -5,7 +5,10 @@ import be.kdg.prog6.landside.domain.Truck;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 
 public interface MakeAppointmentUseCase {
  DeliveryAppointment createAppointment(LocalDateTime dateTime, Truck truck, int amount, String material);
+
+ boolean amountOfAppointments(LocalDateTime dateTime);
 }

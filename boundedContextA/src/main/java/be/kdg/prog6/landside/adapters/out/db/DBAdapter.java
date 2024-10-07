@@ -4,13 +4,16 @@ import be.kdg.prog6.landside.adapters.out.persistance.AppointmentMapper;
 import be.kdg.prog6.landside.adapters.out.persistance.TruckMapper;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.Truck;
-import be.kdg.prog6.landside.ports.out.SaveLoadedTruck;
 import be.kdg.prog6.landside.ports.out.AppointmentPort;
+import be.kdg.prog6.landside.ports.out.SaveLoadedTruck;
 import be.kdg.prog6.landside.ports.out.TruckPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDateTime;
+import java.util.ArrayList;
+import java.util.List;
 import java.util.UUID;
 
 @Repository
@@ -40,6 +43,16 @@ public class DBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort {
 
         // Map JPA entity to domain model
         return AppointmentMapper.toDomain(appointmentJPA);
+    }
+
+    @Override
+    public List<DeliveryAppointment> getAppointmentsAtHour(LocalDateTime localDateTime) {
+        List<DeliveryAppointment> list = new ArrayList<DeliveryAppointment>();
+        List<AppointmentJPAEntity> jpaList = appointmentRepository.getAppointmentJPAEntitiesByDateTimeEqualsAndIsCompletedFalse(localDateTime);
+        jpaList.forEach(entity ->
+                list.add(AppointmentMapper.toDomain(entity)));
+        logger.error("# appointments: {}", list.size());
+        return list;
     }
 
     @Override

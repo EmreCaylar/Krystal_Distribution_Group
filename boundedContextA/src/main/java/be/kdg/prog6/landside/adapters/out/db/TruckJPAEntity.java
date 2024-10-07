@@ -16,10 +16,10 @@ public class TruckJPAEntity {
     private UUID id;
 
     @Column(name = "licensePlate", updatable = false, nullable = false)
-    String licensePlate;
+    private String licensePlate;
 
-    float grossWeight;
-    float netWeight;
+    private float grossWeight;
+    private float netWeight;
 
     public TruckJPAEntity(String licensePlate, float grossWeight, float netWeight) {
         this.licensePlate = licensePlate;
