@@ -14,6 +14,10 @@ public class Truck {
         this.netWeight = netWeight;
     }
 
+    public Truck(String licensePlate) {
+        this.licensePlate = licensePlate;
+    }
+
     public String getLicensePlate() {
         return licensePlate;
     }
