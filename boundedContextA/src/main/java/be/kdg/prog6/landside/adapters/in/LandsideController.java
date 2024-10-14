@@ -6,6 +6,7 @@ import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.in.GateUseCase;
 import be.kdg.prog6.landside.ports.in.MakeAppointmentUseCase;
 import be.kdg.prog6.landside.ports.in.MakeTruckUseCase;
+import be.kdg.prog6.landside.ports.in.MaterialUseCase;
 import org.slf4j.ILoggerFactory;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -21,13 +22,15 @@ public class LandsideController {
 private final MakeAppointmentUseCase makeAppointmentUseCase;
 private final MakeTruckUseCase makeTruckUseCase;
 private final GateUseCase gateUseCase;
+private final MaterialUseCase materialUseCase;
     private Logger logger = LoggerFactory.getLogger(this.getClass());
 
 
-    public LandsideController(MakeAppointmentUseCase makeAppointmentUseCase, MakeTruckUseCase makeTruckUseCase, GateUseCase gateUseCase) {
+    public LandsideController(MakeAppointmentUseCase makeAppointmentUseCase, MakeTruckUseCase makeTruckUseCase, GateUseCase gateUseCase, MaterialUseCase materialUseCase) {
         this.makeAppointmentUseCase = makeAppointmentUseCase;
         this.makeTruckUseCase = makeTruckUseCase;
         this.gateUseCase = gateUseCase;
+        this.materialUseCase = materialUseCase;
     }
 
     @GetMapping("/hello")
@@ -66,5 +69,11 @@ private final GateUseCase gateUseCase;
         if (gateUseCase.isAllowedToEnter(licensePlate, time)){
 
         }
+    }
+
+    @PostMapping("/material/{material}")
+    public void getMaterial(@PathVariable String material){
+
+        System.out.println(materialUseCase.getMaterial(material));
     }
 }

@@ -11,4 +11,6 @@ public interface MakeAppointmentUseCase {
  DeliveryAppointment createAppointment(LocalDateTime dateTime, Truck truck, int amount, String material);
 
  boolean amountOfAppointments(LocalDateTime dateTime);
+
+
 }

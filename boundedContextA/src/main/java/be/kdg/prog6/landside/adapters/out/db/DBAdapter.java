@@ -51,7 +51,6 @@ public class DBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort {
         List<AppointmentJPAEntity> jpaList = appointmentRepository.getAppointmentJPAEntitiesByDateTimeEqualsAndIsCompletedFalse(localDateTime);
         jpaList.forEach(entity ->
                 list.add(AppointmentMapper.toDomain(entity)));
-        logger.error("# appointments: {}", list.size());
         return list;
     }
 

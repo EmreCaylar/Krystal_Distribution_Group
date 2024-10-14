@@ -2,30 +2,61 @@ package be.kdg.prog6.landside.adapters.out.persistance;
 
 // In Landside context
 
+import java.util.UUID;
+
 public class RawMaterialDTO {
-    private String type;
-    private float quantity;
+    private UUID id;
+    private String name;
+    private String description;
+    private int storagePricePerDay;
+    private int pricePerTon;
 
-    // Constructors, Getters, and Setters
-    public RawMaterialDTO(String type, float quantity) {
-        this.type = type;
-        this.quantity = quantity;
+    public RawMaterialDTO(UUID id, String name, String description, int storagePricePerDay, int pricePerTon) {
+        this.id = id;
+        this.name = name;
+        this.description = description;
+        this.storagePricePerDay = storagePricePerDay;
+        this.pricePerTon = pricePerTon;
     }
 
-    public String getType() {
-        return type;
+    public UUID getId() {
+        return id;
     }
 
-    public void setType(String type) {
-        this.type = type;
+    public void setId(UUID id) {
+        this.id = id;
     }
 
-    public float getQuantity() {
-        return quantity;
+    public String getName() {
+        return name;
     }
 
-    public void setQuantity(float quantity) {
-        this.quantity = quantity;
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public String getDescription() {
+        return description;
+    }
+
+    public void setDescription(String description) {
+        this.description = description;
+    }
+
+    public int getStoragePricePerDay() {
+        return storagePricePerDay;
+    }
+
+    public void setStoragePricePerDay(int storagePricePerDay) {
+        this.storagePricePerDay = storagePricePerDay;
+    }
+
+    public int getPricePerTon() {
+        return pricePerTon;
+    }
+
+    public void setPricePerTon(int pricePerTon) {
+        this.pricePerTon = pricePerTon;
     }
 }
 

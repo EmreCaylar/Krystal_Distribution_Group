@@ -31,7 +31,7 @@ public class RawMaterialAMQPPublisher {
     }
 
     public void publishRawMaterial(RawMaterialDTO rawMaterialDTO) {
-        log.info("Publishing event for raw material: Type = {}, Quantity = {}", rawMaterialDTO.getType(), rawMaterialDTO.getQuantity());
+        log.info("Publishing event for raw material: name = {}, id = {}", rawMaterialDTO.getName(), rawMaterialDTO.getId());
 
         var eventHeader = EventHeader.builder()
                 .eventID(UUID.randomUUID())
