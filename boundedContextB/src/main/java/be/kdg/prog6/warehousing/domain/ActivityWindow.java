@@ -40,4 +40,8 @@ private final List<WarehouseActivity> activities = new ArrayList<>();
     public List<WarehouseActivity> getActivities() {
         return activities;
     }
+
+    public boolean add(WarehouseActivity warehouseActivity) {
+        return activities.add(warehouseActivity);
+    }
 }

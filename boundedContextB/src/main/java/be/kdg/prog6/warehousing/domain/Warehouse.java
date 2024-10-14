@@ -4,13 +4,13 @@ import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class Warehouse {
-    private UUID warehouseId = UUID.randomUUID();
+    private WarehouseUUID warehouseId;
     private int capacityInKT;
     private int currentStock;
     private ActivityWindow activityWindow = new ActivityWindow();
 
 
-    public Warehouse(UUID warehouseId, int capacityInKT, int currentStock) {
+    public Warehouse(WarehouseUUID warehouseId, int capacityInKT, int currentStock) {
         this.warehouseId = warehouseId;
         this.capacityInKT = capacityInKT;
         this.currentStock = currentStock;
@@ -19,16 +19,16 @@ public class Warehouse {
     public Warehouse() {
     }
 
-    public Warehouse(UUID uuid, int capacityInKT) {
+    public Warehouse(WarehouseUUID uuid, int capacityInKT) {
         this.warehouseId = uuid;
         this.capacityInKT = capacityInKT;
     }
 
-    public UUID getWarehouseId() {
+    public WarehouseUUID getWarehouseId() {
         return warehouseId;
     }
 
-    public void setWarehouseId(UUID warehouseId) {
+    public void setWarehouseId(WarehouseUUID warehouseId) {
         this.warehouseId = warehouseId;
     }
 
@@ -46,12 +46,13 @@ public class Warehouse {
     }
 
     // Handle stock saving
-    public void saveStock(int amount) {
+    public WarehouseActivity saveStock(int amount) {
         if (getCurrentStock() + amount > capacityInKT) {
             throw new IllegalArgumentException("Cannot save more stock than the warehouse capacity.");
         }
         WarehouseActivity activity = new WarehouseActivity(WarehouseAction.SAVED, amount, LocalDateTime.now());
         activityWindow.addActivity(activity);
+        return activity;
     }
 
     // Handle stock selling
@@ -62,6 +63,11 @@ public class Warehouse {
         WarehouseActivity activity = new WarehouseActivity(WarehouseAction.SOLD, amount, LocalDateTime.now());
         activityWindow.addActivity(activity);
     }
+
+public int getStock(){
+
+    return activityWindow.calculateStorage();
+}
 
     // Calculate current stock based on the activity history (event sourcing)
     public int getCurrentStock() {
@@ -82,4 +88,11 @@ public class Warehouse {
                 ", currentStock=" + currentStock +
                 '}';
     }
+
+    public record WarehouseUUID(UUID uuid) {
+    }
+
+public void addWarehouseActivity(WarehouseActivity warehouseActivity){
+    this.activityWindow.add(warehouseActivity);
+}
 }

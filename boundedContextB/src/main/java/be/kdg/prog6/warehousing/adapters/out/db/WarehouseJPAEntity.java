@@ -10,19 +10,23 @@ public class WarehouseJPAEntity {
 
     @Id
     @GeneratedValue(strategy = GenerationType.UUID)
-    @Column(name = "warehouse", updatable = false, nullable = false)
+    @Column(name = "warehouseUUID", updatable = false, nullable = false)
     private UUID warehouseUUID = UUID.randomUUID();
 
 
-    private String name;
+    private int capacityInKT;
+    private int currentStock;
 
 
-    public WarehouseJPAEntity(String name) {
-        this.name = name;
-    }
 
     public WarehouseJPAEntity() {
 
+    }
+
+    public WarehouseJPAEntity(UUID warehouseUUID, int capacityInKT, int currentStock) {
+        this.warehouseUUID = warehouseUUID;
+        this.capacityInKT = capacityInKT;
+        this.currentStock = currentStock;
     }
 
     public UUID getWarehouseUUID() {
@@ -33,23 +37,19 @@ public class WarehouseJPAEntity {
         this.warehouseUUID = warehouseUUID;
     }
 
-    public String getName() {
-        return name;
+    public int getCapacityInKT() {
+        return capacityInKT;
     }
 
-    public void setName(String name) {
-        this.name = name;
+    public void setCapacityInKT(int capacityInKT) {
+        this.capacityInKT = capacityInKT;
     }
 
-    @Override
-    public String toString() {
-        return "WarehouseJPAEntity{" +
-                "warehouseUUID=" + warehouseUUID +
-                ", name='" + name + '\'' +
-                '}';
+    public int getCurrentStock() {
+        return currentStock;
     }
 
-    public static void main(String[] args) {
-        System.out.println(new WarehouseJPAEntity("warehouse 2"));
+    public void setCurrentStock(int currentStock) {
+        this.currentStock = currentStock;
     }
 }
