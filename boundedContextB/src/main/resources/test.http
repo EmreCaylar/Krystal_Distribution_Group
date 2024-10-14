@@ -1,0 +1,35 @@
+# 1. Create a new Warehouse
+### Create a warehouse with a capacity of 100 KT
+
+POST http://localhost:8080/warehousing/createWarehouse?capacityInKT=10
+Content-Type: application/json
+
+###
+
+# 2. Save stock to the Warehouse
+### Save 20 KT of stock to the warehouse
+POST http://localhost:8080/warehousing/save?amount=2
+Content-Type: application/json
+
+###
+
+# 3. Sell stock from the Warehouse
+### Sell 10 KT of stock from the warehouse
+POST http://localhost:8080/warehousing/sell?amount=1
+Content-Type: application/json
+
+###
+
+# 4. Get the current stock in the Warehouse
+### Get the current stock available in the warehouse
+GET http://localhost:8080/warehousing/currentStock
+Content-Type: application/json
+
+###
+
+# 5. Get the Warehouse activities (event sourcing log)
+### Get all warehouse activities (e.g., stock saved/sold actions)
+GET http://localhost:8080/warehousing/activities
+Content-Type: application/json
+
+###

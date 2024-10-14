@@ -33,7 +33,11 @@ private final List<WarehouseActivity> activities = new ArrayList<>();
         return amount;
     }
 
-    public boolean add(WarehouseActivity activity){
+    public boolean addActivity(WarehouseActivity activity){
         return activities.add(activity);
+    }
+
+    public List<WarehouseActivity> getActivities() {
+        return activities;
     }
 }
