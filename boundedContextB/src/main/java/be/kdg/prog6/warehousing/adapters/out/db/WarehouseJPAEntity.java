@@ -17,6 +17,15 @@ public class WarehouseJPAEntity {
     private int capacityInKT;
     private int currentStock;
 
+    @ManyToOne
+    @JoinColumn(name = "sellerUUID", nullable = false)
+    private SellerJPAEntity ownedBy;
+
+
+    @ManyToOne
+    @JoinColumn(name = "rawMaterial", nullable = false)
+    private RawMaterialJPAEntity material;
+
 
 
     public WarehouseJPAEntity() {
@@ -51,5 +60,21 @@ public class WarehouseJPAEntity {
 
     public void setCurrentStock(int currentStock) {
         this.currentStock = currentStock;
+    }
+
+    public SellerJPAEntity getOwnedBy() {
+        return ownedBy;
+    }
+
+    public void setOwnedBy(SellerJPAEntity ownedBy) {
+        this.ownedBy = ownedBy;
+    }
+
+    public RawMaterialJPAEntity getMaterial() {
+        return material;
+    }
+
+    public void setMaterial(RawMaterialJPAEntity material) {
+        this.material = material;
     }
 }

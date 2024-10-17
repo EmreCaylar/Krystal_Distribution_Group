@@ -1,7 +1,10 @@
 package be.kdg.prog6.events;
 
-import com.fasterxml.jackson.annotation.JsonIgnore;
-import com.fasterxml.jackson.annotation.JsonIgnoreType;
+//import com.fasterxml.jackson.annotation.JsonIgnore;
+//import com.fasterxml.jackson.annotation.JsonIgnoreType;
+
+//import org.gradle.internal.impldep.com.fasterxml.jackson.annotation.JsonIgnore;
+//import org.gradle.internal.impldep.com.fasterxml.jackson.annotation.JsonIgnoreType;
 
 import java.util.UUID;
 
@@ -37,7 +40,7 @@ public class EventHeader {
         return eventCatalog;
     }
 
-    @JsonIgnore
+//    @JsonIgnore
     public static Builder builder() {
         return new Builder();
     }
@@ -46,7 +49,7 @@ public class EventHeader {
         this.eventCatalog = eventCatalog;
     }
 
-    @JsonIgnoreType
+//    @JsonIgnoreType
     public static final class Builder {
         private UUID eventID;
 

@@ -1,32 +1,27 @@
 package be.kdg.prog6.warehousing.core;
 
-import be.kdg.prog6.warehousing.adapters.out.db.WarehouseJPAActivity;
-import be.kdg.prog6.warehousing.adapters.out.db.WarehouseJPAEntity;
-import be.kdg.prog6.warehousing.adapters.out.db.WarehouseRepository;
+import be.kdg.prog6.warehousing.domain.RawMaterials;
+import be.kdg.prog6.warehousing.domain.Seller;
 import be.kdg.prog6.warehousing.domain.Warehouse;
 import be.kdg.prog6.warehousing.domain.WarehouseActivity;
 import be.kdg.prog6.warehousing.ports.in.IncomingShipmentCommand;
 import be.kdg.prog6.warehousing.ports.in.ReceiveShipmentUseCase;
 import be.kdg.prog6.warehousing.ports.out.*;
 import jakarta.transaction.Transactional;
-import org.hibernate.sql.Update;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @Service
 public class IncomingShipmentImpl implements ReceiveShipmentUseCase {
     private final RegisterShipment registerShipment;
-    private final WarehouseManagement warehouseManagement;
     private final WarehouseLoadPort warehouseLoadPort;
     private final UpdateWarehouseStockPort updateWarehouseStockPort;
     private final List<WarehouseActivityCreatePort> warehouseActivityCreatePort;
 
-    public IncomingShipmentImpl(RegisterShipment registerShipment, WarehouseManagement warehouseManagement, WarehouseLoadPort warehouseLoadPort, UpdateWarehouseStockPort updateWarehouseStockPort, List<WarehouseActivityCreatePort> warehouseActivityCreatePort) {
+    public IncomingShipmentImpl(RegisterShipment registerShipment, WarehouseLoadPort warehouseLoadPort, UpdateWarehouseStockPort updateWarehouseStockPort, List<WarehouseActivityCreatePort> warehouseActivityCreatePort) {
         this.registerShipment = registerShipment;
-        this.warehouseManagement = warehouseManagement;
         this.warehouseLoadPort = warehouseLoadPort;
         this.updateWarehouseStockPort = updateWarehouseStockPort;
         this.warehouseActivityCreatePort = warehouseActivityCreatePort;
@@ -44,4 +39,12 @@ public class IncomingShipmentImpl implements ReceiveShipmentUseCase {
         WarehouseActivity warehouseActivity = warehouse.saveStock(incomingShipmentCommand.amount());
         warehouseActivityCreatePort.forEach(port -> port.createWarehouseActivity(warehouse.getWarehouseId(), warehouseActivity));
     }
+
+    @Override
+    public Optional<Warehouse> searchWarehouse(Seller.SellerUUID sellerUUID, String materials) {
+        return warehouseLoadPort.LoadWarehouseOfIdWithMaterial(sellerUUID, materials).stream().findFirst();
+//                .stream().filter(warehouse -> warehouse.getRawMaterials().getName().equals(materials)).findFirst();
+
+    }
+
 }

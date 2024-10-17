@@ -3,7 +3,9 @@ package be.kdg.prog6.landside.adapters.out.messaging;
 import be.kdg.prog6.landside.adapters.out.persistance.RawMaterialDTO;
 import be.kdg.prog6.landside.ports.out.MaterialPort;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
+import org.springframework.stereotype.Repository;
 
+@Repository
 public class MaterialAMQPAdapter implements MaterialPort {
     private final RabbitTemplate rabbitTemplate;
 

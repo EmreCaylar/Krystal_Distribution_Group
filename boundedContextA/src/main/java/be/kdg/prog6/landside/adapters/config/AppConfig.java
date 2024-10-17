@@ -1,13 +1,13 @@
 package be.kdg.prog6.landside.adapters.config;
 
-import org.springframework.amqp.core.Queue;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
+import org.springframework.web.client.RestTemplate;
 
 @Configuration
-public class RabbitConfig {
+public class AppConfig {
     @Bean
-    public Queue materialQueue() {
-        return new Queue("MaterialQueue", false);
+    public RestTemplate restTemplate() {
+        return new RestTemplate();
     }
 }

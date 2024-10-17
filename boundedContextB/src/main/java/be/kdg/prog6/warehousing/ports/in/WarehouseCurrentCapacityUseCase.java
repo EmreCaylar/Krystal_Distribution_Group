@@ -9,4 +9,6 @@ public interface WarehouseCurrentCapacityUseCase {
     int getCurrentCapacity(Warehouse.WarehouseUUID warehouseUUID);
 
     List<WarehouseActivity> getCapacityHistory(Warehouse.WarehouseUUID warehouseUUID);
+
+    double getCurrentCapacityPercentage(Warehouse.WarehouseUUID warehouseUUID);
 }

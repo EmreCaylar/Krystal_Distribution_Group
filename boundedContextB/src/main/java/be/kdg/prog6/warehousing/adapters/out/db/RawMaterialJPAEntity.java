@@ -14,8 +14,12 @@ public class RawMaterialJPAEntity {
     private UUID rawMaterialUUID = UUID.randomUUID();
 
     private String name;
+
+    @Column(length = 2000)
     private String description;
+
     private int storagePricePerDay;
+
     private int pricePerTon;
 
     public RawMaterialJPAEntity() {

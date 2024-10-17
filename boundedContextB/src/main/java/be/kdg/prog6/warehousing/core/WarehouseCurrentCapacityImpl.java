@@ -4,6 +4,8 @@ import be.kdg.prog6.warehousing.domain.Warehouse;
 import be.kdg.prog6.warehousing.domain.WarehouseActivity;
 import be.kdg.prog6.warehousing.ports.in.WarehouseCurrentCapacityUseCase;
 import be.kdg.prog6.warehousing.ports.out.WarehouseLoadPort;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -11,6 +13,7 @@ import java.util.Optional;
 
 @Service
 public class WarehouseCurrentCapacityImpl implements WarehouseCurrentCapacityUseCase {
+    private static final Logger log = LoggerFactory.getLogger(WarehouseCurrentCapacityImpl.class);
     private final WarehouseLoadPort warehouseLoadPort;
 
     public WarehouseCurrentCapacityImpl(WarehouseLoadPort warehouseLoadPort) {
@@ -28,4 +31,15 @@ public class WarehouseCurrentCapacityImpl implements WarehouseCurrentCapacityUse
         Optional<Warehouse> warehouse = warehouseLoadPort.LoadWarehouseOfId(warehouseUUID);
         return warehouse.get().getActivityWindow().getActivities();
     }
+
+    @Override
+    public double getCurrentCapacityPercentage(Warehouse.WarehouseUUID warehouseUUID) {
+        Optional<Warehouse> warehouse = warehouseLoadPort.LoadWarehouseOfId(warehouseUUID);
+        log.error("sdisjdoijs {}", warehouse);
+        int currentCap = warehouse.map(Warehouse::getStock).orElse(0);
+        log.error("sdisjdoijs {}", currentCap);
+        return (double) currentCap / warehouse.get().getCapacityInKT();
+    }
+
+
 }

@@ -17,13 +17,13 @@ import java.util.List;
 import java.util.UUID;
 
 @Repository
-public class DBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort {
+public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort {
     private final AppointmentRepository appointmentRepository;
     private final TruckRepository truckRepository;
 
     private Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public DBAdapter(TruckRepository truckRepository, AppointmentRepository appointmentRepository) {
+    public LandsideDBAdapter(TruckRepository truckRepository, AppointmentRepository appointmentRepository) {
         this.truckRepository = truckRepository;
         this.appointmentRepository = appointmentRepository;
     }

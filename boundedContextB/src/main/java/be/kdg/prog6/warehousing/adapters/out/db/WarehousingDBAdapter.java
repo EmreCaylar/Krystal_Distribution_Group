@@ -3,29 +3,30 @@ package be.kdg.prog6.warehousing.adapters.out.db;
 import be.kdg.prog6.common.util.GenericMapper;
 import be.kdg.prog6.warehousing.adapters.out.persistance.WarehouseMapper;
 import be.kdg.prog6.warehousing.domain.RawMaterials;
+import be.kdg.prog6.warehousing.domain.Seller;
 import be.kdg.prog6.warehousing.domain.Warehouse;
 import be.kdg.prog6.warehousing.domain.WarehouseActivity;
 import be.kdg.prog6.warehousing.ports.in.IncomingShipmentCommand;
 import be.kdg.prog6.warehousing.ports.out.*;
 import org.springframework.stereotype.Repository;
 
-import javax.swing.text.html.Option;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
-import java.util.UUID;
 
 @Repository
-public class DBAdapter implements RegisterShipment, MaterialsManagement, WarehouseManagement, WarehouseLoadPort, UpdateWarehouseStockPort, WarehouseActivityCreatePort {
+public class WarehousingDBAdapter implements RegisterShipment, MaterialsManagement, WarehouseLoadPort, UpdateWarehouseStockPort, WarehouseActivityCreatePort {
 
     private final RawMaterialRepository rawMaterialRepository;
     private final WarehouseRepository warehouseRepository;
     private final WarehouseActivityRepository warehouseActivityRepository;
+    private final SellerRepository sellerRepository;
 
-    public DBAdapter(RawMaterialRepository rawMaterialRepository, WarehouseRepository warehouseRepository, WarehouseActivityRepository warehouseActivityRepository) {
+    public WarehousingDBAdapter(RawMaterialRepository rawMaterialRepository, WarehouseRepository warehouseRepository, WarehouseActivityRepository warehouseActivityRepository, SellerRepository sellerRepository) {
         this.rawMaterialRepository = rawMaterialRepository;
         this.warehouseRepository = warehouseRepository;
         this.warehouseActivityRepository = warehouseActivityRepository;
+        this.sellerRepository = sellerRepository;
     }
 
     @Override
@@ -45,11 +46,6 @@ public class DBAdapter implements RegisterShipment, MaterialsManagement, Warehou
     }
 
     @Override
-    public Optional<WarehouseJPAEntity> findById(UUID id) {
-        return warehouseRepository.findById(id);
-    }
-
-    @Override
     public Optional<Warehouse> LoadWarehouseOfId(Warehouse.WarehouseUUID warehouseUUID) {
         Optional<WarehouseJPAEntity> warehouseJPA = warehouseRepository.findById(warehouseUUID.uuid());
         if(warehouseJPA.isEmpty()){
@@ -63,6 +59,15 @@ public class DBAdapter implements RegisterShipment, MaterialsManagement, Warehou
         }
 
         return Optional.of(warehouse);
+    }
+
+    @Override
+    public List<Warehouse> LoadWarehouseOfIdWithMaterial(Seller.SellerUUID sellerUUID, String material) {
+        RawMaterialJPAEntity rawMaterials = rawMaterialRepository.findByName(material);
+        List<WarehouseJPAEntity> warehouseJPA = warehouseRepository.findWarehouseJPAEntityByOwnedByAndMaterial(sellerRepository.findById(sellerUUID.uuid()), rawMaterials);
+        List<Warehouse> warehouseList = new ArrayList<>();
+        warehouseJPA.forEach(warehouseJPAEntity -> warehouseList.add(WarehouseMapper.toDomain(warehouseJPAEntity)));
+        return warehouseList;
     }
 
     @Override

@@ -15,8 +15,10 @@ public class WarehouseMapper {
 
     public static Warehouse toDomain(WarehouseJPAEntity warehouseJPAEntity) {
         return new Warehouse(
-                new Warehouse.WarehouseUUID(warehouseJPAEntity.getWarehouseUUID()),
+                new Warehouse.WarehouseUUID(
+                warehouseJPAEntity.getWarehouseUUID()),
                 warehouseJPAEntity.getCapacityInKT(),
-                warehouseJPAEntity.getCurrentStock());
+                warehouseJPAEntity.getCurrentStock(),
+                MaterialMapper.toDomain(warehouseJPAEntity.getMaterial()));
     }
 }

@@ -1,5 +1,7 @@
 package be.kdg.prog6.warehousing.domain;
 
+import be.kdg.prog6.warehousing.adapters.out.db.RawMaterialJPAEntity;
+
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -8,6 +10,7 @@ public class Warehouse {
     private int capacityInKT;
     private int currentStock;
     private ActivityWindow activityWindow = new ActivityWindow();
+    private RawMaterials rawMaterials;
 
 
     public Warehouse(WarehouseUUID warehouseId, int capacityInKT, int currentStock) {
@@ -22,6 +25,22 @@ public class Warehouse {
     public Warehouse(WarehouseUUID uuid, int capacityInKT) {
         this.warehouseId = uuid;
         this.capacityInKT = capacityInKT;
+    }
+
+
+    public Warehouse(WarehouseUUID warehouseId, int capacityInKT, int currentStock, RawMaterials rawMaterials) {
+        this.warehouseId = warehouseId;
+        this.capacityInKT = capacityInKT;
+        this.currentStock = currentStock;
+        this.rawMaterials = rawMaterials;
+    }
+
+    public RawMaterials getRawMaterials() {
+        return rawMaterials;
+    }
+
+    public void setRawMaterials(RawMaterials rawMaterials) {
+        this.rawMaterials = rawMaterials;
     }
 
     public WarehouseUUID getWarehouseId() {
