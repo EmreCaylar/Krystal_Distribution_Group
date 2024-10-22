@@ -2,6 +2,7 @@ package be.kdg.prog6.landside.adapters.in;
 
 
 import be.kdg.prog6.common.persistance.WarehouseCapacityCheckRequest;
+import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
 import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.in.GateUseCase;
 import be.kdg.prog6.landside.ports.in.MakeAppointmentUseCase;
@@ -42,22 +43,16 @@ private final MaterialUseCase materialUseCase;
         System.out.println("Hello BoundedContext A");
     }
 
+    @PostMapping("/appointment")
+    public ResponseEntity<String> createAppointmentDTO(
+            @RequestBody AppointmentDTO appointmentDTO) {
+        LocalDateTime roundedTime = roundToNearestHour(appointmentDTO.appointmentDateTime());
+        Truck truck = makeTruckUseCase.createTruck(appointmentDTO.licensePlate());
 
-    @PostMapping("/appointment/seller/{sellerId}/date/{date}/license/{licensePlate}/type/{material}/amount/{amount}")
-    public ResponseEntity<String> createAppointment(
-            @PathVariable String sellerId,
-            @PathVariable LocalDateTime date,
-            @PathVariable String licensePlate,
-            @PathVariable String material,
-            @PathVariable int amount) {
-
-        LocalDateTime roundedTime = roundToNearestHour(date);
-        Truck truck = makeTruckUseCase.createTruck(licensePlate);
-
-        logger.debug("Sending to warehouse: sellerID {}, material {}", sellerId, material);
+        logger.debug("Sending to warehouse: sellerID {}, material {}", appointmentDTO.sellerId(), appointmentDTO.material());
 
         // TODO: use projecting instead of api call
-        String apiUrl = "http://localhost:8090/api/warehousing/check-capacity?sellerId=" + sellerId + "&material=" + material;
+        String apiUrl = "http://localhost:8090/api/warehousing/check-capacity?sellerId=" + appointmentDTO.sellerId() + "&material=" + appointmentDTO.material();
         Map<UUID, Boolean> response = restTemplate.getForObject(apiUrl, Map.class);
 
 
@@ -74,14 +69,14 @@ private final MaterialUseCase materialUseCase;
         logger.debug("space {}", roomForMore);
         // Check if the response indicates enough space
         if (!roomForMore) {
-            logger.debug("Not enough space in the warehouse for material: {}", material);
+            logger.debug("Not enough space in the warehouse for material: {}", appointmentDTO.material());
             return ResponseEntity.badRequest().body("Not enough space in the warehouse for this delivery.");
         }
 
         // Check if the maximum number of appointments has been reached
         if (makeAppointmentUseCase.amountOfAppointments(roundedTime)) {
             logger.error("uuid: {}", uuid);
-            makeAppointmentUseCase.createAppointment(roundedTime, truck, amount, material, UUID.fromString(uuid));
+            makeAppointmentUseCase.createAppointment(roundedTime, truck, appointmentDTO.amount(), appointmentDTO.material(), UUID.fromString(uuid));
             return ResponseEntity.ok("Appointment created successfully.");
         } else {
             logger.debug("The maximum amount of appointments has been reached for {}", roundedTime);

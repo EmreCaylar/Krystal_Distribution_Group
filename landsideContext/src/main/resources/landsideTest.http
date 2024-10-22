@@ -1,4 +1,4 @@
-@sellerId = b239f3d4-1c24-4a78-8dd3-3bb21f78e203
+@sellerId = "b239f3d4-1c24-4a78-8dd3-3bb21f78e203"
 
 ### GET request to example server
 GET http://localhost:8090/api/landside/hello
@@ -49,4 +49,16 @@ Content-Type: application/json
 
 POST http://localhost:8090/api/landside/appointment/seller/{{sellerId}}/date/2024-10-15T12:00:00/license/ABC123/type/cement/amount/100
 
+### Create appointment using DTO
+
+POST http://localhost:8090/api/landside/appointment
+Content-Type: application/json
+
+{
+"sellerId": {{sellerId}} ,
+"appointmentDateTime": "2024-10-15T12:00:00",
+"licensePlate": "ABC123",
+"material": "cement",
+"amount": 100
+}
 
