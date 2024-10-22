@@ -44,14 +44,9 @@ Content-Type: application/json
 "additionalField2": "value2"
 }
 
-
-### Create an appointment
-
-POST http://localhost:8090/api/landside/appointment/seller/{{sellerId}}/date/2024-10-15T12:00:00/license/ABC123/type/cement/amount/100
-
 ### Create appointment using DTO
 
-POST http://localhost:8090/api/landside/appointmentBetter
+POST http://localhost:8090/api/landside/appointment
 Content-Type: application/json
 
 {

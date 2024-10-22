@@ -35,9 +35,9 @@ private final MaterialUseCase materialUseCase;
         System.out.println("Hello BoundedContext A");
     }
 
-    @PostMapping("/appointmentBetter")
-    public ResponseEntity<String> createAppointmentDTOBetter(@RequestBody AppointmentDTO appointmentDTO) {
-        return makeAppointmentUseCase.createAppointmentBetter(appointmentDTO);
+    @PostMapping("/appointment")
+    public ResponseEntity<String> createAppointmentDTO(@RequestBody AppointmentDTO appointmentDTO) {
+        return makeAppointmentUseCase.createAppointment(appointmentDTO);
     }
 
     @PostMapping("/gate/truck/{licensePlate}/time/{time}")

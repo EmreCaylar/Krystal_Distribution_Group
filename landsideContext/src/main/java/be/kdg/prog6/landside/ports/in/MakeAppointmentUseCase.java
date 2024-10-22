@@ -10,7 +10,7 @@ import java.util.UUID;
 
 public interface MakeAppointmentUseCase {
 
- ResponseEntity<String> createAppointmentBetter(AppointmentDTO appointmentDTO);
+ ResponseEntity<String> createAppointment(AppointmentDTO appointmentDTO);
 
  boolean amountOfAppointments(LocalDateTime dateTime);
 
