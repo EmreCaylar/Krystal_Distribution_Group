@@ -30,6 +30,12 @@ public class AppointmentJPAEntity {
 
     private UUID designatedWarehouse;
 
+    private LocalDateTime actualArrivalTime;
+    private LocalDateTime departureTime;
+    private float truckWeightOnArrival;
+    private float netWeightDelivered;
+    private boolean completed;
+
 
     public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime, TruckJPAEntity truck) {
         this.appointment = appointment;
@@ -56,6 +62,50 @@ public class AppointmentJPAEntity {
         this.material = material;
         this.amount = amount;
         this.designatedWarehouse = designatedWarehouse;
+    }
+
+    public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime, TruckJPAEntity truck, LocalDateTime actualArrivalTime, LocalDateTime departureTime, String material, UUID designatedWarehouse, float truckWeightOnArrival, float netWeightDelivered) {
+        this.appointment = appointment;
+        this.dateTime = dateTime;
+        this.truck = truck;
+        this.actualArrivalTime = actualArrivalTime;
+        this.departureTime = departureTime;
+        this.material = material;
+        this.designatedWarehouse = designatedWarehouse;
+        this.truckWeightOnArrival = truckWeightOnArrival;
+        this.netWeightDelivered = netWeightDelivered;
+    }
+
+    public LocalDateTime getActualArrivalTime() {
+        return actualArrivalTime;
+    }
+
+    public void setActualArrivalTime(LocalDateTime actualArrivalTime) {
+        this.actualArrivalTime = actualArrivalTime;
+    }
+
+    public LocalDateTime getDepartureTime() {
+        return departureTime;
+    }
+
+    public void setDepartureTime(LocalDateTime departureTime) {
+        this.departureTime = departureTime;
+    }
+
+    public float getTruckWeightOnArrival() {
+        return truckWeightOnArrival;
+    }
+
+    public void setTruckWeightOnArrival(float truckWeightOnArrival) {
+        this.truckWeightOnArrival = truckWeightOnArrival;
+    }
+
+    public float getNetWeightDelivered() {
+        return netWeightDelivered;
+    }
+
+    public void setNetWeightDelivered(float netWeightDelivered) {
+        this.netWeightDelivered = netWeightDelivered;
     }
 
     public UUID getDesignatedWarehouse() {

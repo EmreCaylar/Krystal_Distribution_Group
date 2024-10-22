@@ -1,48 +1,9 @@
 @sellerId = "b239f3d4-1c24-4a78-8dd3-3bb21f78e203"
+@licensePlate = ABC123
+@appointmentTime = 2024-11-15T12:00:00
 
 ### GET request to example server
 GET http://localhost:8090/api/landside/hello
-
-### Create an Appointment
-POST http://localhost:8090/api/landside/appointment/date/2024-09-30T10:20:00/license/Q-SAB-124/type/GYPSIUM/amount/25
-Content-Type: application/json
-
-{
-  "additionalField1": "value1",
-  "additionalField2": "value2"
-}
-### Create an Appointment
-POST http://localhost:8091/api/landside/appointment/date/2024-09-30T10:20:00/license/Q-SAW-124/type/GYPSIUM/amount/25
-Content-Type: application/json
-
-{
-  "additionalField1": "value1",
-  "additionalField2": "value2"
-}
-### Create an Appointment
-POST http://localhost:8091/api/landside/appointment/date/2024-09-30T10:20:00/license/Q-SAS-124/type/GYPSIUM/amount/25
-Content-Type: application/json
-
-{
-  "additionalField1": "value1",
-  "additionalField2": "value2"
-}
-### Create an Appointment
-POST http://localhost:8091/api/landside/appointment/date/2024-09-30T10:20:00/license/Q-SZB-124/type/GYPSIUM/amount/25
-Content-Type: application/json
-
-{
-  "additionalField1": "value1",
-  "additionalField2": "value2"
-}
-### Create an Appointment
-POST http://localhost:8091/api/landside/appointment/date/2025-10-30T10:20:00/license/4-SsadssB-124/type/GYPSIUM/amount/25
-Content-Type: application/json
-
-{
-"additionalField1": "value1",
-"additionalField2": "value2"
-}
 
 ### Create appointment using DTO
 
@@ -51,9 +12,14 @@ Content-Type: application/json
 
 {
 "sellerId": {{sellerId}} ,
-"appointmentDateTime": "2024-10-15T12:00:00",
-"licensePlate": "ABC123",
+"appointmentDateTime": "{{appointmentTime}}",
+"licensePlate": "{{licensePlate}}",
 "material": "cement",
-"amount": 100
+"amount": 10
 }
+
+### Truck arrival
+
+POST http://localhost:8090/api/landside/gate/truck/{{licensePlate}}/time/{{appointmentTime}}
+
 

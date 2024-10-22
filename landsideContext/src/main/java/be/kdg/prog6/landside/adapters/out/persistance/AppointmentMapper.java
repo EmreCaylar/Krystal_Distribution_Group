@@ -14,7 +14,13 @@ public class AppointmentMapper {
             return new AppointmentJPAEntity(
                     deliveryAppointment.getAppointmentId(),
                     deliveryAppointment.getAppointmentTime(),
-                    truckJPA
+                    truckJPA,
+                    deliveryAppointment.getActualArrivalTime(),
+                    deliveryAppointment.getDepartureTime(),
+                    deliveryAppointment.getMaterialToBeDelivered(),
+                    deliveryAppointment.getDesignatedWarehouse(),
+                    deliveryAppointment.getTruckWeightOnArrival(),
+                    deliveryAppointment.getNetWeightDelivered()
             );
         }
 

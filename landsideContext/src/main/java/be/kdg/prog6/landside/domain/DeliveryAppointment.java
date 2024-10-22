@@ -2,8 +2,8 @@ package be.kdg.prog6.landside.domain;
 
 
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
+import java.util.Objects;
 import java.util.UUID;
 
 public class DeliveryAppointment {
@@ -12,8 +12,8 @@ public class DeliveryAppointment {
     private int amountToBeDelivered;
     private String materialToBeDelivered;
     private LocalDateTime appointmentTime;
-    private Timestamp actualArrivalTime;
-    private Timestamp departureTime;
+    private LocalDateTime actualArrivalTime;
+    private LocalDateTime departureTime;
     private float truckWeightOnArrival;
     private float netWeightDelivered;
     private boolean completed;
@@ -91,19 +91,19 @@ public class DeliveryAppointment {
         this.appointmentTime = appointmentTime;
     }
 
-    public Timestamp getActualArrivalTime() {
+    public LocalDateTime getActualArrivalTime() {
         return actualArrivalTime;
     }
 
-    public void setActualArrivalTime(Timestamp actualArrivalTime) {
+    public void setActualArrivalTime(LocalDateTime actualArrivalTime) {
         this.actualArrivalTime = actualArrivalTime;
     }
 
-    public Timestamp getDepartureTime() {
+    public LocalDateTime getDepartureTime() {
         return departureTime;
     }
 
-    public void setDepartureTime(Timestamp departureTime) {
+    public void setDepartureTime(LocalDateTime departureTime) {
         this.departureTime = departureTime;
     }
 
@@ -135,14 +135,7 @@ public class DeliveryAppointment {
         this.appointmentTime = appointmentTime;
     }
 
-    public void recordArrival(Timestamp actualArrivalTime, float truckWeightOnArrival) {
-        this.actualArrivalTime = actualArrivalTime;
-        this.truckWeightOnArrival = truckWeightOnArrival;
-    }
 
-    public void recordDeparture(Timestamp departureTime) {
-        this.departureTime = departureTime;
-    }
 
     @Override
     public String toString() {
@@ -157,5 +150,17 @@ public class DeliveryAppointment {
                 ", truckWeightOnArrival=" + truckWeightOnArrival +
                 ", netWeightDelivered=" + netWeightDelivered +
                 '}';
+    }
+
+    public void recordArrival(LocalDateTime actualArrivalTime) {
+        this.actualArrivalTime = actualArrivalTime;
+    }
+
+    public void recordDeparture(LocalDateTime departureTime) {
+        this.departureTime = departureTime;
+    }
+
+    public Boolean isAllowedToEnter(String licensePLate){
+        return Objects.equals(this.truck.getLicensePlate(), licensePLate);
     }
 }
