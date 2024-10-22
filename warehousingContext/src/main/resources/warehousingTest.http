@@ -1,0 +1,38 @@
+@sellerId = b239f3d4-1c24-4a78-8dd3-3bb21f78e203
+@material = CEMENT
+@warehousId = 2f5a8d2b-3f26-46a4-9a1d-2e8c5d3b421b
+
+
+# 1. Get the Warehouse activities (event sourcing log)
+### Incoming shipment
+POST http://localhost:8090/api/warehousing/receiveShipment/{{sellerId}}?amount=10
+Content-Type: application/json
+
+# 2. Get the current stock in the Warehouse
+### Get the current stock available in the warehouse
+GET http://localhost:8090/api/warehousing/currentStock?uuid={{warehousId}}
+Content-Type: application/json
+
+
+# 5. Get the Warehouse activities (event sourcing log)
+### Get all warehouse activities (e.g., stock saved/sold actions)
+GET http://localhost:8090/warehousing/activities?uuid={{sellerId}}
+Content-Type: application/json
+
+### Check capacity request
+GET http://localhost:8090/api/warehousing/check-capacity?sellerId={{sellerId}}&material={{material}}
+Content-Type: application/json
+
+###
+GET http://localhost:8090/api/warehousing/hellob
+Content-Type: application/json
+
+#POST http://localhost:8090/warehousing/createWarehouse/b239f3d4-1c24-4a78-8dd3-3bb21f78e203?capacityInKT=100
+#Content-Type: application/json
+#
+
+### Save 20 KT of stock to the warehouse
+POST http://localhost:8090/api/warehousing/save?amount=20&warehouseUUID={{warehousId}}
+Content-Type: application/json
+
+
