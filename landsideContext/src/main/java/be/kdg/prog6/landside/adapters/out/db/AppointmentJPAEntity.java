@@ -16,25 +16,19 @@ public class AppointmentJPAEntity {
     @JdbcTypeCode(Types.VARCHAR)
     @Column(name = "appointment", updatable = false, nullable = false)
     private UUID appointment;
-    private LocalDateTime dateTime;
 
     @ManyToOne
     @JoinColumn(name = "truckLicensePLate", nullable = false)
     private TruckJPAEntity truck;
-
-    private boolean isCompleted;
-
+    private int amountToBeDelivered;
     private String material;
-
-    private int amount;
-
-    private UUID designatedWarehouse;
-
+    private LocalDateTime dateTime;
     private LocalDateTime actualArrivalTime;
     private LocalDateTime departureTime;
     private float truckWeightOnArrival;
     private float netWeightDelivered;
-    private boolean completed;
+    private boolean isCompleted;
+    private UUID designatedWarehouse;
 
 
     public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime, TruckJPAEntity truck) {
@@ -52,7 +46,7 @@ public class AppointmentJPAEntity {
         this.dateTime = dateTime;
         this.truck = truck;
         this.material = material;
-        this.amount = amount;
+        this.amountToBeDelivered = amount;
     }
 
     public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime, TruckJPAEntity truck, String material, int amount, UUID designatedWarehouse) {
@@ -60,7 +54,7 @@ public class AppointmentJPAEntity {
         this.dateTime = dateTime;
         this.truck = truck;
         this.material = material;
-        this.amount = amount;
+        this.amountToBeDelivered = amount;
         this.designatedWarehouse = designatedWarehouse;
     }
 
@@ -74,6 +68,20 @@ public class AppointmentJPAEntity {
         this.designatedWarehouse = designatedWarehouse;
         this.truckWeightOnArrival = truckWeightOnArrival;
         this.netWeightDelivered = netWeightDelivered;
+    }
+
+    public AppointmentJPAEntity(UUID appointmentId, TruckJPAEntity truckJPA, String materialToBeDelivered, int amountToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse) {
+        this.appointment = appointmentId;
+        this.dateTime = appointmentTime;
+        this.amountToBeDelivered = amountToBeDelivered;
+        this.truck = truckJPA;
+        this.actualArrivalTime = actualArrivalTime;
+        this.departureTime = departureTime;
+        this.material = materialToBeDelivered;
+        this.designatedWarehouse = designatedWarehouse;
+        this.truckWeightOnArrival = truckWeightOnArrival;
+        this.netWeightDelivered = netWeightDelivered;
+        this.isCompleted = completed;
     }
 
     public LocalDateTime getActualArrivalTime() {
@@ -104,6 +112,14 @@ public class AppointmentJPAEntity {
         return netWeightDelivered;
     }
 
+    public int getAmountToBeDelivered() {
+        return amountToBeDelivered;
+    }
+
+    public void setAmountToBeDelivered(int amountToBeDelivered) {
+        this.amountToBeDelivered = amountToBeDelivered;
+    }
+
     public void setNetWeightDelivered(float netWeightDelivered) {
         this.netWeightDelivered = netWeightDelivered;
     }
@@ -125,11 +141,11 @@ public class AppointmentJPAEntity {
     }
 
     public int getAmount() {
-        return amount;
+        return amountToBeDelivered;
     }
 
     public void setAmount(int amount) {
-        this.amount = amount;
+        this.amountToBeDelivered = amount;
     }
 
     public UUID getAppointment() {
@@ -168,9 +184,16 @@ public class AppointmentJPAEntity {
     public String toString() {
         return "AppointmentJPAEntity{" +
                 "appointment=" + appointment +
-                ", dateTime=" + dateTime +
                 ", truck=" + truck +
+                ", amountToBeDelivered=" + amountToBeDelivered +
+                ", material='" + material + '\'' +
+                ", dateTime=" + dateTime +
+                ", actualArrivalTime=" + actualArrivalTime +
+                ", departureTime=" + departureTime +
+                ", truckWeightOnArrival=" + truckWeightOnArrival +
+                ", netWeightDelivered=" + netWeightDelivered +
                 ", isCompleted=" + isCompleted +
+                ", designatedWarehouse=" + designatedWarehouse +
                 '}';
     }
 }

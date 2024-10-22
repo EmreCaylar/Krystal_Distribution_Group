@@ -19,6 +19,20 @@ public class DeliveryAppointment {
     private boolean completed;
     private UUID designatedWarehouse;
 
+    public DeliveryAppointment(UUID appointmentId, Truck truck, int amountToBeDelivered, String materialToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse) {
+        this.appointmentId = appointmentId;
+        this.truck = truck;
+        this.amountToBeDelivered = amountToBeDelivered;
+        this.materialToBeDelivered = materialToBeDelivered;
+        this.appointmentTime = appointmentTime;
+        this.actualArrivalTime = actualArrivalTime;
+        this.departureTime = departureTime;
+        this.truckWeightOnArrival = truckWeightOnArrival;
+        this.netWeightDelivered = netWeightDelivered;
+        this.completed = completed;
+        this.designatedWarehouse = designatedWarehouse;
+    }
+
     public DeliveryAppointment(Truck truck, LocalDateTime appointmentTime, int amountToBeDelivered, String materialToBeDelivered, UUID designatedWarehouse) {
         this.truck = truck;
         this.appointmentTime = appointmentTime;

@@ -15,7 +15,9 @@ Content-Type: application/json
 "appointmentDateTime": "{{appointmentTime}}",
 "licensePlate": "{{licensePlate}}",
 "material": "cement",
-"amount": 10
+"amount": 10,
+"truckWeightNet": 10,
+"truckWeightGross": 20
 }
 
 ### Truck arrival

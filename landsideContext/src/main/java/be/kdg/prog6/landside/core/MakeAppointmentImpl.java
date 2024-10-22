@@ -39,7 +39,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
 
     @Override
     public ResponseEntity<String> createAppointment(AppointmentDTO appointmentDTO) {
-        Truck truck = new Truck(appointmentDTO.licensePlate(), 0.0f, 0.0f);
+        Truck truck = new Truck(appointmentDTO.licensePlate(), appointmentDTO.truckWeightGross(), appointmentDTO.truckWeightNet());
         saveLoadedTruck.SaveTruck(truck);
         LocalDateTime roundedTime = roundToNearestHour(appointmentDTO.appointmentDateTime());
 

@@ -4,23 +4,30 @@ import be.kdg.prog6.landside.adapters.out.db.AppointmentJPAEntity;
 import be.kdg.prog6.landside.adapters.out.db.TruckJPAEntity;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.Truck;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 
 import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class AppointmentMapper {
 
-        public static AppointmentJPAEntity toJPA(DeliveryAppointment deliveryAppointment, TruckJPAEntity truckJPA) {
+    private static final Logger log = LoggerFactory.getLogger(AppointmentMapper.class);
+
+    public static AppointmentJPAEntity toJPA(DeliveryAppointment deliveryAppointment, TruckJPAEntity truckJPA) {
+            log.error("Amount to deliver: {}", deliveryAppointment.getAmountToBeDelivered());
             return new AppointmentJPAEntity(
                     deliveryAppointment.getAppointmentId(),
-                    deliveryAppointment.getAppointmentTime(),
                     truckJPA,
+                    deliveryAppointment.getMaterialToBeDelivered(),
+                    deliveryAppointment.getAmountToBeDelivered(),
+                    deliveryAppointment.getAppointmentTime(),
                     deliveryAppointment.getActualArrivalTime(),
                     deliveryAppointment.getDepartureTime(),
-                    deliveryAppointment.getMaterialToBeDelivered(),
-                    deliveryAppointment.getDesignatedWarehouse(),
                     deliveryAppointment.getTruckWeightOnArrival(),
-                    deliveryAppointment.getNetWeightDelivered()
+                    deliveryAppointment.getNetWeightDelivered(),
+                    deliveryAppointment.isCompleted(),
+                    deliveryAppointment.getDesignatedWarehouse()
             );
         }
 
@@ -28,7 +35,13 @@ public class AppointmentMapper {
             return new DeliveryAppointment(
                     appointmentJPA.getAppointment(),
                     TruckMapper.toDomain(appointmentJPA.getTruck()),
+                    appointmentJPA.getAmountToBeDelivered(),
+                    appointmentJPA.getMaterial(),
                     appointmentJPA.getDateTime(),
+                    appointmentJPA.getActualArrivalTime(),
+                    appointmentJPA.getDepartureTime(),
+                    appointmentJPA.getTruckWeightOnArrival(),
+                    appointmentJPA.getNetWeightDelivered(),
                     appointmentJPA.isCompleted(),
                     appointmentJPA.getDesignatedWarehouse()
             );

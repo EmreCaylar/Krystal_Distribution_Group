@@ -4,8 +4,10 @@ import java.time.LocalDateTime;
 
 public record AppointmentDTO(
     String sellerId,
-LocalDateTime appointmentDateTime,
-String licensePlate,
-String material,
-int amount
+    LocalDateTime appointmentDateTime,
+    String licensePlate,
+    String material,
+    int amount,
+    float truckWeightNet,
+    float truckWeightGross
 ){}

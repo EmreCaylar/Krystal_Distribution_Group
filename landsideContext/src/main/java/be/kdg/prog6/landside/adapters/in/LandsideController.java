@@ -22,15 +22,12 @@ public class LandsideController {
 private final MakeAppointmentUseCase makeAppointmentUseCase;
 private final GateUseCase gateUseCase;
 private final MaterialUseCase materialUseCase;
-    private final RestTemplate restTemplate;
-    private Logger logger = LoggerFactory.getLogger(this.getClass());
 
 
-    public LandsideController(MakeAppointmentUseCase makeAppointmentUseCase, GateUseCase gateUseCase, MaterialUseCase materialUseCase, RestTemplate restTemplate) {
+    public LandsideController(MakeAppointmentUseCase makeAppointmentUseCase, GateUseCase gateUseCase, MaterialUseCase materialUseCase) {
         this.makeAppointmentUseCase = makeAppointmentUseCase;
         this.gateUseCase = gateUseCase;
         this.materialUseCase = materialUseCase;
-        this.restTemplate = restTemplate;
     }
 
     @GetMapping("/hello")
