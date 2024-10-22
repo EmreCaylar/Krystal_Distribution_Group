@@ -51,7 +51,7 @@ POST http://localhost:8090/api/landside/appointment/seller/{{sellerId}}/date/202
 
 ### Create appointment using DTO
 
-POST http://localhost:8090/api/landside/appointment
+POST http://localhost:8090/api/landside/appointmentBetter
 Content-Type: application/json
 
 {

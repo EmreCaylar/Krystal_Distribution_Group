@@ -1,15 +1,16 @@
 package be.kdg.prog6.landside.ports.in;
 
+import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.Truck;
+import org.springframework.http.ResponseEntity;
 
-import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.List;
 import java.util.UUID;
 
 public interface MakeAppointmentUseCase {
- DeliveryAppointment createAppointment(LocalDateTime dateTime, Truck truck, int amount, String material, UUID uuid);
+
+ ResponseEntity<String> createAppointmentBetter(AppointmentDTO appointmentDTO);
 
  boolean amountOfAppointments(LocalDateTime dateTime);
 
