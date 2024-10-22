@@ -23,7 +23,8 @@ public class AppointmentMapper {
                     appointmentJPA.getAppointment(),
                     TruckMapper.toDomain(appointmentJPA.getTruck()),
                     appointmentJPA.getDateTime(),
-                    appointmentJPA.isCompleted()
+                    appointmentJPA.isCompleted(),
+                    appointmentJPA.getDesignatedWarehouse()
             );
         }
 }

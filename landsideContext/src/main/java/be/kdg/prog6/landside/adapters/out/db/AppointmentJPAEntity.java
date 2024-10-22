@@ -28,6 +28,7 @@ public class AppointmentJPAEntity {
 
     private int amount;
 
+    private UUID designatedWarehouse;
 
 
     public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime, TruckJPAEntity truck) {
@@ -46,6 +47,23 @@ public class AppointmentJPAEntity {
         this.truck = truck;
         this.material = material;
         this.amount = amount;
+    }
+
+    public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime, TruckJPAEntity truck, String material, int amount, UUID designatedWarehouse) {
+        this.appointment = appointment;
+        this.dateTime = dateTime;
+        this.truck = truck;
+        this.material = material;
+        this.amount = amount;
+        this.designatedWarehouse = designatedWarehouse;
+    }
+
+    public UUID getDesignatedWarehouse() {
+        return designatedWarehouse;
+    }
+
+    public void setDesignatedWarehouse(UUID designatedWarehouse) {
+        this.designatedWarehouse = designatedWarehouse;
     }
 
     public String getMaterial() {

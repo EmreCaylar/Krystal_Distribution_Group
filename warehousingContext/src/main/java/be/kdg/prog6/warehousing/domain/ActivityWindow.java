@@ -27,13 +27,13 @@ public class ActivityWindow {
 
     public int calculateStorage() {
         int amount = 0;
-        log.error("activity: {}", activities);
+        log.debug("activity: {}", activities);
         for (WarehouseActivity activity : activities) {
             if (activity.action() == WarehouseAction.SAVED) {
-                log.error("adding to warehouse in calculation: {}", activity.amount());
+                log.debug("adding to warehouse in calculation: {}", activity.amount());
                 amount += activity.amount();
             } else {
-                log.error("removing to warehouse in calculation: {}", activity.amount());
+                log.debug("removing to warehouse in calculation: {}", activity.amount());
                 amount -= activity.amount();
             }
         }

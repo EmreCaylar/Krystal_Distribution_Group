@@ -12,6 +12,7 @@ import org.springframework.test.web.servlet.MockMvc;
 import org.springframework.test.web.servlet.request.MockMvcRequestBuilders;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 import static org.mockito.ArgumentMatchers.any;
 import static org.mockito.ArgumentMatchers.anyInt;
@@ -52,7 +53,7 @@ public class AppointmentControllerIntegrationTest {
                 .andExpect(status().isOk());
 
         // Verify that the appointment creation use case was called
-        Mockito.verify(makeAppointmentUseCase, times(1)).createAppointment(roundedTime, mockTruck, amount, material);
+        Mockito.verify(makeAppointmentUseCase, times(1)).createAppointment(roundedTime, mockTruck, amount, material, UUID.fromString(""));
     }
 
     @Test
@@ -75,7 +76,7 @@ public class AppointmentControllerIntegrationTest {
                 .andExpect(status().isOk());
 
         // Verify that the appointment creation use case was NOT called due to max appointments
-        Mockito.verify(makeAppointmentUseCase, never()).createAppointment(any(), any(), anyInt(), any());
+        Mockito.verify(makeAppointmentUseCase, never()).createAppointment(any(), any(), anyInt(), any(), any());
     }
 
     // Helper method to round to the nearest hour

@@ -35,10 +35,7 @@ public class WarehouseCurrentCapacityImpl implements WarehouseCurrentCapacityUse
     @Override
     public double getCurrentCapacityPercentage(Warehouse.WarehouseUUID warehouseUUID) {
         Optional<Warehouse> warehouse = warehouseLoadPort.LoadWarehouseOfId(warehouseUUID);
-        log.error("sdisjdoijs {}", warehouse);
-//        int currentCap = warehouse.map(Warehouse::getStock).orElse(0);
         int currentCap = warehouse.get().getStock();
-        log.error("sdisjdoijs {}", currentCap);
         return (double) currentCap / warehouse.get().getCapacityInKT();
     }
 

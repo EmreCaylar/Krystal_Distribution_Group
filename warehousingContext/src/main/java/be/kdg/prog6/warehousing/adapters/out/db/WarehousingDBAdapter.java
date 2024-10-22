@@ -51,7 +51,7 @@ public class WarehousingDBAdapter implements RegisterShipment, MaterialsManageme
     @Override
     public Optional<Warehouse> LoadWarehouseOfId(Warehouse.WarehouseUUID warehouseUUID) {
         Optional<WarehouseJPAEntity> warehouseJPA = warehouseRepository.findById(warehouseUUID.uuid());
-        log.error("loading warehouse of id: {} got: {}", warehouseUUID, warehouseJPA);
+        log.debug("loading warehouse of id: {} got: {}", warehouseUUID, warehouseJPA);
         if(warehouseJPA.isEmpty()){
             return Optional.empty();
         }
@@ -68,13 +68,13 @@ public class WarehousingDBAdapter implements RegisterShipment, MaterialsManageme
     @Override
     public List<Warehouse> LoadWarehouseOfIdWithMaterial(Seller.SellerUUID sellerUUID, String material) {
         RawMaterialJPAEntity rawMaterials = rawMaterialRepository.findByName(material);
-//        log.error("rawMaterial: {}", rawMaterials);
+//        log.debug("rawMaterial: {}", rawMaterials);
         Optional<SellerJPAEntity> seller = sellerRepository.findById(sellerUUID.uuid());
-//        log.error("Seller: {}", seller);
+//        log.debug("Seller: {}", seller);
         List<WarehouseJPAEntity> warehouseJPA = warehouseRepository.findWarehouseJPAEntityByOwnedByAndMaterial(seller, rawMaterials);
         List<Warehouse> warehouseList = new ArrayList<>();
         warehouseJPA.forEach(warehouseJPAEntity -> warehouseList.add(WarehouseMapper.toDomain(warehouseJPAEntity)));
-//        log.error("warehouses: {}", warehouseList);
+//        log.debug("warehouses: {}", warehouseList);
         return warehouseList;
     }
 

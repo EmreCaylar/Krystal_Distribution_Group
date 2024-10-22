@@ -27,7 +27,6 @@ public class WarehouseJPAEntity {
     private RawMaterialJPAEntity material;
 
 
-
     public WarehouseJPAEntity() {
 
     }

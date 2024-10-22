@@ -61,17 +61,17 @@ public class WarehousingController {
 //    }
 
     @GetMapping("/check-capacity")
-    public Map<String, Boolean> checkCapacity(@RequestParam String sellerId, @RequestParam String material) {
-        log.error("received: sellerID {}, material {}", sellerId, material);
+    public Map<UUID, Boolean> checkCapacity(@RequestParam String sellerId, @RequestParam String material) {
+        log.debug("received: sellerID {}, material {}", sellerId, material);
 
         Optional<Warehouse> warehouse = receiveShipmentUseCase.searchWarehouse(new Seller.SellerUUID(UUID.fromString(sellerId)), material);
         double percentage = warehouseCurrentCapacityUseCase.getCurrentCapacityPercentage(warehouse.get().getWarehouseId());
-        log.error("% space: {}", percentage);
+        log.debug("% space: {}", percentage);
         boolean roomForMore = percentage <= 0.80;
-        log.error("enough room: {}", roomForMore);
+        log.debug("enough room: {}", roomForMore);
 
-        Map<String, Boolean> response = new HashMap<>();
-        response.put(warehouse.get().getWarehouseId().toString(), roomForMore);
+        Map<UUID, Boolean> response = new HashMap<>();
+        response.put(warehouse.get().getWarehouseId().uuid(), roomForMore);
 
         return response;
     }

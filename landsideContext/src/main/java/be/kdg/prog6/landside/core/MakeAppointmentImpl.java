@@ -6,15 +6,19 @@ import be.kdg.prog6.landside.ports.in.MakeAppointmentUseCase;
 import be.kdg.prog6.landside.ports.in.MaterialUseCase;
 import be.kdg.prog6.landside.ports.out.AppointmentPort;
 import be.kdg.prog6.landside.ports.out.MaterialPort;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 
 @Service
 public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseCase {
 
 
+    private static final Logger log = LoggerFactory.getLogger(MakeAppointmentImpl.class);
     private final AppointmentPort saveMadeAppointment;
     private final MaterialPort materialPort;
 
@@ -24,8 +28,9 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
     }
 
     @Override
-    public DeliveryAppointment createAppointment(LocalDateTime dateTime, Truck truck, int amount, String material) {
-        DeliveryAppointment appointment = new DeliveryAppointment( truck, dateTime, amount, material);
+    public DeliveryAppointment createAppointment(LocalDateTime dateTime, Truck truck, int amount, String material, UUID uuid) {
+        log.error("uuid: {}", uuid);
+        DeliveryAppointment appointment = new DeliveryAppointment( truck, dateTime, amount, material, uuid);
         saveMadeAppointment.SaveAppointment(appointment);
         return appointment;
     }
