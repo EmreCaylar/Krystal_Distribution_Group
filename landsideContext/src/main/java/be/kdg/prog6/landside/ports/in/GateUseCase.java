@@ -7,6 +7,5 @@ import org.springframework.http.ResponseEntity;
 import java.time.LocalDateTime;
 
 public interface GateUseCase {
-    boolean isAllowedToEnter(String licensePlate, LocalDateTime dateTime);
     DeliveryAppointment truckArrival(String licensePlate, LocalDateTime dateTime);
 }

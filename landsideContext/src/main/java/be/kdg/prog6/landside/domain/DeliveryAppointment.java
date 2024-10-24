@@ -18,8 +18,10 @@ public class DeliveryAppointment {
     private float netWeightDelivered;
     private boolean completed;
     private UUID designatedWarehouse;
+    private boolean isOnSite = false;
+    private float truckWeightOnDeparture;
 
-    public DeliveryAppointment(UUID appointmentId, Truck truck, int amountToBeDelivered, String materialToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse) {
+    public DeliveryAppointment(UUID appointmentId, Truck truck, int amountToBeDelivered, String materialToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse, boolean isOnSite, float weightOnDeparture) {
         this.appointmentId = appointmentId;
         this.truck = truck;
         this.amountToBeDelivered = amountToBeDelivered;
@@ -31,6 +33,8 @@ public class DeliveryAppointment {
         this.netWeightDelivered = netWeightDelivered;
         this.completed = completed;
         this.designatedWarehouse = designatedWarehouse;
+        this.isOnSite = isOnSite;
+        this.truckWeightOnDeparture = weightOnDeparture;
     }
 
     public DeliveryAppointment(Truck truck, LocalDateTime appointmentTime, int amountToBeDelivered, String materialToBeDelivered, UUID designatedWarehouse) {
@@ -47,6 +51,14 @@ public class DeliveryAppointment {
         this.appointmentTime = appointmentTime;
         this.completed = isComplete;
         this.designatedWarehouse = designatedWarehouse;
+    }
+
+    public boolean isOnSite() {
+        return isOnSite;
+    }
+
+    public void setOnSite(boolean onSite) {
+        isOnSite = onSite;
     }
 
     public boolean isCompleted() {
@@ -129,6 +141,14 @@ public class DeliveryAppointment {
         this.truckWeightOnArrival = truckWeightOnArrival;
     }
 
+    public float getTruckWeightOnDeparture() {
+        return truckWeightOnDeparture;
+    }
+
+    public void setTruckWeightOnDeparture(float truckWeightOnDeparture) {
+        this.truckWeightOnDeparture = truckWeightOnDeparture;
+    }
+
     public float getNetWeightDelivered() {
         return netWeightDelivered;
     }
@@ -168,13 +188,28 @@ public class DeliveryAppointment {
 
     public void recordArrival(LocalDateTime actualArrivalTime) {
         this.actualArrivalTime = actualArrivalTime;
+        this.isOnSite = true;
     }
 
     public void recordDeparture(LocalDateTime departureTime) {
         this.departureTime = departureTime;
+        this.isOnSite = false;
+        this.completed = true;
     }
 
     public Boolean isAllowedToEnter(String licensePLate){
         return Objects.equals(this.truck.getLicensePlate(), licensePLate);
+    }
+
+    public void setWeight(float weight){
+        this.truckWeightOnArrival = weight;
+    }
+
+    public boolean weightChecksOnIn(){
+        return truck.getGrossWeight() == truckWeightOnArrival;
+    }
+
+    public boolean weightChecksOnOut(){
+        return amountToBeDelivered == netWeightDelivered && truckWeightOnArrival - truckWeightOnDeparture == netWeightDelivered;
     }
 }

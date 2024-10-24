@@ -27,13 +27,6 @@ public class GateFunctionsImpl implements GateUseCase {
     }
 
     @Override
-    public boolean isAllowedToEnter(String licensePlate, LocalDateTime dateTime) {
-        Truck truck = truckPort.getTruck(licensePlate);
-        DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
-        return isWithinSameHour(appointment.getAppointmentTime(), dateTime);
-    }
-
-    @Override
     public DeliveryAppointment truckArrival(String licensePlate, LocalDateTime dateTime) {
         try {
             List<DeliveryAppointment> appointments = appointmentPort.getAppointmentsAtHour(dateTime);
@@ -53,13 +46,5 @@ public class GateFunctionsImpl implements GateUseCase {
         } catch (Exception e) {
             throw new RuntimeException("Error during truck arrival check", e);
         }
-    }
-
-
-    private static boolean isWithinSameHour(LocalDateTime firstDateTime, LocalDateTime secondDateTime) {
-        return firstDateTime.getYear() == secondDateTime.getYear() &&
-                firstDateTime.getMonth() == secondDateTime.getMonth() &&
-                firstDateTime.getDayOfMonth() == secondDateTime.getDayOfMonth() &&
-                firstDateTime.getHour() == secondDateTime.getHour();
     }
 }

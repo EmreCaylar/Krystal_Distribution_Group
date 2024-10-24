@@ -5,6 +5,7 @@ import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
 import be.kdg.prog6.landside.ports.in.GateUseCase;
 import be.kdg.prog6.landside.ports.in.MakeAppointmentUseCase;
 import be.kdg.prog6.landside.ports.in.MaterialUseCase;
+import be.kdg.prog6.landside.ports.in.WeighingBridgeUseCase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
@@ -22,12 +23,14 @@ public class LandsideController {
 private final MakeAppointmentUseCase makeAppointmentUseCase;
 private final GateUseCase gateUseCase;
 private final MaterialUseCase materialUseCase;
+private final WeighingBridgeUseCase weighingBridgeUseCase;
 
 
-    public LandsideController(MakeAppointmentUseCase makeAppointmentUseCase, GateUseCase gateUseCase, MaterialUseCase materialUseCase) {
+    public LandsideController(MakeAppointmentUseCase makeAppointmentUseCase, GateUseCase gateUseCase, MaterialUseCase materialUseCase, WeighingBridgeUseCase weighingBridgeUseCase) {
         this.makeAppointmentUseCase = makeAppointmentUseCase;
         this.gateUseCase = gateUseCase;
         this.materialUseCase = materialUseCase;
+        this.weighingBridgeUseCase = weighingBridgeUseCase;
     }
 
     @GetMapping("/hello")
@@ -42,10 +45,6 @@ private final MaterialUseCase materialUseCase;
 
     @PostMapping("/gate/truck/{licensePlate}/time/{time}")
     public ResponseEntity<String> truckArrivalAtGate(@PathVariable String licensePlate, @PathVariable LocalDateTime time){
-
-//        if (gateUseCase.isAllowedToEnter(licensePlate, time)){
-//
-//        }
         try {
             if (gateUseCase.truckArrival(licensePlate, time) != null){
                 return ResponseEntity.status(HttpStatus.FOUND)
@@ -57,6 +56,15 @@ private final MaterialUseCase materialUseCase;
 
         } catch (Exception e){
             throw new NoSuchElementException("Error: ", e);
+        }
+    }
+
+    @PostMapping("/weighingBridge/in/licensePlate/{licensePlate}")
+    public ResponseEntity<String> truckWeighIn(@PathVariable String licensePlate, @RequestParam float weight){
+        if (weighingBridgeUseCase.weightIn(licensePlate, weight)) {
+            return ResponseEntity.ok().body("yeee");
+        }else {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong");
         }
     }
 

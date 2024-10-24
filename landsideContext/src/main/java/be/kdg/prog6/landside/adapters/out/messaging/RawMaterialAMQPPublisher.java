@@ -31,11 +31,11 @@ public class RawMaterialAMQPPublisher {
     }
 
     public void publishRawMaterial(RawMaterialDTO rawMaterialDTO) {
-        log.info("Publishing event for raw material: name = {}, id = {}", rawMaterialDTO.getName(), rawMaterialDTO.getId());
+        log.info("Publishing Event for raw material: name = {}, id = {}", rawMaterialDTO.getName(), rawMaterialDTO.getId());
 
         var eventHeader = EventHeader.builder()
                 .eventID(UUID.randomUUID())
-                .eventCatalog(EventCatalog.AGENDA_ACTIVITY_CREATED) // Change this to your event catalog
+                .eventCatalog(EventCatalog.AGENDA_ACTIVITY_CREATED) // Change this to your Event catalog
                 .build();
 
         try {

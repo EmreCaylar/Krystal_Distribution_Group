@@ -2,10 +2,8 @@ package be.kdg.prog6.events;
 
 
 public enum EventCatalog {
-    AGENDA_ACTIVITY_CREATED("Agenda Activity Created Event"),
-    APPOINTMENT_MADE("Appointment Made Event"),
-    RAW_MATERIAL_CREATED("Raw Material CREATED Event"),
-    TRUCK_CREATED("Truck Created Event");
+    TRUCK_WEIGH_IN("Truck has been weighed in"),
+    TRUCK_WEIGH_out("Truck has been weighed out");
 
     private final String description;
 

@@ -29,6 +29,8 @@ public class AppointmentJPAEntity {
     private float netWeightDelivered;
     private boolean isCompleted;
     private UUID designatedWarehouse;
+    private boolean isOnSite;
+    private float weightOnDeparture;
 
 
     public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime, TruckJPAEntity truck) {
@@ -70,7 +72,7 @@ public class AppointmentJPAEntity {
         this.netWeightDelivered = netWeightDelivered;
     }
 
-    public AppointmentJPAEntity(UUID appointmentId, TruckJPAEntity truckJPA, String materialToBeDelivered, int amountToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse) {
+    public AppointmentJPAEntity(UUID appointmentId, TruckJPAEntity truckJPA, String materialToBeDelivered, int amountToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse, boolean isOnSite, float weightOnDeparture) {
         this.appointment = appointmentId;
         this.dateTime = appointmentTime;
         this.amountToBeDelivered = amountToBeDelivered;
@@ -82,6 +84,16 @@ public class AppointmentJPAEntity {
         this.truckWeightOnArrival = truckWeightOnArrival;
         this.netWeightDelivered = netWeightDelivered;
         this.isCompleted = completed;
+        this.isOnSite = isOnSite;
+        this.weightOnDeparture = weightOnDeparture;
+    }
+
+    public boolean isOnSite() {
+        return isOnSite;
+    }
+
+    public void setOnSite(boolean onSite) {
+        isOnSite = onSite;
     }
 
     public LocalDateTime getActualArrivalTime() {
@@ -178,6 +190,14 @@ public class AppointmentJPAEntity {
 
     public void setCompleted(boolean completed) {
         isCompleted = completed;
+    }
+
+    public float getWeightOnDeparture() {
+        return weightOnDeparture;
+    }
+
+    public void setWeightOnDeparture(float weightOnDeparture) {
+        this.weightOnDeparture = weightOnDeparture;
     }
 
     @Override

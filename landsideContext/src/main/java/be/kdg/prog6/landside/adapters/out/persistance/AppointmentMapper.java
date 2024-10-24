@@ -27,7 +27,9 @@ public class AppointmentMapper {
                     deliveryAppointment.getTruckWeightOnArrival(),
                     deliveryAppointment.getNetWeightDelivered(),
                     deliveryAppointment.isCompleted(),
-                    deliveryAppointment.getDesignatedWarehouse()
+                    deliveryAppointment.getDesignatedWarehouse(),
+                    deliveryAppointment.isOnSite(),
+                    deliveryAppointment.getTruckWeightOnDeparture()
             );
         }
 
@@ -43,7 +45,9 @@ public class AppointmentMapper {
                     appointmentJPA.getTruckWeightOnArrival(),
                     appointmentJPA.getNetWeightDelivered(),
                     appointmentJPA.isCompleted(),
-                    appointmentJPA.getDesignatedWarehouse()
+                    appointmentJPA.getDesignatedWarehouse(),
+                    appointmentJPA.isOnSite(),
+                    appointmentJPA.getWeightOnDeparture()
             );
         }
 }
