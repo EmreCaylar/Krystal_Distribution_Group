@@ -1,0 +1,51 @@
+package be.kdg.prog6.config;
+
+import org.springframework.amqp.core.BindingBuilder;
+import org.springframework.amqp.core.Queue;
+import org.springframework.amqp.core.TopicExchange;
+import org.springframework.context.annotation.Bean;
+import org.springframework.context.annotation.Configuration;
+import org.springframework.amqp.core.*;
+
+@Configuration
+public class RabbitMQTopology {
+//        public static final String AGENDA_ACTIVITY_EVENTS_FAN_OUT = "agenda.activity.events.fanout";
+        public static final String WAREHOUSE_AVAILABLE_SPACE_TOPIC = "warehouse.events.topic";
+//        public static final String WAREHOUSE_AVAILABLE_SPACE_RESPONSE_TOPIC = "warehouse.events.answer.fanout";
+        public static final String WAREHOUSE_EVENTS_QUEUE = "warehouse-queue";
+//        public static final String WAREHOUSE_EVENTS_ANSWER_QUEUE = "warehouse-answer-queue";
+
+
+        @Bean
+        TopicExchange warehouseEventsExchange() {
+                return new TopicExchange(WAREHOUSE_AVAILABLE_SPACE_TOPIC);
+
+        }
+
+        @Bean
+        Queue warehouseEventsQueue() {
+                return new Queue(WAREHOUSE_EVENTS_QUEUE);
+        }
+
+        @Bean
+        Binding eventsBindingWarehouse(TopicExchange warehouseEventsExchange, Queue warehouseEventsQueue) {
+                return BindingBuilder.bind(warehouseEventsQueue).to(warehouseEventsExchange).with("create.appointment");
+        }
+
+//        @Bean
+//        TopicExchange warehouseEventAnswer(){
+//                return new TopicExchange(WAREHOUSE_AVAILABLE_SPACE_RESPONSE_TOPIC);
+//        }
+//
+//        @Bean
+//        Queue warehouseEventsAnswerQueue() {
+//                return new Queue(WAREHOUSE_EVENTS_ANSWER_QUEUE);
+//        }
+//
+//
+//        @Bean
+//        Binding eventsBindingWarehouseAnswer(TopicExchange warehouseEventsExchange, Queue warehouseEventsQueue) {
+//                return BindingBuilder.bind(warehouseEventsQueue).to(warehouseEventsExchange).with("warehouse.#");
+//        }
+
+}

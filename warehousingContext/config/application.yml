@@ -26,3 +26,10 @@ spring:
   sql:
     init:
       mode: always
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: myuser
+    password: mypassword
+

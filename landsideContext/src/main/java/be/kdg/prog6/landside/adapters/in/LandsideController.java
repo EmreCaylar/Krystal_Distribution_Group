@@ -6,13 +6,9 @@ import be.kdg.prog6.landside.ports.in.GateUseCase;
 import be.kdg.prog6.landside.ports.in.MakeAppointmentUseCase;
 import be.kdg.prog6.landside.ports.in.MaterialUseCase;
 import be.kdg.prog6.landside.ports.in.WeighingBridgeUseCase;
-import org.slf4j.Logger;
-import org.slf4j.LoggerFactory;
 import org.springframework.http.HttpStatus;
-import org.springframework.http.HttpStatusCode;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
-import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDateTime;
 import java.util.NoSuchElementException;
@@ -62,7 +58,7 @@ private final WeighingBridgeUseCase weighingBridgeUseCase;
     @PostMapping("/weighingBridge/in/licensePlate/{licensePlate}")
     public ResponseEntity<String> truckWeighIn(@PathVariable String licensePlate, @RequestParam float weight){
         if (weighingBridgeUseCase.weightIn(licensePlate, weight)) {
-            return ResponseEntity.ok().body("yeee");
+            return ResponseEntity.ok().body("You may continue to warehouse: " + weighingBridgeUseCase.getWarehouse(licensePlate).toString());
         }else {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong");
         }

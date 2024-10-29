@@ -46,6 +46,14 @@ spring:
     username: ${DATASOURCE_USER:user}
     password: ${DATASOURCE_PASS:password}
 
+
+  rabbitmq:
+    host: localhost
+    port: 5672
+    username: myuser
+    password: mypassword
+
+
 ## landside Context Configuration
 #landsideContext:
 #  datasource:

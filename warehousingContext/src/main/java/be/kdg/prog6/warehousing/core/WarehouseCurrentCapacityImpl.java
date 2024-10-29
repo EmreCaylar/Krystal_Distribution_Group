@@ -1,7 +1,11 @@
 package be.kdg.prog6.warehousing.core;
 
+import be.kdg.prog6.warehousing.adapters.in.messaging.DeliverEventCommand;
+import be.kdg.prog6.warehousing.adapters.in.messaging.WarehouseEvent;
+import be.kdg.prog6.warehousing.domain.Seller;
 import be.kdg.prog6.warehousing.domain.Warehouse;
 import be.kdg.prog6.warehousing.domain.WarehouseActivity;
+import be.kdg.prog6.warehousing.ports.in.ReceiveShipmentUseCase;
 import be.kdg.prog6.warehousing.ports.in.WarehouseCurrentCapacityUseCase;
 import be.kdg.prog6.warehousing.ports.out.WarehouseLoadPort;
 import org.slf4j.Logger;
@@ -10,14 +14,17 @@ import org.springframework.stereotype.Service;
 
 import java.util.List;
 import java.util.Optional;
+import java.util.UUID;
 
 @Service
 public class WarehouseCurrentCapacityImpl implements WarehouseCurrentCapacityUseCase {
     private static final Logger log = LoggerFactory.getLogger(WarehouseCurrentCapacityImpl.class);
     private final WarehouseLoadPort warehouseLoadPort;
+    private ReceiveShipmentUseCase receiveShipmentUseCase;
 
-    public WarehouseCurrentCapacityImpl(WarehouseLoadPort warehouseLoadPort) {
+    public WarehouseCurrentCapacityImpl(WarehouseLoadPort warehouseLoadPort, ReceiveShipmentUseCase receiveShipmentUseCase) {
         this.warehouseLoadPort = warehouseLoadPort;
+        this.receiveShipmentUseCase = receiveShipmentUseCase;
     }
 
     @Override
@@ -39,5 +46,14 @@ public class WarehouseCurrentCapacityImpl implements WarehouseCurrentCapacityUse
         return (double) currentCap / warehouse.get().getCapacityInKT();
     }
 
+    @Override
+    public WarehouseEvent getCurrentCapacityPercentage(DeliverEventCommand command) {
+        Optional<Warehouse> warehouse = receiveShipmentUseCase.searchWarehouse(new Seller.SellerUUID(UUID.fromString(command.getSellerId())), command.getMaterial());
 
+        int currentCap = warehouse.get().getStock();
+        double db = (double) currentCap / warehouse.get().getCapacityInKT();
+
+//        boolean roomForMore = percentage <= 0.80;
+        return new WarehouseEvent(warehouse.get().getWarehouseId().uuid(), db <= 0.80);
+    }
 }

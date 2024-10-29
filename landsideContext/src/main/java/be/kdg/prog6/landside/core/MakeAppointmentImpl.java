@@ -1,5 +1,7 @@
 package be.kdg.prog6.landside.core;
 
+import be.kdg.prog6.landside.adapters.out.messaging.WarehouseCommand;
+import be.kdg.prog6.landside.adapters.out.messaging.DeliverEvent;
 import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.Truck;
@@ -7,6 +9,7 @@ import be.kdg.prog6.landside.ports.in.MakeAppointmentUseCase;
 import be.kdg.prog6.landside.ports.in.MaterialUseCase;
 import be.kdg.prog6.landside.ports.out.AppointmentPort;
 import be.kdg.prog6.landside.ports.out.MaterialPort;
+import be.kdg.prog6.landside.ports.out.PublishingEvent;
 import be.kdg.prog6.landside.ports.out.SaveLoadedTruck;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,13 +32,54 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
     private final MaterialPort materialPort;
     private final RestTemplate restTemplate;
     private final SaveLoadedTruck saveLoadedTruck;
+    private final PublishingEvent publishingEvent;
 
-    public MakeAppointmentImpl(AppointmentPort saveMadeAppointment, MaterialPort materialPort, RestTemplate restTemplate, SaveLoadedTruck saveLoadedTruck) {
+    public MakeAppointmentImpl(AppointmentPort saveMadeAppointment, MaterialPort materialPort, RestTemplate restTemplate, SaveLoadedTruck saveLoadedTruck, PublishingEvent publishingEvent) {
         this.saveMadeAppointment = saveMadeAppointment;
         this.materialPort = materialPort;
         this.restTemplate = restTemplate;
         this.saveLoadedTruck = saveLoadedTruck;
+        this.publishingEvent = publishingEvent;
     }
+
+//    @Override
+//    public ResponseEntity<String> createAppointment(AppointmentDTO appointmentDTO) {
+//        Truck truck = new Truck(appointmentDTO.licensePlate(), appointmentDTO.truckWeightGross(), appointmentDTO.truckWeightNet());
+//        saveLoadedTruck.SaveTruck(truck);
+//        LocalDateTime roundedTime = roundToNearestHour(appointmentDTO.appointmentDateTime());
+//
+//        String apiUrl = "http://localhost:8090/api/warehousing/check-capacity?sellerId=" + appointmentDTO.sellerId() + "&material=" + appointmentDTO.material();
+//        Map<UUID, Boolean> response = restTemplate.getForObject(apiUrl, Map.class);
+//
+//        String uuid = "";
+//        Boolean roomForMore = null;
+//        if (!response.isEmpty()) {
+//            // Use iterator to get the first entry
+//            Map.Entry<UUID, Boolean> firstEntry = response.entrySet().iterator().next();
+//
+//            // Print the first key-value pair
+//            uuid = String.valueOf(firstEntry.getKey());
+//            roomForMore = firstEntry.getValue();
+//
+//        }
+//        DeliverEvent deliverEvent = new DeliverEvent(appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
+//        publishingEvent.publish(deliverEvent);
+//
+//        if (Boolean.FALSE.equals(roomForMore)) {
+//            return ResponseEntity.badRequest().body("Not enough space in the warehouse for this delivery.");
+//        }
+//
+//        // Check if the maximum number of appointments has been reached
+//        if (amountOfAppointments(roundedTime)){
+//            DeliveryAppointment appointment = new DeliveryAppointment( truck, appointmentDTO.appointmentDateTime(), appointmentDTO.amount(), appointmentDTO.material(), UUID.fromString(uuid));
+//            saveMadeAppointment.SaveAppointment(appointment);
+//            return ResponseEntity.status(HttpStatus.CREATED)
+//                    .body("The appointment has been made");
+//        } else {
+//            return ResponseEntity.status(HttpStatus.FORBIDDEN)
+//                    .body("The maximum amount of appointments has been reached for this date.");
+//        }
+//    }
 
     @Override
     public ResponseEntity<String> createAppointment(AppointmentDTO appointmentDTO) {
@@ -43,28 +87,17 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
         saveLoadedTruck.SaveTruck(truck);
         LocalDateTime roundedTime = roundToNearestHour(appointmentDTO.appointmentDateTime());
 
-        // TODO: use projecting instead of api call
-        String apiUrl = "http://localhost:8090/api/warehousing/check-capacity?sellerId=" + appointmentDTO.sellerId() + "&material=" + appointmentDTO.material();
-        Map<UUID, Boolean> response = restTemplate.getForObject(apiUrl, Map.class);
+        DeliverEvent deliverEvent = new DeliverEvent(appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
+        WarehouseCommand warehouse = publishingEvent.publish(deliverEvent);
 
-        String uuid = "";
-        Boolean roomForMore = null;
-        if (!response.isEmpty()) {
-            // Use iterator to get the first entry
-            Map.Entry<UUID, Boolean> firstEntry = response.entrySet().iterator().next();
 
-            // Print the first key-value pair
-            uuid = String.valueOf(firstEntry.getKey());
-            roomForMore = firstEntry.getValue();
-
-        }
-        if (Boolean.FALSE.equals(roomForMore)) {
+        if (Boolean.FALSE.equals(warehouse.isHasSpace())) {
             return ResponseEntity.badRequest().body("Not enough space in the warehouse for this delivery.");
         }
 
         // Check if the maximum number of appointments has been reached
         if (amountOfAppointments(roundedTime)){
-            DeliveryAppointment appointment = new DeliveryAppointment( truck, appointmentDTO.appointmentDateTime(), appointmentDTO.amount(), appointmentDTO.material(), UUID.fromString(uuid));
+            DeliveryAppointment appointment = new DeliveryAppointment( truck, appointmentDTO.appointmentDateTime(), appointmentDTO.amount(), appointmentDTO.material(), UUID.fromString(warehouse.getWarehouseId()));
             saveMadeAppointment.SaveAppointment(appointment);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body("The appointment has been made");
@@ -73,6 +106,21 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
                     .body("The maximum amount of appointments has been reached for this date.");
         }
     }
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
 
 
     @Override

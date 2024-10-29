@@ -5,6 +5,7 @@
 ### GET request to example server
 GET http://localhost:8090/api/landside/hello
 
+
 ### Create appointment using DTO
 
 POST http://localhost:8090/api/landside/appointment
