@@ -24,7 +24,6 @@ public class DeliveryEventListener {
 
     @RabbitListener(queues = DELIVERY_EVENTS_QUEUE)
     boolean getEvent(String deliverEvent){
-        log.error("received shipment continuing with processing........");
         IncomingShipmentCommand command = IncomingShipmentCommand.fromString(deliverEvent);
 
         return receiveShipmentUseCase.receiveShipment(command);

@@ -83,7 +83,6 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
     @Override
     public ResponseEntity<String> createAppointment(AppointmentDTO appointmentDTO) {
         Truck truck = new Truck(appointmentDTO.licensePlate(), appointmentDTO.truckWeightGross(), appointmentDTO.truckWeightNet());
-        saveLoadedTruck.SaveTruck(truck);
         LocalDateTime roundedTime = roundToNearestHour(appointmentDTO.appointmentDateTime());
 
         WeighInEvent deliverEvent = new WeighInEvent(appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
@@ -97,6 +96,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
         // Check if the maximum number of appointments has been reached
         if (amountOfAppointments(roundedTime)){
             DeliveryAppointment appointment = new DeliveryAppointment( truck, appointmentDTO.appointmentDateTime(), appointmentDTO.amount(), appointmentDTO.material(), UUID.fromString(warehouse.getWarehouseId()));
+            saveLoadedTruck.SaveTruck(truck);
             saveMadeAppointment.SaveAppointment(appointment);
             return ResponseEntity.status(HttpStatus.CREATED)
                     .body("The appointment has been made");

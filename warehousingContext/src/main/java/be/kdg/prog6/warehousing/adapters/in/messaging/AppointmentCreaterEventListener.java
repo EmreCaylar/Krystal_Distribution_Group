@@ -23,6 +23,7 @@ public class AppointmentCreaterEventListener {
     String getEvent(String deliverEvent){
         WeighInEvent command = WeighInEvent.fromString(deliverEvent);
 
+        System.out.println("Received Event Data: " + deliverEvent); // Debugging output
         return wareHouseUseCase.getCurrentCapacityPercentage(command).toString();
     }
 }

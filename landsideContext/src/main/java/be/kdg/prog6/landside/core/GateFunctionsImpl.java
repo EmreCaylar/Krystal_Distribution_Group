@@ -36,7 +36,6 @@ public class GateFunctionsImpl implements GateUseCase {
             for (DeliveryAppointment appointment : appointments) {
                 if (appointment.isAllowedToEnter(licensePlate)) {
                     appointment.recordArrival(LocalDateTime.now());
-                    log.error("updating appointment: {}", appointment);
                     appointmentPort.SaveAppointment(appointment);
                     return appointment;
                 }

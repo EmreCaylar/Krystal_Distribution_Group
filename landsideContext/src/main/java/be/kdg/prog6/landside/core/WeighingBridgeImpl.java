@@ -5,13 +5,17 @@ import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.in.WeighingBridgeUseCase;
 import be.kdg.prog6.landside.ports.out.AppointmentPort;
 import be.kdg.prog6.landside.ports.out.TruckPort;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.Optional;
 import java.util.UUID;
 
 @Service
 public class WeighingBridgeImpl implements WeighingBridgeUseCase {
+    private static final Logger log = LoggerFactory.getLogger(WeighingBridgeImpl.class);
     private AppointmentPort appointmentPort;
     private TruckPort truckPort;
 
@@ -22,15 +26,31 @@ public class WeighingBridgeImpl implements WeighingBridgeUseCase {
 
     @Override
     public boolean weightIn(String licensePlate, float weight) {
+        log.error("checking........ ");
         Truck truck = truckPort.getTruck(licensePlate);
         DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
         appointment.setWeight(weight);
-        return appointment.weightChecksOnIn();
+        appointmentPort.SaveAppointment(appointment);
+        if (appointment.weightChecksOnIn()){
+            log.error("check success");
+            return true;
+        }else {
+            log.error("check fail");
+            return false;
+        }
     }
 
     @Override
-    public void weighOut() {
-
+    public boolean weighOut(String licensePlate, float weight) {
+        Truck truck = truckPort.getTruck(licensePlate);
+        DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
+        appointment.setTruckWeightOnDeparture(weight);
+        appointment.setCompleted(true);
+        appointment.setOnSite(false);
+        appointment.setDepartureTime(LocalDateTime.now());
+        appointment.setNetWeightDelivered(appointment.getTruckWeightOnArrival() - weight);
+        appointmentPort.SaveAppointment(appointment);
+        return appointment.weightChecksOnOut();
     }
 
     @Override

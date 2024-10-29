@@ -55,8 +55,8 @@ public class LandsideController {
     }
 
     @PostMapping("/weighingBridge/in/licensePlate/{licensePlate}")
-    public ResponseEntity<String> truckWeighIn(@PathVariable String licensePlate, @RequestParam float weight){
-        if (weighingBridgeUseCase.weightIn(licensePlate, weight)) {
+    public ResponseEntity<String> truckWeighIn(@PathVariable String licensePlate, @RequestParam String weight){
+        if (weighingBridgeUseCase.weightIn(licensePlate, Float.parseFloat(weight))) {
             return ResponseEntity.ok().body("You may continue to warehouse: " + weighingBridgeUseCase.getWarehouse(licensePlate).toString());
         }else {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong");
@@ -74,10 +74,10 @@ public class LandsideController {
 
     @PostMapping("/weighingBridge/out/licensePlate/{licensePlate}")
     public ResponseEntity<String> truckWeighOut(@PathVariable String licensePlate, @RequestParam float weight){
-//        if (weighingBridgeUseCase.weighOut(licensePlate, weight);) {
-            return ResponseEntity.ok().body("You may continue to warehouse: " + weighingBridgeUseCase.getWarehouse(licensePlate).toString());
-//        }else {
-//            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong");
-//        }
+        if (weighingBridgeUseCase.weighOut(licensePlate, weight)) {
+            return ResponseEntity.ok().body("Thank you for delivering your goods, you may leave now");
+        }else {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong");
+        }
     }
 }

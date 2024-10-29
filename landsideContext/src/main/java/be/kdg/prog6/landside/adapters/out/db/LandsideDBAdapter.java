@@ -41,11 +41,9 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
 
     @Override
     public void SaveAppointment(DeliveryAppointment deliveryAppointment) {
-        logger.error("appointment before saving: {}", deliveryAppointment);
 
 //        AppointmentJPAEntity appointmentJPA = new AppointmentJPAEntity(deliveryAppointment.getAppointmentId(), deliveryAppointment.getAppointmentTime(), truckRepository.findByLicensePlate(deliveryAppointment.getTruck().getLicensePlate()), deliveryAppointment.getMaterialToBeDelivered(), deliveryAppointment.getAmountToBeDelivered(), deliveryAppointment.getDesignatedWarehouse());
         AppointmentJPAEntity app = AppointmentMapper.toJPA(deliveryAppointment, truckRepository.findByLicensePlate(deliveryAppointment.getTruck().getLicensePlate()));
-        logger.error("to save: {}", app);
         appointmentRepository.save(app);
     }
 

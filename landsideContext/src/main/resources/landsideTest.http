@@ -1,31 +1,36 @@
-@sellerId = "b239f3d4-1c24-4a78-8dd3-3bb21f78e203"
-@licensePlate = ABC123
-@appointmentTime = 2024-11-15T12:00:00
+### @env dev
 
 ### GET request to example server
 GET http://localhost:8090/api/landside/hello
 
 
-### Create appointment using DTO
+### 1. Create appointment using DTO
 
 POST http://localhost:8090/api/landside/appointment
 Content-Type: application/json
 
 {
-"sellerId": {{sellerId}} ,
-"appointmentDateTime": "{{appointmentTime}}",
-"licensePlate": "{{licensePlate}}",
-"material": "cement",
-"amount": 50,
-"truckWeightNet": 10,
-"truckWeightGross": 60
+  "sellerId": "{{sellerId}}",
+  "appointmentDateTime": "{{appointmentTime}}",
+  "licensePlate": "{{licensePlate}}",
+  "material": "cement",
+  "amount": 50,
+  "truckWeightNet": 10,
+  "truckWeightGross": 60
 }
-
-### Truck arrival
+### 2. Truck arrival
 
 POST http://localhost:8090/api/landside/gate/truck/{{licensePlate}}/time/{{appointmentTime}}
 
+### 3. Truck weigh in
 
-### Conveyor
+POST http://localhost:8090/api/landside/weighingBridge/in/licensePlate/{{licensePlate}}?weight=60
+
+
+### 4. Conveyor
 
 POST http://localhost:8090/api/landside/conveyorBelt/licensePlate/{{licensePlate}}
+
+### 5. Truck weigh out
+
+POST http://localhost:8090/api/landside/weighingBridge/out/licensePlate/{{licensePlate}}?weight=10

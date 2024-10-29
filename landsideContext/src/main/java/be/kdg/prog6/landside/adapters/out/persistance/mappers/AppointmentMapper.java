@@ -11,7 +11,6 @@ public class AppointmentMapper {
     private static final Logger log = LoggerFactory.getLogger(AppointmentMapper.class);
 
     public static AppointmentJPAEntity toJPA(DeliveryAppointment deliveryAppointment, TruckJPAEntity truckJPA) {
-            log.error("Amount to deliver: {}", deliveryAppointment.getAmountToBeDelivered());
             return new AppointmentJPAEntity(
                     deliveryAppointment.getAppointmentId(),
                     truckJPA,
