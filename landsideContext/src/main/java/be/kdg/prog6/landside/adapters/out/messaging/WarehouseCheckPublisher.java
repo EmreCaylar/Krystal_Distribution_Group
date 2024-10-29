@@ -1,6 +1,5 @@
 package be.kdg.prog6.landside.adapters.out.messaging;
 
-import be.kdg.prog6.landside.adapters.out.messaging.commands.DeliveryCommand;
 import be.kdg.prog6.landside.adapters.out.messaging.commands.WarehouseCommand;
 import be.kdg.prog6.landside.adapters.out.messaging.eventEntity.WeighInEvent;
 import be.kdg.prog6.landside.ports.out.PublishingEvent;
