@@ -23,12 +23,11 @@ public class DeliveryEventListener {
     }
 
     @RabbitListener(queues = DELIVERY_EVENTS_QUEUE)
-    String getEvent(String deliverEvent){
+    boolean getEvent(String deliverEvent){
         log.error("received shipment continuing with processing........");
         IncomingShipmentCommand command = IncomingShipmentCommand.fromString(deliverEvent);
-        receiveShipmentUseCase.receiveShipment(command);
-        log.error(warehouseCurrentCapacityUseCase.getCapacityHistory(command.warehouse()).toString());
 
-        return null;
+        return receiveShipmentUseCase.receiveShipment(command);
+
     }
 }

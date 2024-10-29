@@ -28,16 +28,20 @@ public class IncomingShipmentImpl implements ReceiveShipmentUseCase {
 
     @Override
     @Transactional
-    public void receiveShipment(IncomingShipmentCommand incomingShipmentCommand) {
+    public boolean receiveShipment(IncomingShipmentCommand incomingShipmentCommand) {
         registerShipment.saveShipment(incomingShipmentCommand);
         Warehouse warehouse;
 
         Optional<Warehouse> optionalWarehouse = warehouseLoadPort.LoadWarehouseOfId(incomingShipmentCommand.warehouse());
-
-        warehouse = optionalWarehouse.get();
-        updateWarehouseStockPort.updateWarehouse(warehouse);
-        WarehouseActivity warehouseActivity = warehouse.saveStock(incomingShipmentCommand.amount());
-        warehouseActivityCreatePort.forEach(port -> port.createWarehouseActivity(warehouse.getWarehouseId(), warehouseActivity));
+        if (optionalWarehouse.isEmpty()){
+            return false;
+        } else {
+            warehouse = optionalWarehouse.get();
+            updateWarehouseStockPort.updateWarehouse(warehouse);
+            WarehouseActivity warehouseActivity = warehouse.saveStock(incomingShipmentCommand.amount());
+            warehouseActivityCreatePort.forEach(port -> port.createWarehouseActivity(warehouse.getWarehouseId(), warehouseActivity));
+            return true;
+        }
     }
 
     @Override

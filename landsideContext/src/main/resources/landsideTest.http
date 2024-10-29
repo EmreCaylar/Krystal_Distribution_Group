@@ -1,5 +1,5 @@
 @sellerId = "b239f3d4-1c24-4a78-8dd3-3bb21f78e203"
-@licensePlate = ABC12
+@licensePlate = ABC123
 @appointmentTime = 2024-11-15T12:00:00
 
 ### GET request to example server
@@ -16,9 +16,9 @@ Content-Type: application/json
 "appointmentDateTime": "{{appointmentTime}}",
 "licensePlate": "{{licensePlate}}",
 "material": "cement",
-"amount": 500,
+"amount": 50,
 "truckWeightNet": 10,
-"truckWeightGross": 510
+"truckWeightGross": 60
 }
 
 ### Truck arrival

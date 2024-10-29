@@ -1,6 +1,5 @@
 package be.kdg.prog6.landside.adapters.out.messaging;
 
-import be.kdg.prog6.landside.adapters.out.messaging.commands.DeliveryCommand;
 import be.kdg.prog6.landside.adapters.out.messaging.eventEntity.DeliveryEvent;
 import be.kdg.prog6.landside.adapters.out.messaging.eventEntity.WeighInEvent;
 import be.kdg.prog6.landside.ports.out.DeliveryEventPort;
@@ -18,11 +17,13 @@ public class DeliveryAMQPPublisher implements DeliveryEventPort {
     }
 
     @Override
-    public DeliveryCommand publishDelivery(DeliveryEvent deliveryEvent) {
+    public boolean publishDelivery(DeliveryEvent deliveryEvent) {
         final String routingKey = "create.delivery";
 //
         var response = rabbitTemplate.convertSendAndReceive(MATERIAL_DELIVERY_TOPIC, routingKey, deliveryEvent.toString());
-//        return DeliveryCommand.fromString(response.toString());
-        return null;
+//        return DeliveryCommand.f
+//        romString(response.toString());
+
+        return Boolean.valueOf(response.toString());
     }
 }

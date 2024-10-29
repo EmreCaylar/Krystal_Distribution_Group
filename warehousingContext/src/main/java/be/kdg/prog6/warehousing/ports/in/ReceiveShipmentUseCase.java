@@ -7,7 +7,7 @@ import be.kdg.prog6.warehousing.domain.Warehouse;
 import java.util.Optional;
 
 public interface ReceiveShipmentUseCase {
-    void receiveShipment(IncomingShipmentCommand incomingShipmentCommand);
+    boolean receiveShipment(IncomingShipmentCommand incomingShipmentCommand);
 
     Optional<Warehouse> searchWarehouse(Seller.SellerUUID sellerUUID, String materials);
 
