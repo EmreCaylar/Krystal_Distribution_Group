@@ -1,8 +1,6 @@
-package be.kdg.prog6.landside.adapters.out.db;
+package be.kdg.prog6.landside.adapters.out.db.entities;
 
-import be.kdg.prog6.landside.domain.Truck;
 import jakarta.persistence.*;
-import org.hibernate.annotations.GenericGenerator;
 import org.hibernate.annotations.JdbcTypeCode;
 
 import java.sql.Types;

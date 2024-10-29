@@ -1,0 +1,40 @@
+package be.kdg.prog6.landside.core;
+
+import be.kdg.prog6.landside.adapters.out.messaging.eventEntity.DeliveryEvent;
+import be.kdg.prog6.landside.domain.DeliveryAppointment;
+import be.kdg.prog6.landside.domain.PayloadDeliveryTicket;
+import be.kdg.prog6.landside.ports.in.ConveyorUseCase;
+import be.kdg.prog6.landside.ports.out.AppointmentPort;
+import be.kdg.prog6.landside.ports.out.ConveyorPort;
+import be.kdg.prog6.landside.ports.out.DeliveryEventPort;
+import be.kdg.prog6.landside.ports.out.TruckPort;
+import org.springframework.stereotype.Service;
+
+import java.time.LocalDateTime;
+import java.util.UUID;
+
+@Service
+public class ConveyorFunctionImpl implements ConveyorUseCase {
+    private AppointmentPort appointmentPort;
+    private TruckPort truckPort;
+    private ConveyorPort conveyorPort;
+    private DeliveryEventPort deliveryEvent;
+
+    public ConveyorFunctionImpl(AppointmentPort appointmentPort, TruckPort truckPort, ConveyorPort conveyorPort, DeliveryEventPort deliveryEvent) {
+        this.appointmentPort = appointmentPort;
+        this.truckPort = truckPort;
+        this.conveyorPort = conveyorPort;
+        this.deliveryEvent = deliveryEvent;
+    }
+
+    @Override
+    public boolean dropOffGoods(String licensePlate) {
+        DeliveryAppointment appointment = appointmentPort.getAppointment(truckPort.getTruck(licensePlate));
+        PayloadDeliveryTicket pdt = new PayloadDeliveryTicket(UUID.randomUUID(), appointment.getMaterialToBeDelivered(), LocalDateTime.now(), appointment.getDesignatedWarehouse());
+        conveyorPort.savePDT(pdt);
+        DeliveryEvent delivery = new DeliveryEvent(UUID.randomUUID(), appointment.getAmountToBeDelivered(), appointment.getDesignatedWarehouse(), LocalDateTime.now());
+        deliveryEvent.publishDelivery(delivery);
+
+        return true;
+    }
+}

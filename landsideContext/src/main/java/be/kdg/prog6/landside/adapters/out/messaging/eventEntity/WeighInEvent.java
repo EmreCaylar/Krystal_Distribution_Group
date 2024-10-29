@@ -1,11 +1,11 @@
-package be.kdg.prog6.landside.adapters.out.messaging;
+package be.kdg.prog6.landside.adapters.out.messaging.eventEntity;
 
-public class DeliverEvent {
+public class WeighInEvent {
     String licenseplate;
     String sellerId;
     String material;
 
-    public DeliverEvent(String licenseplate, String sellerId, String material) {
+    public WeighInEvent(String licenseplate, String sellerId, String material) {
         this.licenseplate = licenseplate;
         this.sellerId = sellerId;
         this.material = material;
@@ -37,7 +37,7 @@ public class DeliverEvent {
 
     @Override
     public String toString() {
-        return "DeliverEvent{" +
+        return "WeighInEvent{" +
                 "licenseplate='" + licenseplate + '\'' +
                 ", sellerId='" + sellerId + '\'' +
                 ", material='" + material + '\'' +

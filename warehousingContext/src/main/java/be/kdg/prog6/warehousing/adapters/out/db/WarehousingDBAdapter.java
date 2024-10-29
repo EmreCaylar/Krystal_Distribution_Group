@@ -6,7 +6,7 @@ import be.kdg.prog6.warehousing.domain.RawMaterials;
 import be.kdg.prog6.warehousing.domain.Seller;
 import be.kdg.prog6.warehousing.domain.Warehouse;
 import be.kdg.prog6.warehousing.domain.WarehouseActivity;
-import be.kdg.prog6.warehousing.ports.in.IncomingShipmentCommand;
+import be.kdg.prog6.warehousing.adapters.in.messaging.commands.IncomingShipmentCommand;
 import be.kdg.prog6.warehousing.ports.out.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;

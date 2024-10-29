@@ -1,6 +1,6 @@
-package be.kdg.prog6.landside.adapters.out.persistance;
+package be.kdg.prog6.landside.adapters.out.persistance.mappers;
 
-import be.kdg.prog6.landside.adapters.out.db.TruckJPAEntity;
+import be.kdg.prog6.landside.adapters.out.db.entities.TruckJPAEntity;
 import be.kdg.prog6.landside.domain.Truck;
 
 // Mapper class to convert between Warehouse and WarehouseJPAEntity

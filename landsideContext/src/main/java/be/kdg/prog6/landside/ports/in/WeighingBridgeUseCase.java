@@ -1,8 +1,5 @@
 package be.kdg.prog6.landside.ports.in;
 
-import be.kdg.prog6.landside.domain.Warehouse;
-
-import java.util.Optional;
 import java.util.UUID;
 
 public interface WeighingBridgeUseCase {

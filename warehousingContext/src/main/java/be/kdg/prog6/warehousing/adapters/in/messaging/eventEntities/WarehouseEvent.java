@@ -1,4 +1,4 @@
-package be.kdg.prog6.warehousing.adapters.in.messaging;
+package be.kdg.prog6.warehousing.adapters.in.messaging.eventEntities;
 
 import java.util.UUID;
 

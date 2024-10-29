@@ -1,5 +1,6 @@
 package be.kdg.prog6.warehousing.adapters.in.messaging;
 
+import be.kdg.prog6.warehousing.adapters.in.messaging.commands.WeighInEvent;
 import be.kdg.prog6.warehousing.ports.in.WarehouseCurrentCapacityUseCase;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,7 +21,7 @@ public class AppointmentCreaterEventListener {
 
     @RabbitListener(queues = truckWeightedInQueue)
     String getEvent(String deliverEvent){
-        DeliverEventCommand command = DeliverEventCommand.fromString(deliverEvent);
+        WeighInEvent command = WeighInEvent.fromString(deliverEvent);
 
         return wareHouseUseCase.getCurrentCapacityPercentage(command).toString();
     }

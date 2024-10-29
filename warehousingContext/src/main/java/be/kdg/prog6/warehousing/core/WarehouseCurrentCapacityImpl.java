@@ -1,7 +1,7 @@
 package be.kdg.prog6.warehousing.core;
 
-import be.kdg.prog6.warehousing.adapters.in.messaging.DeliverEventCommand;
-import be.kdg.prog6.warehousing.adapters.in.messaging.WarehouseEvent;
+import be.kdg.prog6.warehousing.adapters.in.messaging.commands.WeighInEvent;
+import be.kdg.prog6.warehousing.adapters.in.messaging.eventEntities.WarehouseEvent;
 import be.kdg.prog6.warehousing.domain.Seller;
 import be.kdg.prog6.warehousing.domain.Warehouse;
 import be.kdg.prog6.warehousing.domain.WarehouseActivity;
@@ -47,7 +47,7 @@ public class WarehouseCurrentCapacityImpl implements WarehouseCurrentCapacityUse
     }
 
     @Override
-    public WarehouseEvent getCurrentCapacityPercentage(DeliverEventCommand command) {
+    public WarehouseEvent getCurrentCapacityPercentage(WeighInEvent command) {
         Optional<Warehouse> warehouse = receiveShipmentUseCase.searchWarehouse(new Seller.SellerUUID(UUID.fromString(command.getSellerId())), command.getMaterial());
 
         int currentCap = warehouse.get().getStock();

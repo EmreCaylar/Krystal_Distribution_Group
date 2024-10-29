@@ -1,5 +1,7 @@
-package be.kdg.prog6.landside.adapters.out.db;
+package be.kdg.prog6.landside.adapters.out.db.repositorties;
 
+import be.kdg.prog6.landside.adapters.out.db.entities.AppointmentJPAEntity;
+import be.kdg.prog6.landside.adapters.out.db.entities.TruckJPAEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 import java.time.LocalDateTime;

@@ -1,4 +1,4 @@
-package be.kdg.prog6.landside.adapters.out.db;
+package be.kdg.prog6.landside.adapters.out.db.entities;
 
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;

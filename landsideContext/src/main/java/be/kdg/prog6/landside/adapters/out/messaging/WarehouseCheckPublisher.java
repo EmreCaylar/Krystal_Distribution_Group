@@ -1,15 +1,13 @@
 package be.kdg.prog6.landside.adapters.out.messaging;
 
+import be.kdg.prog6.landside.adapters.out.messaging.commands.DeliveryCommand;
+import be.kdg.prog6.landside.adapters.out.messaging.commands.WarehouseCommand;
+import be.kdg.prog6.landside.adapters.out.messaging.eventEntity.WeighInEvent;
 import be.kdg.prog6.landside.ports.out.PublishingEvent;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import org.springframework.stereotype.Component;
-
-import java.util.HashMap;
-import java.util.Map;
-import java.util.Objects;
-import java.util.UUID;
 
 @Component
 public class WarehouseCheckPublisher implements PublishingEvent {
@@ -24,7 +22,7 @@ public class WarehouseCheckPublisher implements PublishingEvent {
     public static final String WAREHOUSE_AVAILABLE_SPACE_TOPIC = "warehouse.events.topic";
 
     @Override
-    public WarehouseCommand publish(DeliverEvent deliveryDto) {
+    public WarehouseCommand publishWeighIn(WeighInEvent deliveryDto) {
         final String routingKey = "create.appointment";
 
         var response = rabbitTemplate.convertSendAndReceive(WAREHOUSE_AVAILABLE_SPACE_TOPIC, routingKey, deliveryDto.toString());

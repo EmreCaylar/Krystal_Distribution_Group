@@ -2,10 +2,7 @@ package be.kdg.prog6.landside.adapters.in;
 
 
 import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
-import be.kdg.prog6.landside.ports.in.GateUseCase;
-import be.kdg.prog6.landside.ports.in.MakeAppointmentUseCase;
-import be.kdg.prog6.landside.ports.in.MaterialUseCase;
-import be.kdg.prog6.landside.ports.in.WeighingBridgeUseCase;
+import be.kdg.prog6.landside.ports.in.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,17 +13,19 @@ import java.util.NoSuchElementException;
 @RestController
 @RequestMapping("/landside")
 public class LandsideController {
-private final MakeAppointmentUseCase makeAppointmentUseCase;
-private final GateUseCase gateUseCase;
-private final MaterialUseCase materialUseCase;
-private final WeighingBridgeUseCase weighingBridgeUseCase;
+    private final MakeAppointmentUseCase makeAppointmentUseCase;
+    private final GateUseCase gateUseCase;
+    private final WeighingBridgeUseCase weighingBridgeUseCase;
+    private final ConveyorUseCase conveyorUseCase;
 
 
-    public LandsideController(MakeAppointmentUseCase makeAppointmentUseCase, GateUseCase gateUseCase, MaterialUseCase materialUseCase, WeighingBridgeUseCase weighingBridgeUseCase) {
+
+
+    public LandsideController(MakeAppointmentUseCase makeAppointmentUseCase, GateUseCase gateUseCase, WeighingBridgeUseCase weighingBridgeUseCase, ConveyorUseCase conveyorUseCase) {
         this.makeAppointmentUseCase = makeAppointmentUseCase;
         this.gateUseCase = gateUseCase;
-        this.materialUseCase = materialUseCase;
         this.weighingBridgeUseCase = weighingBridgeUseCase;
+        this.conveyorUseCase = conveyorUseCase;
     }
 
     @GetMapping("/hello")
@@ -64,9 +63,21 @@ private final WeighingBridgeUseCase weighingBridgeUseCase;
         }
     }
 
-    @PostMapping("/material/{material}")
-    public void getMaterial(@PathVariable String material){
+    @PostMapping("/conveyorBelt/licensePlate/{licensePlate}")
+    public ResponseEntity<String> dropOffGoods(@PathVariable String licensePlate){
+        if (conveyorUseCase.dropOffGoods(licensePlate)) {
+            return ResponseEntity.ok().body("dropped off successfully");
+        }else {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong");
+        }
+    }
 
-        System.out.println(materialUseCase.getMaterial(material));
+    @PostMapping("/weighingBridge/out/licensePlate/{licensePlate}")
+    public ResponseEntity<String> truckWeighOut(@PathVariable String licensePlate, @RequestParam float weight){
+//        if (weighingBridgeUseCase.weighOut(licensePlate, weight);) {
+            return ResponseEntity.ok().body("You may continue to warehouse: " + weighingBridgeUseCase.getWarehouse(licensePlate).toString());
+//        }else {
+//            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong");
+//        }
     }
 }

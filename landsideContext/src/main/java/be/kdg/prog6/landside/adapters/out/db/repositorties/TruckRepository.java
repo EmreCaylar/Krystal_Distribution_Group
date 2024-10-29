@@ -1,5 +1,6 @@
-package be.kdg.prog6.landside.adapters.out.db;
+package be.kdg.prog6.landside.adapters.out.db.repositorties;
 
+import be.kdg.prog6.landside.adapters.out.db.entities.TruckJPAEntity;
 import org.springframework.data.jpa.repository.JpaRepository;
 
 public interface TruckRepository extends JpaRepository<TruckJPAEntity, String> {

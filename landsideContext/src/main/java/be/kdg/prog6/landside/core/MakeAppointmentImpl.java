@@ -1,7 +1,7 @@
 package be.kdg.prog6.landside.core;
 
-import be.kdg.prog6.landside.adapters.out.messaging.WarehouseCommand;
-import be.kdg.prog6.landside.adapters.out.messaging.DeliverEvent;
+import be.kdg.prog6.landside.adapters.out.messaging.commands.WarehouseCommand;
+import be.kdg.prog6.landside.adapters.out.messaging.eventEntity.WeighInEvent;
 import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.Truck;
@@ -19,7 +19,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDateTime;
-import java.util.Map;
 import java.util.UUID;
 
 
@@ -62,7 +61,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
 //            roomForMore = firstEntry.getValue();
 //
 //        }
-//        DeliverEvent deliverEvent = new DeliverEvent(appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
+//        WeighInEvent deliverEvent = new WeighInEvent(appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
 //        publishingEvent.publish(deliverEvent);
 //
 //        if (Boolean.FALSE.equals(roomForMore)) {
@@ -87,8 +86,8 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
         saveLoadedTruck.SaveTruck(truck);
         LocalDateTime roundedTime = roundToNearestHour(appointmentDTO.appointmentDateTime());
 
-        DeliverEvent deliverEvent = new DeliverEvent(appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
-        WarehouseCommand warehouse = publishingEvent.publish(deliverEvent);
+        WeighInEvent deliverEvent = new WeighInEvent(appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
+        WarehouseCommand warehouse = publishingEvent.publishWeighIn(deliverEvent);
 
 
         if (Boolean.FALSE.equals(warehouse.isHasSpace())) {

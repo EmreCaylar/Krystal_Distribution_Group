@@ -1,11 +1,11 @@
-package be.kdg.prog6.warehousing.adapters.in.messaging;
+package be.kdg.prog6.warehousing.adapters.in.messaging.commands;
 
-public class DeliverEventCommand {
+public class WeighInEvent {
     String licenseplate;
     String sellerId;
     String material;
 
-    public DeliverEventCommand(String licenseplate, String sellerId, String material) {
+    public WeighInEvent(String licenseplate, String sellerId, String material) {
         this.licenseplate = licenseplate;
         this.sellerId = sellerId;
         this.material = material;
@@ -35,7 +35,7 @@ public class DeliverEventCommand {
         this.material = material;
     }
     // Static method to parse the DeliverEvent string
-    public static DeliverEventCommand fromString(String deliverEventString) {
+    public static WeighInEvent fromString(String deliverEventString) {
         // Remove the prefix and braces
         deliverEventString = deliverEventString.replace("DeliverEvent{", "").replace("}", "");
 
@@ -65,7 +65,7 @@ public class DeliverEventCommand {
             }
         }
 
-        // Return a new instance of DeliverEventCommand
-        return new DeliverEventCommand(licenseplate, sellerId, material);
+        // Return a new instance of WeighInEvent
+        return new WeighInEvent(licenseplate, sellerId, material);
     }
 }

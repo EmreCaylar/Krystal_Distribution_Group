@@ -1,10 +1,19 @@
 package be.kdg.prog6.landside.adapters.out.db;
 
-import be.kdg.prog6.landside.adapters.out.persistance.AppointmentMapper;
-import be.kdg.prog6.landside.adapters.out.persistance.TruckMapper;
+import be.kdg.prog6.landside.adapters.out.db.entities.AppointmentJPAEntity;
+import be.kdg.prog6.landside.adapters.out.db.entities.PayloadDeliveryTicketJPAEntity;
+import be.kdg.prog6.landside.adapters.out.db.entities.TruckJPAEntity;
+import be.kdg.prog6.landside.adapters.out.db.repositorties.AppointmentRepository;
+import be.kdg.prog6.landside.adapters.out.db.repositorties.PayloadDeliveryTicketRepository;
+import be.kdg.prog6.landside.adapters.out.db.repositorties.TruckRepository;
+import be.kdg.prog6.landside.adapters.out.persistance.mappers.AppointmentMapper;
+import be.kdg.prog6.landside.adapters.out.persistance.mappers.PayloadDeliveryTicketMapper;
+import be.kdg.prog6.landside.adapters.out.persistance.mappers.TruckMapper;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
+import be.kdg.prog6.landside.domain.PayloadDeliveryTicket;
 import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.out.AppointmentPort;
+import be.kdg.prog6.landside.ports.out.ConveyorPort;
 import be.kdg.prog6.landside.ports.out.SaveLoadedTruck;
 import be.kdg.prog6.landside.ports.out.TruckPort;
 import org.slf4j.Logger;
@@ -17,15 +26,17 @@ import java.util.List;
 import java.util.UUID;
 
 @Repository
-public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort {
+public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort, ConveyorPort {
     private final AppointmentRepository appointmentRepository;
     private final TruckRepository truckRepository;
+    private final PayloadDeliveryTicketRepository pdtRepository;
 
     private Logger logger = LoggerFactory.getLogger(this.getClass());
 
-    public LandsideDBAdapter(TruckRepository truckRepository, AppointmentRepository appointmentRepository) {
+    public LandsideDBAdapter(TruckRepository truckRepository, AppointmentRepository appointmentRepository, PayloadDeliveryTicketRepository pdtRepository) {
         this.truckRepository = truckRepository;
         this.appointmentRepository = appointmentRepository;
+        this.pdtRepository = pdtRepository;
     }
 
     @Override
@@ -75,5 +86,10 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
 
         // Map JPA entity to domain model
         return TruckMapper.toDomain(truckJPA);
+    }
+
+    @Override
+    public PayloadDeliveryTicketJPAEntity savePDT(PayloadDeliveryTicket ticket) {
+        return pdtRepository.save(PayloadDeliveryTicketMapper.toJPA(ticket));
     }
 }
