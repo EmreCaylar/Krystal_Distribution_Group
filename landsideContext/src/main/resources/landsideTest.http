@@ -1,4 +1,9 @@
-### @env dev
+@sellerId = "b239f3d4-1c24-4a78-8dd3-3bb21f78e203"
+@licensePlateBody = "ABC123"
+@licensePlate = ABC123
+@appointmentTimeBody= "2024-11-15T12:00:00"
+@appointmentTime= 2024-11-15T12:00:00
+
 
 ### GET request to example server
 GET http://localhost:8090/api/landside/hello
@@ -10,9 +15,9 @@ POST http://localhost:8090/api/landside/appointment
 Content-Type: application/json
 
 {
-  "sellerId": "{{sellerId}}",
-  "appointmentDateTime": "{{appointmentTime}}",
-  "licensePlate": "{{licensePlate}}",
+  "sellerId": {{sellerId}},
+  "appointmentDateTime": {{appointmentTimeBody}},
+  "licensePlate": {{licensePlateBody}},
   "material": "cement",
   "amount": 50,
   "truckWeightNet": 10,
