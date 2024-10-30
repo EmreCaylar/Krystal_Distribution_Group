@@ -3,6 +3,7 @@ package be.kdg.prog6.landside.core;
 import be.kdg.prog6.landside.adapters.out.messaging.eventEntity.DeliveryEvent;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.PayloadDeliveryTicket;
+import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.in.ConveyorUseCase;
 import be.kdg.prog6.landside.ports.out.AppointmentPort;
 import be.kdg.prog6.landside.ports.out.ConveyorPort;
@@ -29,7 +30,11 @@ public class ConveyorFunctionImpl implements ConveyorUseCase {
 
     @Override
     public boolean dropOffGoods(String licensePlate) {
-        DeliveryAppointment appointment = appointmentPort.getAppointment(truckPort.getTruck(licensePlate));
+        Truck truck = truckPort.getTruck(licensePlate);
+        if (truck == null){
+            return false;
+        }
+        DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
         PayloadDeliveryTicket pdt = new PayloadDeliveryTicket(UUID.randomUUID(), appointment.getMaterialToBeDelivered(), LocalDateTime.now(), appointment.getDesignatedWarehouse());
         conveyorPort.savePDT(pdt);
         DeliveryEvent delivery = new DeliveryEvent(UUID.randomUUID(), appointment.getAmountToBeDelivered(), appointment.getDesignatedWarehouse(), LocalDateTime.now());

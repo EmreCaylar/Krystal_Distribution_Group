@@ -40,45 +40,6 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
         this.appointmentLoadAtHourPort = appointmentLoadAtHourPort;
     }
 
-//    @Override
-//    public ResponseEntity<String> createAppointment(AppointmentDTO appointmentDTO) {
-//        Truck truck = new Truck(appointmentDTO.licensePlate(), appointmentDTO.truckWeightGross(), appointmentDTO.truckWeightNet());
-//        saveLoadedTruck.SaveTruck(truck);
-//        LocalDateTime roundedTime = roundToNearestHour(appointmentDTO.appointmentDateTime());
-//
-//        String apiUrl = "http://localhost:8090/api/warehousing/check-capacity?sellerId=" + appointmentDTO.sellerId() + "&material=" + appointmentDTO.material();
-//        Map<UUID, Boolean> response = restTemplate.getForObject(apiUrl, Map.class);
-//
-//        String uuid = "";
-//        Boolean roomForMore = null;
-//        if (!response.isEmpty()) {
-//            // Use iterator to get the first entry
-//            Map.Entry<UUID, Boolean> firstEntry = response.entrySet().iterator().next();
-//
-//            // Print the first key-value pair
-//            uuid = String.valueOf(firstEntry.getKey());
-//            roomForMore = firstEntry.getValue();
-//
-//        }
-//        WeighInEvent deliverEvent = new WeighInEvent(appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
-//        publishingEvent.publish(deliverEvent);
-//
-//        if (Boolean.FALSE.equals(roomForMore)) {
-//            return ResponseEntity.badRequest().body("Not enough space in the warehouse for this delivery.");
-//        }
-//
-//        // Check if the maximum number of appointments has been reached
-//        if (amountOfAppointments(roundedTime)){
-//            DeliveryAppointment appointment = new DeliveryAppointment( truck, appointmentDTO.appointmentDateTime(), appointmentDTO.amount(), appointmentDTO.material(), UUID.fromString(uuid));
-//            saveMadeAppointment.SaveAppointment(appointment);
-//            return ResponseEntity.status(HttpStatus.CREATED)
-//                    .body("The appointment has been made");
-//        } else {
-//            return ResponseEntity.status(HttpStatus.FORBIDDEN)
-//                    .body("The maximum amount of appointments has been reached for this date.");
-//        }
-//    }
-
     @Override
     public boolean createAppointment(AppointmentDTO appointmentDTO) {
         Truck truck = new Truck(appointmentDTO.licensePlate(), appointmentDTO.truckWeightGross(), appointmentDTO.truckWeightNet());
@@ -102,22 +63,6 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
             return false;
         }
     }
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 
     @Override
     public boolean amountOfAppointments(LocalDateTime dateTime) {

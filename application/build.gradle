@@ -15,6 +15,9 @@ dependencies {
 
     implementation 'mysql:mysql-connector-java:8.0.33'
 
+    testImplementation 'com.tngtech.archunit:archunit-junit5:1.1.0'
+    testImplementation "org.testcontainers:junit-jupiter:1.19.1"
+    testImplementation group: 'org.testcontainers', name: 'mysql', version: '1.19.1'
 
     testImplementation 'org.springframework.amqp:spring-rabbit-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'

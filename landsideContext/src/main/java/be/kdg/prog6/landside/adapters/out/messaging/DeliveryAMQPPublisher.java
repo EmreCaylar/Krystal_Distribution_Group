@@ -21,8 +21,6 @@ public class DeliveryAMQPPublisher implements DeliveryEventPort {
         final String routingKey = "create.delivery";
 //
         var response = rabbitTemplate.convertSendAndReceive(MATERIAL_DELIVERY_TOPIC, routingKey, deliveryEvent.toString());
-//        return DeliveryCommand.f
-//        romString(response.toString());
 
         return Boolean.valueOf(response.toString());
     }

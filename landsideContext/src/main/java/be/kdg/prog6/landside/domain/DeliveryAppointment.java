@@ -164,7 +164,7 @@ public class DeliveryAppointment {
     }
 
 
-    public DeliveryAppointment(Truck truck, String warehouseId, LocalDateTime appointmentTime) {
+    public DeliveryAppointment(Truck truck, LocalDateTime appointmentTime) {
         this.truck = truck;
         this.appointmentTime = appointmentTime;
     }
