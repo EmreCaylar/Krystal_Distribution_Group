@@ -12,10 +12,7 @@ import be.kdg.prog6.landside.adapters.out.persistance.mappers.TruckMapper;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.PayloadDeliveryTicket;
 import be.kdg.prog6.landside.domain.Truck;
-import be.kdg.prog6.landside.ports.out.AppointmentPort;
-import be.kdg.prog6.landside.ports.out.ConveyorPort;
-import be.kdg.prog6.landside.ports.out.SaveLoadedTruck;
-import be.kdg.prog6.landside.ports.out.TruckPort;
+import be.kdg.prog6.landside.ports.out.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
@@ -26,7 +23,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Repository
-public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort, ConveyorPort {
+public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort, ConveyorPort, UpdateAppointmentPort, AppointmentLoadAtHourPort {
     private final AppointmentRepository appointmentRepository;
     private final TruckRepository truckRepository;
     private final PayloadDeliveryTicketRepository pdtRepository;
@@ -40,7 +37,7 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
     }
 
     @Override
-    public void SaveAppointment(DeliveryAppointment deliveryAppointment) {
+    public void updateAppointment(DeliveryAppointment deliveryAppointment) {
 
 //        AppointmentJPAEntity appointmentJPA = new AppointmentJPAEntity(deliveryAppointment.getAppointmentId(), deliveryAppointment.getAppointmentTime(), truckRepository.findByLicensePlate(deliveryAppointment.getTruck().getLicensePlate()), deliveryAppointment.getMaterialToBeDelivered(), deliveryAppointment.getAmountToBeDelivered(), deliveryAppointment.getDesignatedWarehouse());
         AppointmentJPAEntity app = AppointmentMapper.toJPA(deliveryAppointment, truckRepository.findByLicensePlate(deliveryAppointment.getTruck().getLicensePlate()));

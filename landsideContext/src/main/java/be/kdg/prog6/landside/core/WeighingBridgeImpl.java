@@ -5,12 +5,12 @@ import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.in.WeighingBridgeUseCase;
 import be.kdg.prog6.landside.ports.out.AppointmentPort;
 import be.kdg.prog6.landside.ports.out.TruckPort;
+import be.kdg.prog6.landside.ports.out.UpdateAppointmentPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDateTime;
-import java.util.Optional;
 import java.util.UUID;
 
 @Service
@@ -18,10 +18,12 @@ public class WeighingBridgeImpl implements WeighingBridgeUseCase {
     private static final Logger log = LoggerFactory.getLogger(WeighingBridgeImpl.class);
     private AppointmentPort appointmentPort;
     private TruckPort truckPort;
+    private UpdateAppointmentPort updateAppointmentPort;
 
-    public WeighingBridgeImpl(AppointmentPort appointmentPort, TruckPort truckPort) {
+    public WeighingBridgeImpl(AppointmentPort appointmentPort, TruckPort truckPort, UpdateAppointmentPort updateAppointmentPort) {
         this.appointmentPort = appointmentPort;
         this.truckPort = truckPort;
+        this.updateAppointmentPort = updateAppointmentPort;
     }
 
     @Override
@@ -30,7 +32,7 @@ public class WeighingBridgeImpl implements WeighingBridgeUseCase {
         Truck truck = truckPort.getTruck(licensePlate);
         DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
         appointment.setWeight(weight);
-        appointmentPort.SaveAppointment(appointment);
+        updateAppointmentPort.updateAppointment(appointment);
         if (appointment.weightChecksOnIn()){
             log.error("check success");
             return true;
@@ -49,7 +51,7 @@ public class WeighingBridgeImpl implements WeighingBridgeUseCase {
         appointment.setOnSite(false);
         appointment.setDepartureTime(LocalDateTime.now());
         appointment.setNetWeightDelivered(appointment.getTruckWeightOnArrival() - weight);
-        appointmentPort.SaveAppointment(appointment);
+        updateAppointmentPort.updateAppointment(appointment);
         return appointment.weightChecksOnOut();
     }
 

@@ -35,7 +35,13 @@ public class LandsideController {
 
     @PostMapping("/appointment")
     public ResponseEntity<String> createAppointmentDTO(@RequestBody AppointmentDTO appointmentDTO) {
-        return makeAppointmentUseCase.createAppointment(appointmentDTO);
+        if (makeAppointmentUseCase.createAppointment(appointmentDTO)) {
+            return ResponseEntity.status(HttpStatus.CREATED)
+                    .body("The appointment has been made");
+        } else {
+            return ResponseEntity.badRequest()
+                    .body("Not enough space in the warehouse for this delivery.");
+        }
     }
 
     @PostMapping("/gate/truck/{licensePlate}/time/{time}")

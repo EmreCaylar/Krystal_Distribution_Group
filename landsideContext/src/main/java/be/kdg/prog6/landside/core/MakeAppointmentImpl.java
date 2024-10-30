@@ -7,14 +7,9 @@ import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.in.MakeAppointmentUseCase;
 import be.kdg.prog6.landside.ports.in.MaterialUseCase;
-import be.kdg.prog6.landside.ports.out.AppointmentPort;
-import be.kdg.prog6.landside.ports.out.MaterialPort;
-import be.kdg.prog6.landside.ports.out.PublishingEvent;
-import be.kdg.prog6.landside.ports.out.SaveLoadedTruck;
+import be.kdg.prog6.landside.ports.out.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
@@ -27,18 +22,22 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
 
 
     private static final Logger log = LoggerFactory.getLogger(MakeAppointmentImpl.class);
-    private final AppointmentPort saveMadeAppointment;
+    private final AppointmentPort appointmentPort;
     private final MaterialPort materialPort;
     private final RestTemplate restTemplate;
     private final SaveLoadedTruck saveLoadedTruck;
     private final PublishingEvent publishingEvent;
+    private final UpdateAppointmentPort updateAppointmentPort;
+    private final AppointmentLoadAtHourPort appointmentLoadAtHourPort;
 
-    public MakeAppointmentImpl(AppointmentPort saveMadeAppointment, MaterialPort materialPort, RestTemplate restTemplate, SaveLoadedTruck saveLoadedTruck, PublishingEvent publishingEvent) {
-        this.saveMadeAppointment = saveMadeAppointment;
+    public MakeAppointmentImpl(AppointmentPort saveMadeAppointment, MaterialPort materialPort, RestTemplate restTemplate, SaveLoadedTruck saveLoadedTruck, PublishingEvent publishingEvent, UpdateAppointmentPort updateAppointmentPort, AppointmentLoadAtHourPort appointmentLoadAtHourPort) {
+        this.appointmentPort = saveMadeAppointment;
         this.materialPort = materialPort;
         this.restTemplate = restTemplate;
         this.saveLoadedTruck = saveLoadedTruck;
         this.publishingEvent = publishingEvent;
+        this.updateAppointmentPort = updateAppointmentPort;
+        this.appointmentLoadAtHourPort = appointmentLoadAtHourPort;
     }
 
 //    @Override
@@ -81,7 +80,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
 //    }
 
     @Override
-    public ResponseEntity<String> createAppointment(AppointmentDTO appointmentDTO) {
+    public boolean createAppointment(AppointmentDTO appointmentDTO) {
         Truck truck = new Truck(appointmentDTO.licensePlate(), appointmentDTO.truckWeightGross(), appointmentDTO.truckWeightNet());
         LocalDateTime roundedTime = roundToNearestHour(appointmentDTO.appointmentDateTime());
 
@@ -90,19 +89,17 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
 
 
         if (Boolean.FALSE.equals(warehouse.isHasSpace())) {
-            return ResponseEntity.badRequest().body("Not enough space in the warehouse for this delivery.");
+            return false;
         }
 
         // Check if the maximum number of appointments has been reached
         if (amountOfAppointments(roundedTime)){
             DeliveryAppointment appointment = new DeliveryAppointment( truck, appointmentDTO.appointmentDateTime(), appointmentDTO.amount(), appointmentDTO.material(), UUID.fromString(warehouse.getWarehouseId()));
             saveLoadedTruck.SaveTruck(truck);
-            saveMadeAppointment.SaveAppointment(appointment);
-            return ResponseEntity.status(HttpStatus.CREATED)
-                    .body("The appointment has been made");
+            updateAppointmentPort.updateAppointment(appointment);
+            return true;
         } else {
-            return ResponseEntity.status(HttpStatus.FORBIDDEN)
-                    .body("The maximum amount of appointments has been reached for this date.");
+            return false;
         }
     }
 
@@ -124,7 +121,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
 
     @Override
     public boolean amountOfAppointments(LocalDateTime dateTime) {
-        return saveMadeAppointment.getAppointmentsAtHour(dateTime).size() < 40;
+        return appointmentLoadAtHourPort.getAppointmentsAtHour(dateTime).size() < 40;
     }
 
     @Override

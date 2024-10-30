@@ -7,9 +7,7 @@ import java.time.LocalDateTime;
 import java.util.List;
 
 public interface AppointmentPort {
-    void SaveAppointment(DeliveryAppointment deliveryAppointment);
 
     DeliveryAppointment getAppointment(Truck truck);
 
-    List<DeliveryAppointment> getAppointmentsAtHour(LocalDateTime localDateTime);
 }

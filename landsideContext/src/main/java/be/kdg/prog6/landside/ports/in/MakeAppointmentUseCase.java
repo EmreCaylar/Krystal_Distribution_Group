@@ -7,7 +7,7 @@ import java.time.LocalDateTime;
 
 public interface MakeAppointmentUseCase {
 
- ResponseEntity<String> createAppointment(AppointmentDTO appointmentDTO);
+ boolean createAppointment(AppointmentDTO appointmentDTO);
 
  boolean amountOfAppointments(LocalDateTime dateTime);
 

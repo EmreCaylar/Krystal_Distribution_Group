@@ -1,42 +1,39 @@
 package be.kdg.prog6.landside.core;
 
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
-import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.in.GateUseCase;
+import be.kdg.prog6.landside.ports.out.AppointmentLoadAtHourPort;
 import be.kdg.prog6.landside.ports.out.AppointmentPort;
-import be.kdg.prog6.landside.ports.out.TruckPort;
+import be.kdg.prog6.landside.ports.out.UpdateAppointmentPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.http.HttpStatus;
-import org.springframework.http.ResponseEntity;
 import org.springframework.stereotype.Service;
 
-import java.sql.Timestamp;
 import java.time.LocalDateTime;
 import java.util.List;
 
 @Service
 public class GateFunctionsImpl implements GateUseCase {
     private static final Logger log = LoggerFactory.getLogger(GateFunctionsImpl.class);
-    private TruckPort truckPort;
-    private AppointmentPort appointmentPort;
+    private UpdateAppointmentPort updateAppointmentPort;
+    private AppointmentLoadAtHourPort appointmentLoadAtHourPort;
 
-    public GateFunctionsImpl(TruckPort truckPort, AppointmentPort appointmentPort) {
-        this.truckPort = truckPort;
-        this.appointmentPort = appointmentPort;
+    public GateFunctionsImpl(UpdateAppointmentPort updateAppointmentPort, AppointmentLoadAtHourPort appointmentLoadAtHourPort) {
+        this.updateAppointmentPort = updateAppointmentPort;
+        this.appointmentLoadAtHourPort = appointmentLoadAtHourPort;
     }
 
     @Override
     public DeliveryAppointment truckArrival(String licensePlate, LocalDateTime dateTime) {
         try {
-            List<DeliveryAppointment> appointments = appointmentPort.getAppointmentsAtHour(dateTime);
+            List<DeliveryAppointment> appointments = appointmentLoadAtHourPort.getAppointmentsAtHour(dateTime);
             if (appointments.isEmpty()) {
                 return null;
             }
             for (DeliveryAppointment appointment : appointments) {
                 if (appointment.isAllowedToEnter(licensePlate)) {
                     appointment.recordArrival(LocalDateTime.now());
-                    appointmentPort.SaveAppointment(appointment);
+                    updateAppointmentPort.updateAppointment(appointment);
                     return appointment;
                 }
             }
