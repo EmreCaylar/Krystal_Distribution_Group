@@ -1,4 +1,4 @@
-package unitTest;
+package be.kdg.prog6.landside.unitTest;
 
 
 import be.kdg.prog6.landside.core.WeighingBridgeImpl;
@@ -19,7 +19,7 @@ import java.util.UUID;
 import static org.junit.jupiter.api.Assertions.*;
 import static org.mockito.Mockito.*;
 
-public class WeighingBridgeImplTest {
+public class StubbingWeighingBridgeImplTest {
 
     @Mock
     private AppointmentPort appointmentPort;

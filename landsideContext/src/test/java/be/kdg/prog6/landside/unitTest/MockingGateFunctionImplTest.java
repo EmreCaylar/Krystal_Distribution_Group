@@ -1,4 +1,4 @@
-package unitTest;
+package be.kdg.prog6.landside.unitTest;
 
 import be.kdg.prog6.landside.core.GateFunctionsImpl;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;

@@ -1,4 +1,4 @@
-package architecture;
+package be.kdg.prog6.landside.architecture;
 
 import com.tngtech.archunit.core.domain.JavaClasses;
 import com.tngtech.archunit.core.importer.ClassFileImporter;
