@@ -1,0 +1,35 @@
+### Set password token with normal user
+
+POST http://localhost:8180/realms/MineralFlowSystem/protocol/openid-connect/token HTTP/1.1
+content-type: application/x-www-form-urlencoded
+
+client_id=landside&client_secret=UiYi1k5rjsxvWLSheggZThT68eM221pe&username=developer&password=password&grant_type=password&scope=openid
+
+> {%
+ client.global.set("access_token", response.body.access_token)
+%}
+
+#### Access unsecured endpiont
+#
+#GET http://localhost:8090/unsecured HTTP/1.1
+#Content-Type: application/json
+
+
+### Access secured endpoint via SecurityContextHolder
+
+GET http://localhost:8090/api/secured/principal HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
+### Access secured endpoint via Annoation
+
+GET http://localhost:8090/api/secured/annotation HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+### Access secured endpoint via user role
+
+GET http://localhost:8090/api/secured/admin HTTP/1.1
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

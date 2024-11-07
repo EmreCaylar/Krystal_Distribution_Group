@@ -48,8 +48,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
         WeighInEvent deliverEvent = new WeighInEvent(appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
         WarehouseCommand warehouse = publishingEvent.publishWeighIn(deliverEvent);
 
-
-        if (Boolean.FALSE.equals(warehouse.isHasSpace())) {
+        if (!warehouse.isHasSpace()){
             return false;
         }
 

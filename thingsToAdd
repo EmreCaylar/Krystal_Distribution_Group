@@ -1,0 +1,15 @@
+START FRONTEND
+
+check if all domain checks are inside the entity as a behaviour
+
+rename bunch of stuff
+
+Add Weighing Bridge Ticket
+
+check sql mistake at line 40
+
+change messaging
+
+check messaging DTO
+
+Something wrong with checking if appointment is existing at gate

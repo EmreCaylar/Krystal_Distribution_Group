@@ -45,6 +45,12 @@ spring:
     url: ${DATASOURCE_URL:jdbc:mysql://localhost:3306/app_db}
     username: ${DATASOURCE_USER:user}
     password: ${DATASOURCE_PASS:password}
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8180/realms/MineralFlowSystem/protocol/openid-connect/certs
+          issuer-uri: http://localhost:8180/realms/MineralFlowSystem
 
 
   rabbitmq:
