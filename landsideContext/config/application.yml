@@ -5,6 +5,12 @@ server:
 
 
 spring:
+  security:
+    oauth2:
+      resourceserver:
+        jwt:
+          jwk-set-uri: http://localhost:8180/realms/MineralFlowSystem/protocol/openid-connect/certs
+          issuer-uri: http://localhost:8180/realms/MineralFlowSystem
   config:
     additional-location: ${SPRING_CONFIG_ADDITIONAL_LOCATION}
   jpa:
@@ -19,7 +25,6 @@ spring:
     url: ${DATASOURCE_URL:jdbc:mysql://localhost:3306/landside}
     username: ${DATASOURCE_USER:user}
     password: ${DATASOURCE_PASS:password}
-
   rabbitmq:
     host: localhost
     port: 5672

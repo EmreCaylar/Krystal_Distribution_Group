@@ -5,6 +5,7 @@ import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
 import be.kdg.prog6.landside.ports.in.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -29,6 +30,7 @@ public class LandsideController {
     }
 
     @GetMapping("/hello")
+    @PreAuthorize("hasAuthority('user')")
     public void sayHelloA(){
         System.out.println("Hello BoundedContext A");
     }
