@@ -1,13 +1,18 @@
 package be.kdg.prog6.landside.core;
 
+import be.kdg.prog6.common.events.AppointmentEvent;
+import be.kdg.prog6.common.events.WarehouseEvent;
 import be.kdg.prog6.landside.adapters.out.messaging.commands.WarehouseCommand;
 import be.kdg.prog6.landside.adapters.out.messaging.eventEntity.WeighInEvent;
 import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
+import be.kdg.prog6.landside.domain.AppointmentStatus;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.in.MakeAppointmentUseCase;
 import be.kdg.prog6.landside.ports.in.MaterialUseCase;
+import be.kdg.prog6.landside.ports.in.ProcessAppointmentUseCase;
 import be.kdg.prog6.landside.ports.out.*;
+import jakarta.transaction.Transactional;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -18,7 +23,7 @@ import java.util.UUID;
 
 
 @Service
-public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseCase {
+public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseCase, ProcessAppointmentUseCase {
 
 
     private static final Logger log = LoggerFactory.getLogger(MakeAppointmentImpl.class);
@@ -29,8 +34,9 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
     private final PublishingEvent publishingEvent;
     private final UpdateAppointmentPort updateAppointmentPort;
     private final AppointmentLoadAtHourPort appointmentLoadAtHourPort;
+    private final RemoveTruckPort removeTruckPort;
 
-    public MakeAppointmentImpl(AppointmentPort saveMadeAppointment, MaterialPort materialPort, RestTemplate restTemplate, SaveLoadedTruck saveLoadedTruck, PublishingEvent publishingEvent, UpdateAppointmentPort updateAppointmentPort, AppointmentLoadAtHourPort appointmentLoadAtHourPort) {
+    public MakeAppointmentImpl(AppointmentPort saveMadeAppointment, MaterialPort materialPort, RestTemplate restTemplate, SaveLoadedTruck saveLoadedTruck, PublishingEvent publishingEvent, UpdateAppointmentPort updateAppointmentPort, AppointmentLoadAtHourPort appointmentLoadAtHourPort, RemoveTruckPort removeTruckPort) {
         this.appointmentPort = saveMadeAppointment;
         this.materialPort = materialPort;
         this.restTemplate = restTemplate;
@@ -38,29 +44,26 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
         this.publishingEvent = publishingEvent;
         this.updateAppointmentPort = updateAppointmentPort;
         this.appointmentLoadAtHourPort = appointmentLoadAtHourPort;
+        this.removeTruckPort = removeTruckPort;
     }
 
     @Override
     public boolean createAppointment(AppointmentDTO appointmentDTO) {
         Truck truck = new Truck(appointmentDTO.licensePlate(), appointmentDTO.truckWeightGross(), appointmentDTO.truckWeightNet());
-        LocalDateTime roundedTime = roundToNearestHour(appointmentDTO.appointmentDateTime());
+        saveLoadedTruck.SaveTruck(truck);
+        DeliveryAppointment appointment = new DeliveryAppointment(truck, appointmentDTO.appointmentDateTime(), appointmentDTO.amount(), appointmentDTO.material(), AppointmentStatus.PENDING);
+        log.debug("Creating appointment: {}", appointment);
+        updateAppointmentPort.updateAppointment(appointment);
 
-        WeighInEvent deliverEvent = new WeighInEvent(appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
-        WarehouseCommand warehouse = publishingEvent.publishWeighIn(deliverEvent);
+        AppointmentEvent deliverEvent = new AppointmentEvent(appointment.getAppointmentId() ,appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
+        try {
+            publishingEvent.publishWeighInNew(deliverEvent);
 
-        if (!warehouse.isHasSpace()){
+        }catch (Exception e) {
+            log.error("Error publishing weigh-in event: {}", e.getMessage());
             return false;
         }
-
-        // Check if the maximum number of appointments has been reached
-        if (amountOfAppointments(roundedTime)){
-            DeliveryAppointment appointment = new DeliveryAppointment( truck, appointmentDTO.appointmentDateTime(), appointmentDTO.amount(), appointmentDTO.material(), UUID.fromString(warehouse.getWarehouseId()));
-            saveLoadedTruck.SaveTruck(truck);
-            updateAppointmentPort.updateAppointment(appointment);
-            return true;
-        } else {
-            return false;
-        }
+        return true;
     }
 
     @Override
@@ -81,6 +84,30 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
         } else {
             // Round down to the current hour
             return dateTime.withMinute(0).withSecond(0).withNano(0);
+        }
+    }
+
+    @Override
+    @Transactional
+    public boolean processWarehouseCommand(WarehouseEvent command) {
+        log.debug("Processing warehouse command: {}", command);
+        DeliveryAppointment appointment = appointmentPort.getAppointmentById(command.getAppointmentId());
+        log.debug("Retrieved appointment: {}", appointment);
+        if (!command.isHasSpace()){
+            appointment.setRejected();
+            updateAppointmentPort.updateAppointment(appointment);
+//            removeTruckPort.removeTruck(appointment.getTruck().getLicensePlate());
+            return false;
+        }
+        LocalDateTime roundedTime = roundToNearestHour(appointment.getAppointmentTime());
+
+        // Check if the maximum number of appointments has been reached
+        if (amountOfAppointments(roundedTime)){
+            appointment.setConfirmed();
+            updateAppointmentPort.updateAppointment(appointment);
+            return true;
+        } else {
+        return false;
         }
     }
 }

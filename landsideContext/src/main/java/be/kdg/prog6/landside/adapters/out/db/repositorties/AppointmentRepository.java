@@ -9,6 +9,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface AppointmentRepository extends JpaRepository<AppointmentJPAEntity, UUID> {
+//    TODO: get only accepted appointments instead of all: add AndStatusIsAccepted
     AppointmentJPAEntity getAppointmentJPAEntityByTruckAndIsCompletedFalse(TruckJPAEntity truck);
 
     List<AppointmentJPAEntity> getAppointmentJPAEntitiesByDateTimeEqualsAndIsCompletedFalse(LocalDateTime localDateTime);

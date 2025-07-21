@@ -1,5 +1,6 @@
 package be.kdg.prog6.warehousing.adapters.in.messaging;
 
+import be.kdg.prog6.common.events.AppointmentEvent;
 import be.kdg.prog6.warehousing.adapters.in.messaging.commands.WeighInEvent;
 import be.kdg.prog6.warehousing.ports.in.WarehouseCurrentCapacityUseCase;
 import org.slf4j.Logger;
@@ -19,11 +20,19 @@ public class AppointmentCreaterEventListener {
     }
 
 
-    @RabbitListener(queues = truckWeightedInQueue)
-    String getEvent(String deliverEvent){
-        WeighInEvent command = WeighInEvent.fromString(deliverEvent);
+//    @RabbitListener(queues = truckWeightedInQueue)
+//    String getEvent(String deliverEvent){
+//        WeighInEvent command = WeighInEvent.fromString(deliverEvent);
+//
+//        System.out.println("Received Event Data: " + deliverEvent); // Debugging output
+//        return wareHouseUseCase.getCurrentCapacityPercentage(command).toString();
+//    }
 
-        System.out.println("Received Event Data: " + deliverEvent); // Debugging output
-        return wareHouseUseCase.getCurrentCapacityPercentage(command).toString();
-    }
+    @RabbitListener(queues = truckWeightedInQueue)
+    public void getEvent(AppointmentEvent deliveryEvent) {
+        log.error("Received WeighInEvent: {}", deliveryEvent.toString());
+    System.out.println("capacity: " + wareHouseUseCase.getCurrentCapacityPercentage(deliveryEvent));
+
+}
+
 }

@@ -1,6 +1,9 @@
 package be.kdg.prog6.warehousing.adapters.in.messaging.commands;
 
+import java.util.UUID;
+
 public class WeighInEvent {
+    UUID appointmentId;
     String licenseplate;
     String sellerId;
     String material;
@@ -34,6 +37,16 @@ public class WeighInEvent {
     public void setMaterial(String material) {
         this.material = material;
     }
+
+    @Override
+    public String toString() {
+        return "WeighInEvent{" +
+                "licenseplate='" + licenseplate + '\'' +
+                ", sellerId='" + sellerId + '\'' +
+                ", material='" + material + '\'' +
+                '}';
+    }
+
     // Static method to parse the DeliverEvent string
     public static WeighInEvent fromString(String deliverEventString) {
         // Remove the prefix and braces

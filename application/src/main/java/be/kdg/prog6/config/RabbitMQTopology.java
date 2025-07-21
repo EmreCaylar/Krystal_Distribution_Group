@@ -17,6 +17,9 @@ public class RabbitMQTopology {
         public static final String MATERIAL_DELIVERY_TOPIC = "delivery.events.topic";
         public static final String DELIVERY_EVENTS_QUEUE = "delivery-queue";
 
+        public static final String WAREHOUSE_AVAILABLE_SPACE_ANSWER_TOPIC = "warehouse.events.answer.topic";
+        public static final String WAREHOUSE_EVENTS_ANSWER_QUEUE = "warehouse-answer-queue";
+
 
         @Bean
         TopicExchange warehouseEventsExchange() {
@@ -32,6 +35,26 @@ public class RabbitMQTopology {
         @Bean
         Binding eventsBindingWarehouse(TopicExchange warehouseEventsExchange, Queue warehouseEventsQueue) {
                 return BindingBuilder.bind(warehouseEventsQueue).to(warehouseEventsExchange).with("create.appointment");
+        }
+
+
+
+
+
+        @Bean
+        TopicExchange warehouseEventsResponseExchange() {
+                return new TopicExchange(WAREHOUSE_AVAILABLE_SPACE_ANSWER_TOPIC);
+
+        }
+
+        @Bean
+        Queue warehouseEventsResponseQueue() {
+                return new Queue(WAREHOUSE_EVENTS_ANSWER_QUEUE);
+        }
+
+        @Bean
+        Binding eventsBindingWarehouseResponse(TopicExchange warehouseEventsResponseExchange, Queue warehouseEventsResponseQueue) {
+                return BindingBuilder.bind(warehouseEventsResponseQueue).to(warehouseEventsResponseExchange).with("create.appointment.answer");
         }
 
 

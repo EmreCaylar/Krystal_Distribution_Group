@@ -2,11 +2,19 @@ plugins {
     id 'module-config'
     id 'spring-conventions'
 }
+bootJar {
+    enabled = false
+}
+jar {
+    enabled = true
+}
+
 
 dependencies {
     implementation project(":common")
     implementation project(':landsideContext')
     implementation project(':warehousingContext')
+    implementation project(':invoicingContext')
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
 
     implementation 'org.springframework.boot:spring-boot-starter-web'

@@ -3,7 +3,7 @@ package be.kdg.prog6.landside.domain;
 import java.util.UUID;
 
 public class Truck {
-    private UUID id;
+    private UUID id = UUID.randomUUID();
     private String licensePlate;
     private float grossWeight;
     private float netWeight;
@@ -55,5 +55,15 @@ public class Truck {
         this.licensePlate = licensePlate;
         this.grossWeight = grossWeight;
         this.netWeight = netWeight;
+    }
+
+    @Override
+    public String toString() {
+        return "Truck{" +
+                "id=" + id +
+                ", licensePlate='" + licensePlate + '\'' +
+                ", grossWeight=" + grossWeight +
+                ", netWeight=" + netWeight +
+                '}';
     }
 }

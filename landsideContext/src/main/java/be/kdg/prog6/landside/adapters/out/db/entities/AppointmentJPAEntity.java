@@ -1,5 +1,6 @@
 package be.kdg.prog6.landside.adapters.out.db.entities;
 
+import be.kdg.prog6.landside.domain.AppointmentStatus;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 
@@ -29,7 +30,34 @@ public class AppointmentJPAEntity {
     private UUID designatedWarehouse;
     private boolean isOnSite;
     private float weightOnDeparture;
+    @Enumerated(EnumType.STRING)
+    private AppointmentStatus status; // <--- Persisted!
 
+    public AppointmentJPAEntity(UUID appointmentId, TruckJPAEntity truckJPA, String materialToBeDelivered, int amountToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse, boolean onSite, float truckWeightOnDeparture, AppointmentStatus appointmentStatus) {
+        this.appointment = appointmentId;
+        this.truck = truckJPA;
+        this.material = materialToBeDelivered;
+        this.amountToBeDelivered = amountToBeDelivered;
+        this.dateTime = appointmentTime;
+        this.actualArrivalTime = actualArrivalTime;
+        this.departureTime = departureTime;
+        this.truckWeightOnArrival = truckWeightOnArrival;
+        this.netWeightDelivered = netWeightDelivered;
+        this.isCompleted = completed;
+        this.designatedWarehouse = designatedWarehouse;
+        this.isOnSite = onSite;
+        this.weightOnDeparture = truckWeightOnDeparture;
+        this.status = appointmentStatus; // <--- Set the status
+    }
+
+
+    public AppointmentStatus getStatus() {
+        return status;
+    }
+
+    public void setStatus(AppointmentStatus status) {
+        this.status = status;
+    }
 
     public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime, TruckJPAEntity truck) {
         this.appointment = appointment;

@@ -1,8 +1,9 @@
-package be.kdg.prog6.warehousing.adapters.in.messaging.eventEntities;
+package be.kdg.prog6.common.events;
 
 import java.util.UUID;
 
 public class WarehouseEvent {
+    UUID appointmentId;
     UUID warehouseId;
     boolean hasSpace;
 
@@ -14,7 +15,16 @@ public class WarehouseEvent {
         this.warehouseId = warehouseId;
     }
 
-    public WarehouseEvent(UUID warehouseId, boolean hasSpace) {
+    public UUID getAppointmentId() {
+        return appointmentId;
+    }
+
+    public void setAppointmentId(UUID appointmentId) {
+        this.appointmentId = appointmentId;
+    }
+
+    public WarehouseEvent(UUID appointmentId, UUID warehouseId, boolean hasSpace) {
+        this.appointmentId = appointmentId;
         this.warehouseId = warehouseId;
         this.hasSpace = hasSpace;
     }
@@ -30,7 +40,8 @@ public class WarehouseEvent {
     @Override
     public String toString() {
         return "WarehouseEvent{" +
-                "warehouseId=" + warehouseId +
+                "appointmentId=" + appointmentId +
+                ", warehouseId=" + warehouseId +
                 ", hasSpace=" + hasSpace +
                 '}';
     }

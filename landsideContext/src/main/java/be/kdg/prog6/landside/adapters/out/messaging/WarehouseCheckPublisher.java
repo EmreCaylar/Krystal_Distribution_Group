@@ -1,5 +1,6 @@
 package be.kdg.prog6.landside.adapters.out.messaging;
 
+import be.kdg.prog6.common.events.AppointmentEvent;
 import be.kdg.prog6.landside.adapters.out.messaging.commands.WarehouseCommand;
 import be.kdg.prog6.landside.adapters.out.messaging.eventEntity.WeighInEvent;
 import be.kdg.prog6.landside.ports.out.PublishingEvent;
@@ -27,5 +28,14 @@ public class WarehouseCheckPublisher implements PublishingEvent {
         var response = rabbitTemplate.convertSendAndReceive(WAREHOUSE_AVAILABLE_SPACE_TOPIC, routingKey, deliveryDto.toString());
         return WarehouseCommand.fromString(response.toString());
     }
+
+    @Override
+    public void publishWeighInNew(AppointmentEvent deliveryDto) {
+        final String routingKey = "create.appointment";
+        log.debug("Publishing weigh-in event: {}", deliveryDto.toString());
+
+        rabbitTemplate.convertAndSend(WAREHOUSE_AVAILABLE_SPACE_TOPIC, routingKey, deliveryDto);
+    }
+
 
 }

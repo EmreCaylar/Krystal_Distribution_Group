@@ -20,8 +20,9 @@ public class DeliveryAppointment {
     private UUID designatedWarehouse;
     private boolean isOnSite = false;
     private float truckWeightOnDeparture;
+    private AppointmentStatus appointmentStatus;
 
-    public DeliveryAppointment(UUID appointmentId, Truck truck, int amountToBeDelivered, String materialToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse, boolean isOnSite, float weightOnDeparture) {
+    public DeliveryAppointment(UUID appointmentId, Truck truck, int amountToBeDelivered, String materialToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse, boolean isOnSite, float weightOnDeparture, AppointmentStatus appointmentStatus) {
         this.appointmentId = appointmentId;
         this.truck = truck;
         this.amountToBeDelivered = amountToBeDelivered;
@@ -35,6 +36,7 @@ public class DeliveryAppointment {
         this.designatedWarehouse = designatedWarehouse;
         this.isOnSite = isOnSite;
         this.truckWeightOnDeparture = weightOnDeparture;
+        this.appointmentStatus = appointmentStatus;
     }
 
     public DeliveryAppointment(Truck truck, LocalDateTime appointmentTime, int amountToBeDelivered, String materialToBeDelivered, UUID designatedWarehouse) {
@@ -51,6 +53,29 @@ public class DeliveryAppointment {
         this.appointmentTime = appointmentTime;
         this.completed = isComplete;
         this.designatedWarehouse = designatedWarehouse;
+    }
+
+    public DeliveryAppointment(LocalDateTime localDateTime, int amount, String material, AppointmentStatus appointmentStatus) {
+        this.appointmentTime = localDateTime;
+        this.amountToBeDelivered = amount;
+        this.materialToBeDelivered = material;
+        this.appointmentStatus = appointmentStatus;
+    }
+
+    public DeliveryAppointment(Truck truck, LocalDateTime localDateTime, int amount, String material, AppointmentStatus appointmentStatus) {
+        this.truck = truck;
+        this.appointmentTime = localDateTime;
+        this.amountToBeDelivered = amount;
+        this.materialToBeDelivered = material;
+        this.appointmentStatus = appointmentStatus;
+    }
+
+    public AppointmentStatus getAppointmentStatus() {
+        return appointmentStatus;
+    }
+
+    public void setAppointmentStatus(AppointmentStatus appointmentStatus) {
+        this.appointmentStatus = appointmentStatus;
     }
 
     public boolean isOnSite() {
@@ -203,6 +228,13 @@ public class DeliveryAppointment {
 
     public void setWeight(float weight){
         this.truckWeightOnArrival = weight;
+    }
+
+    public void setRejected(){
+        this.appointmentStatus = AppointmentStatus.REJECTED;
+    }
+    public void setConfirmed(){
+        this.appointmentStatus = AppointmentStatus.CONFIRMED;
     }
 
     public boolean weightChecksOnIn(){

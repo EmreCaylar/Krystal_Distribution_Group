@@ -56,4 +56,11 @@ public class WarehouseCommand {
         return new WarehouseCommand(warehouseId, hasSpace);
     }
 
+    @Override
+    public String toString() {
+        return "WarehouseCommand{" +
+                "warehouseId='" + warehouseId + '\'' +
+                ", hasSpace=" + hasSpace +
+                '}';
+    }
 }

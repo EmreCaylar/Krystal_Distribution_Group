@@ -5,9 +5,11 @@ import be.kdg.prog6.landside.domain.Truck;
 
 import java.time.LocalDateTime;
 import java.util.List;
+import java.util.UUID;
 
 public interface AppointmentPort {
 
     DeliveryAppointment getAppointment(Truck truck);
+    DeliveryAppointment getAppointmentById(UUID appointmentId);
 
 }

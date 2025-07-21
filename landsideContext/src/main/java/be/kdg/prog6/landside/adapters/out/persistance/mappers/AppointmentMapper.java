@@ -24,7 +24,8 @@ public class AppointmentMapper {
                     deliveryAppointment.isCompleted(),
                     deliveryAppointment.getDesignatedWarehouse(),
                     deliveryAppointment.isOnSite(),
-                    deliveryAppointment.getTruckWeightOnDeparture()
+                    deliveryAppointment.getTruckWeightOnDeparture(),
+                    deliveryAppointment.getAppointmentStatus()
             );
         }
 
@@ -42,7 +43,8 @@ public class AppointmentMapper {
                     appointmentJPA.isCompleted(),
                     appointmentJPA.getDesignatedWarehouse(),
                     appointmentJPA.isOnSite(),
-                    appointmentJPA.getWeightOnDeparture()
+                    appointmentJPA.getWeightOnDeparture(),
+                    appointmentJPA.getStatus()
             );
         }
 }

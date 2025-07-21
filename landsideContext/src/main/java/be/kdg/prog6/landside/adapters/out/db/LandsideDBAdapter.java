@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Repository
-public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort, ConveyorPort, UpdateAppointmentPort, AppointmentLoadAtHourPort {
+public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort, ConveyorPort, UpdateAppointmentPort, AppointmentLoadAtHourPort, RemoveTruckPort{
     private final AppointmentRepository appointmentRepository;
     private final TruckRepository truckRepository;
     private final PayloadDeliveryTicketRepository pdtRepository;
@@ -38,9 +38,10 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
 
     @Override
     public void updateAppointment(DeliveryAppointment deliveryAppointment) {
+        logger.debug("received appointment data: {}", deliveryAppointment.toString());
 
 //        AppointmentJPAEntity appointmentJPA = new AppointmentJPAEntity(deliveryAppointment.getAppointmentId(), deliveryAppointment.getAppointmentTime(), truckRepository.findByLicensePlate(deliveryAppointment.getTruck().getLicensePlate()), deliveryAppointment.getMaterialToBeDelivered(), deliveryAppointment.getAmountToBeDelivered(), deliveryAppointment.getDesignatedWarehouse());
-        AppointmentJPAEntity app = AppointmentMapper.toJPA(deliveryAppointment, truckRepository.findByLicensePlate(deliveryAppointment.getTruck().getLicensePlate()));
+        AppointmentJPAEntity app = AppointmentMapper.toJPA(deliveryAppointment, truckRepository.findByIdEquals(deliveryAppointment.getTruck().getId()));
         appointmentRepository.save(app);
     }
 
@@ -49,6 +50,14 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
     public DeliveryAppointment getAppointment(Truck truck) {
         TruckJPAEntity truckJPA = TruckMapper.toJPAEntity(truck);
         AppointmentJPAEntity appointmentJPA = appointmentRepository.getAppointmentJPAEntityByTruckAndIsCompletedFalse(truckJPA);
+
+        // Map JPA entity to domain model
+        return AppointmentMapper.toDomain(appointmentJPA);
+    }
+
+    @Override
+    public DeliveryAppointment getAppointmentById(UUID appointmentId) {
+        AppointmentJPAEntity appointmentJPA = appointmentRepository.getReferenceById(appointmentId);
 
         // Map JPA entity to domain model
         return AppointmentMapper.toDomain(appointmentJPA);
@@ -86,5 +95,16 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
     @Override
     public PayloadDeliveryTicketJPAEntity savePDT(PayloadDeliveryTicket ticket) {
         return pdtRepository.save(PayloadDeliveryTicketMapper.toJPA(ticket));
+    }
+
+    @Override
+    public void removeTruck(String licensePlate) {
+        TruckJPAEntity truckJPA = truckRepository.findByLicensePlate(licensePlate);
+        if (truckJPA != null) {
+            truckRepository.delete(truckJPA);
+            logger.info("Truck with license plate {} removed from the database.", licensePlate);
+        } else {
+            logger.warn("Truck with license plate {} not found in the database.", licensePlate);
+        }
     }
 }

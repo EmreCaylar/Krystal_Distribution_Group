@@ -23,23 +23,28 @@ Authorization: Bearer {{access_token}}
 
 POST http://localhost:8090/api/landside/appointment
 Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 {
   "sellerId": {{sellerId}},
   "appointmentDateTime": {{appointmentTimeBody}},
   "licensePlate": {{licensePlateBody}},
   "material": "cement",
-  "amount": 50,
+  "amount": 1,
   "truckWeightNet": 10,
   "truckWeightGross": 60
 }
 ### 2. Truck arrival
 
 POST http://localhost:8090/api/landside/gate/truck/{{licensePlate}}/time/{{appointmentTime}}
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 ### 3. Truck weigh in
 
 POST http://localhost:8090/api/landside/weighingBridge/in/licensePlate/{{licensePlate}}?weight=60
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 
 ### 4. Conveyor

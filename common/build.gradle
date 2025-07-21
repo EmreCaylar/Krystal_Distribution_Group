@@ -9,14 +9,14 @@ dependencies {
 
     implementation 'mysql:mysql-connector-java:8.0.33'
 
-
     testImplementation 'org.springframework.amqp:spring-rabbit-test'
     testImplementation 'org.springframework.boot:spring-boot-starter-test'
-    implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2' // Use the latest version
-    implementation 'com.fasterxml.jackson.core:jackson-core:2.15.2' // Use the latest version
-    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.15.2' // Use the latest version
 
     implementation 'com.fasterxml.jackson.core:jackson-databind:2.15.2'
-    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.15.2'
     implementation 'com.fasterxml.jackson.core:jackson-core:2.15.2'
+    implementation 'com.fasterxml.jackson.core:jackson-annotations:2.15.2'
 }
+
+// Disable bootJar to avoid "main class not configured" error in common module
+bootJar.enabled = false
+jar.enabled = true

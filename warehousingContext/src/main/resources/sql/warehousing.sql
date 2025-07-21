@@ -18,7 +18,7 @@ VALUES (uuid_to_bin('E48D5A0E1B294F5A99CC3BD8F5B4A921'), 200, 0, uuid_to_bin('B2
 
 -- Warehouse for Cement
 INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, current_stock, selleruuid, raw_material)
-VALUES (uuid_to_bin('2F5A8D2B3F2646A49A1D2E8C5D3B421B'), 200, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('B29E8FAF294A4C8E9B5F827F2B675E31'));
+VALUES (uuid_to_bin('2F5A8D2B3F2646A49A1D2E8C5D3B421B'), 200, 200, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('B29E8FAF294A4C8E9B5F827F2B675E31'));
 
 -- Warehouse for Iron Ore
 INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, current_stock, selleruuid, raw_material)

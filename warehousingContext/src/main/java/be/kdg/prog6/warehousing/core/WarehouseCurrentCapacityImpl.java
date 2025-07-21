@@ -1,12 +1,13 @@
 package be.kdg.prog6.warehousing.core;
 
-import be.kdg.prog6.warehousing.adapters.in.messaging.commands.WeighInEvent;
-import be.kdg.prog6.warehousing.adapters.in.messaging.eventEntities.WarehouseEvent;
+import be.kdg.prog6.common.events.AppointmentEvent;
+import be.kdg.prog6.common.events.WarehouseEvent;
 import be.kdg.prog6.warehousing.domain.Seller;
 import be.kdg.prog6.warehousing.domain.Warehouse;
 import be.kdg.prog6.warehousing.domain.WarehouseActivity;
 import be.kdg.prog6.warehousing.ports.in.ReceiveShipmentUseCase;
 import be.kdg.prog6.warehousing.ports.in.WarehouseCurrentCapacityUseCase;
+import be.kdg.prog6.warehousing.ports.out.PublishWarehousePort;
 import be.kdg.prog6.warehousing.ports.out.WarehouseLoadPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -20,10 +21,12 @@ import java.util.UUID;
 public class WarehouseCurrentCapacityImpl implements WarehouseCurrentCapacityUseCase {
     private static final Logger log = LoggerFactory.getLogger(WarehouseCurrentCapacityImpl.class);
     private final WarehouseLoadPort warehouseLoadPort;
+    private final PublishWarehousePort publishWarehousePort;
     private ReceiveShipmentUseCase receiveShipmentUseCase;
 
-    public WarehouseCurrentCapacityImpl(WarehouseLoadPort warehouseLoadPort, ReceiveShipmentUseCase receiveShipmentUseCase) {
+    public WarehouseCurrentCapacityImpl(WarehouseLoadPort warehouseLoadPort, PublishWarehousePort publishWarehousePort, ReceiveShipmentUseCase receiveShipmentUseCase) {
         this.warehouseLoadPort = warehouseLoadPort;
+        this.publishWarehousePort = publishWarehousePort;
         this.receiveShipmentUseCase = receiveShipmentUseCase;
     }
 
@@ -47,13 +50,14 @@ public class WarehouseCurrentCapacityImpl implements WarehouseCurrentCapacityUse
     }
 
     @Override
-    public WarehouseEvent getCurrentCapacityPercentage(WeighInEvent command) {
+    public WarehouseEvent getCurrentCapacityPercentage(AppointmentEvent command) {
         Optional<Warehouse> warehouse = receiveShipmentUseCase.searchWarehouse(new Seller.SellerUUID(UUID.fromString(command.getSellerId())), command.getMaterial());
 
+//        TODO: something wrong here with calculating the stock
         int currentCap = warehouse.get().getStock();
         double db = (double) currentCap / warehouse.get().getCapacityInKT();
-
-//        boolean roomForMore = percentage <= 0.80;
-        return new WarehouseEvent(warehouse.get().getWarehouseId().uuid(), db <= 0.80);
+        WarehouseEvent wE = new WarehouseEvent(command.getAppointmentId(), warehouse.get().getWarehouseId().uuid(), db <= 0.80);
+        publishWarehousePort.publishWarehouseCapacity(wE);
+        return wE;
     }
 }

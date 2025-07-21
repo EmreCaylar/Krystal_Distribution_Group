@@ -39,12 +39,16 @@ public class LandsideController {
     public ResponseEntity<String> createAppointmentDTO(@RequestBody AppointmentDTO appointmentDTO) {
         if (makeAppointmentUseCase.createAppointment(appointmentDTO)) {
             return ResponseEntity.status(HttpStatus.CREATED)
-                    .body("The appointment has been made");
+                    .body("Appointment request was saved successfullt, check back later for confirmation. If you want to check the status of your appointment, please use the GET method on /landside/appointment/{licensePlate} with your truck's license plate.");
+//            TODO: add endpoint to check appointment status
         } else {
             return ResponseEntity.badRequest()
                     .body("Not enough space in the warehouse for this delivery.");
         }
     }
+
+    @GetMapping("/appointment/{licensePlate}")
+
 
     @PostMapping("/gate/truck/{licensePlate}/time/{time}")
     public ResponseEntity<String> truckArrivalAtGate(@PathVariable String licensePlate, @PathVariable LocalDateTime time){
