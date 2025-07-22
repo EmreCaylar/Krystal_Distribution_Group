@@ -30,7 +30,7 @@ Authorization: Bearer {{access_token}}
   "appointmentDateTime": {{appointmentTimeBody}},
   "licensePlate": {{licensePlateBody}},
   "material": "cement",
-  "amount": 1,
+  "amount": 50,
   "truckWeightNet": 10,
   "truckWeightGross": 60
 }

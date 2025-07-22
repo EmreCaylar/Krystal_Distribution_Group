@@ -53,9 +53,8 @@ public class WarehouseCurrentCapacityImpl implements WarehouseCurrentCapacityUse
     public WarehouseEvent getCurrentCapacityPercentage(AppointmentEvent command) {
         Optional<Warehouse> warehouse = receiveShipmentUseCase.searchWarehouse(new Seller.SellerUUID(UUID.fromString(command.getSellerId())), command.getMaterial());
 
-//        TODO: something wrong here with calculating the stock
         int currentCap = warehouse.get().getStock();
-        double db = (double) currentCap / warehouse.get().getCapacityInKT();
+        double db = (double) currentCap / warehouse.get().getCurrentStock();
         WarehouseEvent wE = new WarehouseEvent(command.getAppointmentId(), warehouse.get().getWarehouseId().uuid(), db <= 0.80);
         publishWarehousePort.publishWarehouseCapacity(wE);
         return wE;
