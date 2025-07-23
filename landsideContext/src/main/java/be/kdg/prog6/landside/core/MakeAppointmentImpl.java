@@ -90,15 +90,13 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
     @Override
     @Transactional
     public boolean processWarehouseCommand(WarehouseEvent command) {
-        log.debug("Processing warehouse command: {}", command);
         DeliveryAppointment appointment = appointmentPort.getAppointmentById(command.getAppointmentId());
-        log.debug("Retrieved appointment: {}", appointment);
         if (!command.isHasSpace()){
             appointment.setRejected();
             updateAppointmentPort.updateAppointment(appointment);
-//            removeTruckPort.removeTruck(appointment.getTruck().getLicensePlate());
             return false;
         }
+        log.debug("Appointment has space, proceeding with confirmation.");
         LocalDateTime roundedTime = roundToNearestHour(appointment.getAppointmentTime());
 
         // Check if the maximum number of appointments has been reached
@@ -107,6 +105,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
             updateAppointmentPort.updateAppointment(appointment);
             return true;
         } else {
+            log.debug("Maximum number of appointments reached for time: {}", roundedTime);
         return false;
         }
     }

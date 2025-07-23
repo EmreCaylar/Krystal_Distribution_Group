@@ -51,12 +51,18 @@ public class WarehouseCurrentCapacityImpl implements WarehouseCurrentCapacityUse
 
     @Override
     public WarehouseEvent getCurrentCapacityPercentage(AppointmentEvent command) {
-        Optional<Warehouse> warehouse = receiveShipmentUseCase.searchWarehouse(new Seller.SellerUUID(UUID.fromString(command.getSellerId())), command.getMaterial());
+        Optional<Warehouse> optionalWarehouse = receiveShipmentUseCase.searchWarehouse(new Seller.SellerUUID(UUID.fromString(command.getSellerId())), command.getMaterial());
+        if (optionalWarehouse.isEmpty()) {
+            log.error("No warehouse found for sellerId: {} and material: {}", command.getSellerId(), command.getMaterial());
+            return null; // or throw an exception based on your error handling strategy
+        } else {
+            Warehouse warehouse = optionalWarehouse.get();
 
-        int currentCap = warehouse.get().getStock();
-        double db = (double) currentCap / warehouse.get().getCurrentStock();
-        WarehouseEvent wE = new WarehouseEvent(command.getAppointmentId(), warehouse.get().getWarehouseId().uuid(), db <= 0.80);
-        publishWarehousePort.publishWarehouseCapacity(wE);
-        return wE;
+            double remaining = (double) warehouse.getCurrentStock() / warehouse.getCapacityInKT();
+            WarehouseEvent wE = new WarehouseEvent(command.getAppointmentId(), warehouse.getWarehouseId().uuid(), remaining < 0.8);
+            publishWarehousePort.publishWarehouseCapacity(wE);
+            return wE;
+        }
+
     }
 }

@@ -68,15 +68,28 @@ public class WarehousingDBAdapter implements RegisterShipment, MaterialsManageme
     @Override
     public List<Warehouse> LoadWarehouseOfIdWithMaterial(Seller.SellerUUID sellerUUID, String material) {
         RawMaterialJPAEntity rawMaterials = rawMaterialRepository.findByName(material);
-//        log.debug("rawMaterial: {}", rawMaterials);
         Optional<SellerJPAEntity> seller = sellerRepository.findById(sellerUUID.uuid());
-//        log.debug("Seller: {}", seller);
+
         List<WarehouseJPAEntity> warehouseJPA = warehouseRepository.findWarehouseJPAEntityByOwnedByAndMaterial(seller, rawMaterials);
         List<Warehouse> warehouseList = new ArrayList<>();
-        warehouseJPA.forEach(warehouseJPAEntity -> warehouseList.add(WarehouseMapper.toDomain(warehouseJPAEntity)));
-//        log.debug("warehouses: {}", warehouseList);
+
+        for (WarehouseJPAEntity warehouseJPAEntity : warehouseJPA) {
+            Warehouse domainWarehouse = WarehouseMapper.toDomain(warehouseJPAEntity);
+
+            // Fetch and add activity history
+            List<WarehouseJPAActivity> activities = warehouseActivityRepository.findByWarehouse(warehouseJPAEntity.getWarehouseUUID());
+            for (WarehouseJPAActivity activity : activities) {
+                domainWarehouse.addWarehouseActivity(
+                        new WarehouseActivity(activity.getWarehouseAction(), activity.getAmount(), activity.getPit())
+                );
+            }
+
+            warehouseList.add(domainWarehouse);
+        }
+
         return warehouseList;
     }
+
 
     @Override
     public void updateWarehouse(Warehouse warehouse) {
