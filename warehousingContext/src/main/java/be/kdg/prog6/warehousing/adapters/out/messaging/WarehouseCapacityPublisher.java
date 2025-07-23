@@ -21,7 +21,6 @@ public class WarehouseCapacityPublisher implements PublishWarehousePort {
     @Override
     public void publishWarehouseCapacity(WarehouseEvent warehouseEvent) {
         final String routingKey = "create.appointment.answer";
-        log.debug("Publishing warehouse capacity event: {}", warehouseEvent.toString());
         rabbitTemplate.convertAndSend(WAREHOUSE_AVAILABLE_SPACE_ANSWER_TOPIC, routingKey, warehouseEvent);
 
     }

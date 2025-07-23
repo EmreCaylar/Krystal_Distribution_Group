@@ -52,7 +52,6 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
         Truck truck = new Truck(appointmentDTO.licensePlate(), appointmentDTO.truckWeightGross(), appointmentDTO.truckWeightNet());
         saveLoadedTruck.SaveTruck(truck);
         DeliveryAppointment appointment = new DeliveryAppointment(truck, appointmentDTO.appointmentDateTime(), appointmentDTO.amount(), appointmentDTO.material(), AppointmentStatus.PENDING);
-        log.debug("Creating appointment: {}", appointment);
         updateAppointmentPort.updateAppointment(appointment);
 
         AppointmentEvent deliverEvent = new AppointmentEvent(appointment.getAppointmentId() ,appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
@@ -102,6 +101,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
         // Check if the maximum number of appointments has been reached
         if (amountOfAppointments(roundedTime)){
             appointment.setConfirmed();
+            appointment.setDesignatedWarehouse(command.getWarehouseId());
             updateAppointmentPort.updateAppointment(appointment);
             return true;
         } else {

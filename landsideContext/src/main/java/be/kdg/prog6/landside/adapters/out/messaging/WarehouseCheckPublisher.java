@@ -32,8 +32,6 @@ public class WarehouseCheckPublisher implements PublishingEvent {
     @Override
     public void publishWeighInNew(AppointmentEvent deliveryDto) {
         final String routingKey = "create.appointment";
-        log.debug("Publishing weigh-in event: {}", deliveryDto.toString());
-
         rabbitTemplate.convertAndSend(WAREHOUSE_AVAILABLE_SPACE_TOPIC, routingKey, deliveryDto);
     }
 

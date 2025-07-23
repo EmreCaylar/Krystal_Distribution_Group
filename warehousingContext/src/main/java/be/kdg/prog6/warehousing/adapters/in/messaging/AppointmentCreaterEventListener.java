@@ -30,7 +30,6 @@ public class AppointmentCreaterEventListener {
 
     @RabbitListener(queues = truckWeightedInQueue)
     public void getEvent(AppointmentEvent deliveryEvent) {
-        log.error("Received WeighInEvent: {}", deliveryEvent.toString());
     System.out.println("capacity: " + wareHouseUseCase.getCurrentCapacityPercentage(deliveryEvent));
 
 }

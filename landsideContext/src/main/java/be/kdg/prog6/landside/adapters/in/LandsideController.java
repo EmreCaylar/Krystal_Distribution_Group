@@ -2,6 +2,7 @@ package be.kdg.prog6.landside.adapters.in;
 
 
 import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
+import be.kdg.prog6.landside.domain.PayloadDeliveryTicket;
 import be.kdg.prog6.landside.ports.in.*;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -10,6 +11,7 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
 import java.util.NoSuchElementException;
+import java.util.UUID;
 
 @RestController
 @RequestMapping("/landside")
@@ -39,15 +41,13 @@ public class LandsideController {
     public ResponseEntity<String> createAppointmentDTO(@RequestBody AppointmentDTO appointmentDTO) {
         if (makeAppointmentUseCase.createAppointment(appointmentDTO)) {
             return ResponseEntity.status(HttpStatus.CREATED)
-                    .body("Appointment request was saved successfullt, check back later for confirmation. If you want to check the status of your appointment, please use the GET method on /landside/appointment/{licensePlate} with your truck's license plate.");
+                    .body("Appointment request was saved successfully, check back later for confirmation. If you want to check the status of your appointment, please use the GET method on /landside/appointment/{licensePlate} with your truck's license plate.");
 //            TODO: add endpoint to check appointment status
         } else {
             return ResponseEntity.badRequest()
                     .body("Not enough space in the warehouse for this delivery.");
         }
     }
-
-    @GetMapping("/appointment/{licensePlate}")
 
 
     @PostMapping("/gate/truck/{licensePlate}/time/{time}")
@@ -69,7 +69,7 @@ public class LandsideController {
     @PostMapping("/weighingBridge/in/licensePlate/{licensePlate}")
     public ResponseEntity<String> truckWeighIn(@PathVariable String licensePlate, @RequestParam String weight){
         if (weighingBridgeUseCase.weightIn(licensePlate, Float.parseFloat(weight))) {
-            return ResponseEntity.ok().body("You may continue to warehouse: " + weighingBridgeUseCase.getWarehouse(licensePlate).toString());
+            return ResponseEntity.ok().body("You may continue to warehouse: " + weighingBridgeUseCase.getWarehouse(licensePlate));
         }else {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong");
         }
@@ -77,16 +77,17 @@ public class LandsideController {
 
     @PostMapping("/conveyorBelt/licensePlate/{licensePlate}")
     public ResponseEntity<String> dropOffGoods(@PathVariable String licensePlate){
-        if (conveyorUseCase.dropOffGoods(licensePlate)) {
-            return ResponseEntity.ok().body("dropped off successfully");
+        PayloadDeliveryTicket pdt = conveyorUseCase.dropOffGoods(licensePlate);
+        if (pdt != null) {
+            return ResponseEntity.ok().body("dropped off successfully, here is your delivery ticket: " + pdt + ". You may now leave the port. Thank you for your service!");
         }else {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong");
         }
     }
 
-    @PostMapping("/weighingBridge/out/licensePlate/{licensePlate}")
-    public ResponseEntity<String> truckWeighOut(@PathVariable String licensePlate, @RequestParam float weight){
-        if (weighingBridgeUseCase.weighOut(licensePlate, weight)) {
+    @PostMapping("/weighingBridge/out/licensePlate/{licensePlate}/pdt/{pdt}")
+    public ResponseEntity<String> truckWeighOut(@PathVariable String licensePlate, @PathVariable UUID pdt, @RequestParam float weight){
+        if (weighingBridgeUseCase.weighOut(pdt, licensePlate, weight)) {
             return ResponseEntity.ok().body("Thank you for delivering your goods, you may leave now");
         }else {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong");

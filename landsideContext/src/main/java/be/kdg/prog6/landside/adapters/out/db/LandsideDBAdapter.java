@@ -23,7 +23,7 @@ import java.util.List;
 import java.util.UUID;
 
 @Repository
-public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort, ConveyorPort, UpdateAppointmentPort, AppointmentLoadAtHourPort, RemoveTruckPort{
+public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort, ConveyorPort, UpdateAppointmentPort, AppointmentLoadAtHourPort, RemoveTruckPort, LoadPDTPort, UpdatePDTPort {
     private final AppointmentRepository appointmentRepository;
     private final TruckRepository truckRepository;
     private final PayloadDeliveryTicketRepository pdtRepository;
@@ -38,8 +38,6 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
 
     @Override
     public void updateAppointment(DeliveryAppointment deliveryAppointment) {
-        logger.debug("received appointment data: {}", deliveryAppointment.toString());
-
 //        AppointmentJPAEntity appointmentJPA = new AppointmentJPAEntity(deliveryAppointment.getAppointmentId(), deliveryAppointment.getAppointmentTime(), truckRepository.findByLicensePlate(deliveryAppointment.getTruck().getLicensePlate()), deliveryAppointment.getMaterialToBeDelivered(), deliveryAppointment.getAmountToBeDelivered(), deliveryAppointment.getDesignatedWarehouse());
         AppointmentJPAEntity app = AppointmentMapper.toJPA(deliveryAppointment, truckRepository.findByIdEquals(deliveryAppointment.getTruck().getId()));
         appointmentRepository.save(app);
@@ -106,5 +104,17 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
         } else {
             logger.warn("Truck with license plate {} not found in the database.", licensePlate);
         }
+    }
+
+    @Override
+    public PayloadDeliveryTicket loadPDT(UUID pdtId) {
+        return pdtRepository.findById(pdtId)
+                .map(PayloadDeliveryTicketMapper::toDomain)
+                .orElse(null);
+    }
+
+    @Override
+    public void updatePDT(PayloadDeliveryTicket payloadDeliveryTicket) {
+        pdtRepository.save(PayloadDeliveryTicketMapper.toJPA(payloadDeliveryTicket));
     }
 }

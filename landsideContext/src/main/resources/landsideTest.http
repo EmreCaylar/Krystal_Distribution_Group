@@ -50,7 +50,11 @@ Authorization: Bearer {{access_token}}
 ### 4. Conveyor
 
 POST http://localhost:8090/api/landside/conveyorBelt/licensePlate/{{licensePlate}}
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
 
 ### 5. Truck weigh out
 
-POST http://localhost:8090/api/landside/weighingBridge/out/licensePlate/{{licensePlate}}?weight=10
+POST http://localhost:8090/api/landside/weighingBridge/out/licensePlate/{{licensePlate}}/pdt/70d0ab5b-b473-40c8-8a90-7da4f04fda55?weight=10
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
