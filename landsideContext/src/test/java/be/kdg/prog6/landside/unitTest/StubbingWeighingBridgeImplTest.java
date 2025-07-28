@@ -3,6 +3,7 @@ package be.kdg.prog6.landside.unitTest;
 
 import be.kdg.prog6.landside.core.WeighingBridgeImpl;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
+import be.kdg.prog6.landside.domain.PayloadDeliveryTicket;
 import be.kdg.prog6.landside.domain.Truck;
 import be.kdg.prog6.landside.ports.out.AppointmentPort;
 import be.kdg.prog6.landside.ports.out.TruckPort;
@@ -83,8 +84,7 @@ public class StubbingWeighingBridgeImplTest {
         when(appointmentPort.getAppointment(mockTruck)).thenReturn(mockAppointment);
         when(mockAppointment.weightChecksOnOut()).thenReturn(true);
         when(mockAppointment.getTruckWeightOnArrival()).thenReturn(1200f);
-
-        boolean result = weighingBridge.weighOut(licensePlate, weight);
+        boolean result = weighingBridge.weighOut(new PayloadDeliveryTicket().getPDTId(), licensePlate, weight);
 
         assertTrue(result);
         verify(mockAppointment).setTruckWeightOnDeparture(weight);

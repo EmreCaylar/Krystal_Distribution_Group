@@ -8,12 +8,32 @@ public class PayloadDeliveryTicket {
     String material;
     LocalDateTime timeOfDelivery;
     UUID warehouseId;
+    float amount;
+
+    public PayloadDeliveryTicket() {
+    }
+
+    public PayloadDeliveryTicket(UUID PDTId, String material, LocalDateTime timeOfDelivery, UUID warehouseId, float amount) {
+        this.PDTId = PDTId;
+        this.material = material;
+        this.timeOfDelivery = timeOfDelivery;
+        this.warehouseId = warehouseId;
+        this.amount = amount;
+    }
 
     public PayloadDeliveryTicket(UUID PDTId, String material, LocalDateTime timeOfDelivery, UUID warehouseId) {
         this.PDTId = PDTId;
         this.material = material;
         this.timeOfDelivery = timeOfDelivery;
         this.warehouseId = warehouseId;
+    }
+
+    public float getAmount() {
+        return amount;
+    }
+
+    public void setAmount(float amount) {
+        this.amount = amount;
     }
 
     public UUID getPDTId() {
@@ -46,5 +66,15 @@ public class PayloadDeliveryTicket {
 
     public void setWarehouseId(UUID warehouseId) {
         this.warehouseId = warehouseId;
+    }
+
+    @Override
+    public String toString() {
+        return "PayloadDeliveryTicket{" +
+                "material='" + material + '\'' +
+                ", timeOfDelivery=" + timeOfDelivery +
+                ", warehouseId=" + warehouseId +
+                ", PDTId=" + PDTId +
+                '}';
     }
 }

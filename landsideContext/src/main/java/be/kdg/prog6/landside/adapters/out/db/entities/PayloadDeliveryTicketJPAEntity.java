@@ -17,8 +17,17 @@ public class PayloadDeliveryTicketJPAEntity {
     String material;
     LocalDateTime timeOfDelivery;
     UUID warehouseId;
+    float weight;
 
     public PayloadDeliveryTicketJPAEntity() {
+    }
+
+    public PayloadDeliveryTicketJPAEntity(UUID PDTId, String material, LocalDateTime timeOfDelivery, UUID warehouseId, float weight) {
+        this.PDTId = PDTId;
+        this.material = material;
+        this.timeOfDelivery = timeOfDelivery;
+        this.warehouseId = warehouseId;
+        this.weight = weight;
     }
 
     public PayloadDeliveryTicketJPAEntity(UUID PDTId, String material, LocalDateTime timeOfDelivery, UUID warehouseId) {
@@ -58,5 +67,13 @@ public class PayloadDeliveryTicketJPAEntity {
 
     public void setWarehouseId(UUID warehouseId) {
         this.warehouseId = warehouseId;
+    }
+
+    public float getWeight() {
+        return weight;
+    }
+
+    public void setWeight(float weight) {
+        this.weight = weight;
     }
 }

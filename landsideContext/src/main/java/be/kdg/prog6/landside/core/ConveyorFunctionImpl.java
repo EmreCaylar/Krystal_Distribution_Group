@@ -29,15 +29,21 @@ public class ConveyorFunctionImpl implements ConveyorUseCase {
     }
 
     @Override
-    public boolean dropOffGoods(String licensePlate) {
+    public PayloadDeliveryTicket dropOffGoods(String licensePlate) {
         Truck truck = truckPort.getTruck(licensePlate);
         if (truck == null){
-            return false;
+            return null;
         }
         DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
         PayloadDeliveryTicket pdt = new PayloadDeliveryTicket(UUID.randomUUID(), appointment.getMaterialToBeDelivered(), LocalDateTime.now(), appointment.getDesignatedWarehouse());
         conveyorPort.savePDT(pdt);
         DeliveryEvent delivery = new DeliveryEvent(UUID.randomUUID(), appointment.getAmountToBeDelivered(), appointment.getDesignatedWarehouse(), LocalDateTime.now());
-        return deliveryEvent.publishDelivery(delivery);
+        try {
+            deliveryEvent.publishDelivery(delivery);
+        } catch (Exception e) {
+            throw new RuntimeException("Error publishing delivery event", e);
+        }
+
+        return pdt;
     }
 }

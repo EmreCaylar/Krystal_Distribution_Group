@@ -10,7 +10,8 @@ public class PayloadDeliveryTicketMapper {
                 ticket.getPDTId(),
                 ticket.getMaterial(),
                 ticket.getTimeOfDelivery(),
-                ticket.getWarehouseId()
+                ticket.getWarehouseId(),
+                ticket.getAmount()
         );
     }
 
@@ -19,7 +20,8 @@ public class PayloadDeliveryTicketMapper {
                 entity.getPDTId(),
                 entity.getMaterial(),
                 entity.getTimeOfDelivery(),
-                entity.getWarehouseId()
+                entity.getWarehouseId(),
+                entity.getWeight()
         );
     }
 }

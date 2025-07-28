@@ -14,11 +14,12 @@ import static com.tngtech.archunit.library.Architectures.layeredArchitecture;
 
 @AnalyzeClasses(packages = "be.kdg.prog6", importOptions = ImportOption.DoNotIncludeTests.class)
 public class ArchitectureTest {
+    private static final String BASE = "be.kdg.prog6.landside.";
 
-    private static final String DOMAIN_LAYER = "be.kdg.prog6.landside.domain..";
-    private static final String ADAPTER_LAYER = "be.kdg.prog6.landside.adapters..";
-    private static final String CORE_LAYER = "be.kdg.prog6.landside.core..";
-    private static final String PORT_LAYER = "be.kdg.prog6.landside.ports..";
+    private static final String DOMAIN_LAYER = BASE + "domain..";
+    private static final String ADAPTER_LAYER = BASE + "adapters..";
+    private static final String CORE_LAYER = BASE + "core..";
+    private static final String PORT_LAYER = BASE + "ports..";
 
     @ArchTest
     static final ArchRule domainShouldNotDependOnAnyOtherLayerRule =
@@ -41,7 +42,7 @@ public class ArchitectureTest {
     @Test
     void givenApplicationClasses_thenNoLayerViolationsShouldExist() {
 
-        JavaClasses jc = new ClassFileImporter().importPackages("be.kdg.prog6.landside");
+        JavaClasses jc = new ClassFileImporter().importPackages(BASE);
 
         Architectures.LayeredArchitecture arch = layeredArchitecture().consideringOnlyDependenciesInLayers()
                 .layer("DRIVING_ADAPTERS").definedBy("..adapters.in..")
