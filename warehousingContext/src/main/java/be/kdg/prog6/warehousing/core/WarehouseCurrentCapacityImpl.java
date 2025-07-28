@@ -1,7 +1,7 @@
 package be.kdg.prog6.warehousing.core;
 
-import be.kdg.prog6.common.events.AppointmentEvent;
 import be.kdg.prog6.common.events.WarehouseEvent;
+import be.kdg.prog6.warehousing.events.commands.AppointmentCreationCommand;
 import be.kdg.prog6.warehousing.domain.Seller;
 import be.kdg.prog6.warehousing.domain.Warehouse;
 import be.kdg.prog6.warehousing.domain.WarehouseActivity;
@@ -50,7 +50,7 @@ public class WarehouseCurrentCapacityImpl implements WarehouseCurrentCapacityUse
     }
 
     @Override
-    public WarehouseEvent getCurrentCapacityPercentage(AppointmentEvent command) {
+    public WarehouseEvent getCurrentCapacityPercentage(AppointmentCreationCommand command) {
         Optional<Warehouse> optionalWarehouse = receiveShipmentUseCase.searchWarehouse(new Seller.SellerUUID(UUID.fromString(command.getSellerId())), command.getMaterial());
         if (optionalWarehouse.isEmpty()) {
             log.error("No warehouse found for sellerId: {} and material: {}", command.getSellerId(), command.getMaterial());

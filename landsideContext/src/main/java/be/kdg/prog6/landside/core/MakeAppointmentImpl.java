@@ -1,9 +1,7 @@
 package be.kdg.prog6.landside.core;
 
 import be.kdg.prog6.common.events.AppointmentEvent;
-import be.kdg.prog6.common.events.WarehouseEvent;
-import be.kdg.prog6.landside.adapters.out.messaging.commands.WarehouseCommand;
-import be.kdg.prog6.landside.adapters.out.messaging.eventEntity.WeighInEvent;
+import be.kdg.prog6.landside.events.WarehouseStorageEvent;
 import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
 import be.kdg.prog6.landside.domain.AppointmentStatus;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
@@ -19,7 +17,6 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDateTime;
-import java.util.UUID;
 
 
 @Service
@@ -56,7 +53,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
 
         AppointmentEvent deliverEvent = new AppointmentEvent(appointment.getAppointmentId() ,appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
         try {
-            publishingEvent.publishWeighInNew(deliverEvent);
+            publishingEvent.warehouseStorageQuery(deliverEvent);
 
         }catch (Exception e) {
             log.error("Error publishing weigh-in event: {}", e.getMessage());
@@ -88,12 +85,11 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
 
     @Override
     @Transactional
-    public boolean processWarehouseCommand(WarehouseEvent command) {
+    public void processWarehouseEvent(WarehouseStorageEvent command) {
         DeliveryAppointment appointment = appointmentPort.getAppointmentById(command.getAppointmentId());
         if (!command.isHasSpace()){
             appointment.setRejected();
             updateAppointmentPort.updateAppointment(appointment);
-            return false;
         }
         log.debug("Appointment has space, proceeding with confirmation.");
         LocalDateTime roundedTime = roundToNearestHour(appointment.getAppointmentTime());
@@ -103,10 +99,8 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
             appointment.setConfirmed();
             appointment.setDesignatedWarehouse(command.getWarehouseId());
             updateAppointmentPort.updateAppointment(appointment);
-            return true;
         } else {
             log.debug("Maximum number of appointments reached for time: {}", roundedTime);
-        return false;
         }
     }
 }

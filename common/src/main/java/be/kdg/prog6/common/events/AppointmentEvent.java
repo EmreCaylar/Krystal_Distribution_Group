@@ -1,7 +1,7 @@
 package be.kdg.prog6.common.events;
 
 import java.util.UUID;
-
+//TODO: Remove this class from common module and place it in the warehousingContext module
 public class AppointmentEvent {
     UUID appointmentId;
     String licenseplate;

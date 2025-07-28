@@ -1,14 +1,14 @@
-package be.kdg.prog6.landside.adapters.out.messaging.eventEntity;
+package be.kdg.prog6.warehousing.events;
 
 import java.util.UUID;
 
-public class WeighInEvent {
+public class AppointmentEvent {
     UUID appointmentId;
     String licenseplate;
     String sellerId;
     String material;
 
-    public WeighInEvent(UUID appointmentId, String licenseplate, String sellerId, String material) {
+    public AppointmentEvent(UUID appointmentId, String licenseplate, String sellerId, String material) {
         this.appointmentId = appointmentId;
         this.licenseplate = licenseplate;
         this.sellerId = sellerId;
@@ -49,8 +49,9 @@ public class WeighInEvent {
 
     @Override
     public String toString() {
-        return "WeighInEvent{" +
-                "licenseplate='" + licenseplate + '\'' +
+        return "AppointmentEvent{" +
+                "appointmentId=" + appointmentId +
+                ", licenseplate='" + licenseplate + '\'' +
                 ", sellerId='" + sellerId + '\'' +
                 ", material='" + material + '\'' +
                 '}';

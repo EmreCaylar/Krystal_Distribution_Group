@@ -6,14 +6,10 @@ import org.springframework.amqp.rabbit.annotation.RabbitListener;
 import org.springframework.stereotype.Component;
 
 import java.util.Optional;
-
+// TODO: Remove unused file
 @Component
 public class RabbitMQListener {
-private final MaterialManagementImpl materialManagement;
 
-    public RabbitMQListener(MaterialManagementImpl materialManagement) {
-        this.materialManagement = materialManagement;
-    }
 
 //    @RabbitListener(queues = "MaterialQueue")
 //    public Optional<RawMaterials> handleMaterialRequest(String materialName) {

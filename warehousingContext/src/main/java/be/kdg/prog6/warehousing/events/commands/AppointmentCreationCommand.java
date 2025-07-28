@@ -1,17 +1,27 @@
-package be.kdg.prog6.warehousing.adapters.in.messaging.commands;
+package be.kdg.prog6.warehousing.events.commands;
+
+import be.kdg.prog6.warehousing.events.Event;
 
 import java.util.UUID;
 
-public class WeighInEvent {
+public class AppointmentCreationCommand implements Event {
     UUID appointmentId;
     String licenseplate;
     String sellerId;
     String material;
 
-    public WeighInEvent(String licenseplate, String sellerId, String material) {
+    public AppointmentCreationCommand(String licenseplate, String sellerId, String material) {
         this.licenseplate = licenseplate;
         this.sellerId = sellerId;
         this.material = material;
+    }
+
+    public UUID getAppointmentId() {
+        return appointmentId;
+    }
+
+    public void setAppointmentId(UUID appointmentId) {
+        this.appointmentId = appointmentId;
     }
 
     public String getLicenseplate() {
@@ -40,7 +50,7 @@ public class WeighInEvent {
 
     @Override
     public String toString() {
-        return "WeighInEvent{" +
+        return "AppointmentCreationCommand{" +
                 "licenseplate='" + licenseplate + '\'' +
                 ", sellerId='" + sellerId + '\'' +
                 ", material='" + material + '\'' +
@@ -48,7 +58,7 @@ public class WeighInEvent {
     }
 
     // Static method to parse the DeliverEvent string
-    public static WeighInEvent fromString(String deliverEventString) {
+    public static AppointmentCreationCommand fromString(String deliverEventString) {
         // Remove the prefix and braces
         deliverEventString = deliverEventString.replace("DeliverEvent{", "").replace("}", "");
 
@@ -78,7 +88,7 @@ public class WeighInEvent {
             }
         }
 
-        // Return a new instance of WeighInEvent
-        return new WeighInEvent(licenseplate, sellerId, material);
+        // Return a new instance of AppointmentCreationCommand
+        return new AppointmentCreationCommand(licenseplate, sellerId, material);
     }
 }

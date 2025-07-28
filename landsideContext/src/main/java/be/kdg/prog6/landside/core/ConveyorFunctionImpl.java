@@ -1,6 +1,6 @@
 package be.kdg.prog6.landside.core;
 
-import be.kdg.prog6.landside.adapters.out.messaging.eventEntity.DeliveryEvent;
+import be.kdg.prog6.landside.events.eventEntity.DeliveryEvent;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.PayloadDeliveryTicket;
 import be.kdg.prog6.landside.domain.Truck;

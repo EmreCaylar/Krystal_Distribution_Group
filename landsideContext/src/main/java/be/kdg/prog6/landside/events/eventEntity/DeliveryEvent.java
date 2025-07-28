@@ -1,4 +1,4 @@
-package be.kdg.prog6.landside.adapters.out.messaging.eventEntity;
+package be.kdg.prog6.landside.events.eventEntity;
 
 import java.time.LocalDateTime;
 import java.util.UUID;

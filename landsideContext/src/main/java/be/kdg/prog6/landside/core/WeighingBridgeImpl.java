@@ -32,6 +32,7 @@ public class WeighingBridgeImpl implements WeighingBridgeUseCase {
     @Override
     public boolean weightIn(String licensePlate, float weight) {
         log.error("checking........ ");
+//        TODO: Swith to using uuid from license plate
         Truck truck = truckPort.getTruck(licensePlate);
         DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
         appointment.setWeight(weight);

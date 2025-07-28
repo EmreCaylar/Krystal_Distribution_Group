@@ -1,7 +1,12 @@
 package be.kdg.prog6.warehousing.domain;
 
 import be.kdg.prog6.warehousing.adapters.out.db.RawMaterialJPAEntity;
+import com.fasterxml.jackson.annotation.JsonCreator;
+import com.fasterxml.jackson.core.JsonParser;
+import com.fasterxml.jackson.databind.DeserializationContext;
+import com.fasterxml.jackson.databind.JsonDeserializer;
 
+import java.io.IOException;
 import java.time.LocalDateTime;
 import java.util.UUID;
 
@@ -108,9 +113,19 @@ public int getStock(){
     }
 
     public record WarehouseUUID(UUID uuid) {
+        @JsonCreator
+        public WarehouseUUID(String uuid) {
+            this(UUID.fromString(uuid));
+        }
+
+        @Override
+        public String toString() {
+            return uuid.toString();
+        }
     }
 
 public void addWarehouseActivity(WarehouseActivity warehouseActivity){
     this.activityWindow.add(warehouseActivity);
 }
 }
+

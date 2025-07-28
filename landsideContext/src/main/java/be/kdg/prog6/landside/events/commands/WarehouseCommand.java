@@ -1,4 +1,4 @@
-package be.kdg.prog6.landside.adapters.out.messaging.commands;
+package be.kdg.prog6.landside.events.commands;
 
 public class WarehouseCommand {
     String warehouseId;

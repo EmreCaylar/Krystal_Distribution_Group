@@ -1,7 +1,7 @@
 package be.kdg.prog6.warehousing.adapters.in;
 import be.kdg.prog6.warehousing.domain.Seller;
 import be.kdg.prog6.warehousing.domain.Warehouse;
-import be.kdg.prog6.warehousing.adapters.in.messaging.commands.IncomingShipmentCommand;
+import be.kdg.prog6.warehousing.events.commands.IncomingShipmentCommand;
 import be.kdg.prog6.warehousing.ports.in.ReceiveShipmentUseCase;
 import be.kdg.prog6.warehousing.ports.in.WarehouseCurrentCapacityUseCase;
 import org.slf4j.Logger;

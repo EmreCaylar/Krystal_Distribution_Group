@@ -2,6 +2,9 @@ package be.kdg.prog6.common.events;
 
 
 public enum EventCatalog {
+    DELIVERY_CREATED("Delivery Created Event"),
+    WAREHOUSE_SPACE_QUERY("Warehouse Space Query Event"),
+    WAREHOUSE_SPACE_QUERY_ANSWER("Warehouse Space Query Event Answer"),
     AGENDA_ACTIVITY_CREATED("Agenda Activity Created Event"),
     APPOINTMENT_MADE("Appointment Made Event"),
     RAW_MATERIAL_UPDATED("Raw Material Updated Event"),
