@@ -51,7 +51,6 @@ public class WarehousingDBAdapter implements RegisterShipment, MaterialsManageme
     @Override
     public Optional<Warehouse> LoadWarehouseOfId(Warehouse.WarehouseUUID warehouseUUID) {
         Optional<WarehouseJPAEntity> warehouseJPA = warehouseRepository.findById(warehouseUUID.uuid());
-        log.debug("loading warehouse of id: {} got: {}", warehouseUUID, warehouseJPA);
         if(warehouseJPA.isEmpty()){
             return Optional.empty();
         }

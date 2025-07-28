@@ -21,10 +21,14 @@ public class TruckJPAEntity {
     private float grossWeight;
     private float netWeight;
 
-    public TruckJPAEntity(String licensePlate, float grossWeight, float netWeight) {
+    @Column(name = "isCompleted")
+    private boolean isCompleted;
+
+    public TruckJPAEntity(String licensePlate, float grossWeight, float netWeight, boolean isCompleted) {
         this.licensePlate = licensePlate;
         this.grossWeight = grossWeight;
         this.netWeight = netWeight;
+        this.isCompleted = isCompleted;
     }
 
     public TruckJPAEntity() {
@@ -63,10 +67,19 @@ public class TruckJPAEntity {
         this.id = id;
     }
 
-    public TruckJPAEntity(UUID id, String licensePlate, float grossWeight, float netWeight) {
+    public boolean isCompleted() {
+        return isCompleted;
+    }
+
+    public void setCompleted(boolean completed) {
+        isCompleted = completed;
+    }
+
+    public TruckJPAEntity(UUID id, String licensePlate, float grossWeight, float netWeight, boolean isCompleted){
         this.id = id;
         this.licensePlate = licensePlate;
         this.grossWeight = grossWeight;
         this.netWeight = netWeight;
+        this.isCompleted = isCompleted;
     }
 }

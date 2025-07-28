@@ -7,11 +7,13 @@ public class Truck {
     private String licensePlate;
     private float grossWeight;
     private float netWeight;
+    private boolean isCompleted;
 
-    public Truck(String licensePlate, float grossWeight, float netWeight) {
+    public Truck(String licensePlate, float grossWeight, float netWeight, boolean isCompleted) {
         this.licensePlate = licensePlate;
         this.grossWeight = grossWeight;
         this.netWeight = netWeight;
+        this.isCompleted = isCompleted;
     }
 
     public Truck(String licensePlate) {
@@ -50,11 +52,20 @@ public class Truck {
         this.id = id;
     }
 
-    public Truck(UUID id, String licensePlate, float grossWeight, float netWeight) {
+    public boolean isCompleted() {
+        return isCompleted;
+    }
+
+    public void setCompleted(boolean completed) {
+        isCompleted = completed;
+    }
+
+    public Truck(UUID id, String licensePlate, float grossWeight, float netWeight, boolean isCompleted) {
         this.id = id;
         this.licensePlate = licensePlate;
         this.grossWeight = grossWeight;
         this.netWeight = netWeight;
+        this.isCompleted = isCompleted;
     }
 
     @Override
@@ -64,6 +75,11 @@ public class Truck {
                 ", licensePlate='" + licensePlate + '\'' +
                 ", grossWeight=" + grossWeight +
                 ", netWeight=" + netWeight +
+                ", isCompleted=" + isCompleted +
                 '}';
+    }
+
+    public void setCompleted() {
+        this.isCompleted = true;
     }
 }

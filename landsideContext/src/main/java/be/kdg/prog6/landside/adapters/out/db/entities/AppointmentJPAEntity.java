@@ -31,7 +31,7 @@ public class AppointmentJPAEntity {
     private boolean isOnSite;
     private float weightOnDeparture;
     @Enumerated(EnumType.STRING)
-    private AppointmentStatus status; // <--- Persisted!
+    private AppointmentStatus status;
 
     public AppointmentJPAEntity(UUID appointmentId, TruckJPAEntity truckJPA, String materialToBeDelivered, int amountToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse, boolean onSite, float truckWeightOnDeparture, AppointmentStatus appointmentStatus) {
         this.appointment = appointmentId;

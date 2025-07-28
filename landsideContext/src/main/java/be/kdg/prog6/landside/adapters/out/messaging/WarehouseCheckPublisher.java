@@ -1,9 +1,9 @@
 package be.kdg.prog6.landside.adapters.out.messaging;
 
-import be.kdg.prog6.common.events.AppointmentEvent;
 import be.kdg.prog6.common.events.EventCatalog;
 import be.kdg.prog6.common.events.EventHeader;
 import be.kdg.prog6.common.events.EventMessage;
+import be.kdg.prog6.landside.events.eventEntity.AppointmentInformationCommand;
 import be.kdg.prog6.landside.ports.out.PublishingEvent;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
@@ -30,7 +30,7 @@ public class WarehouseCheckPublisher implements PublishingEvent {
 
 //TODO: use appointmentEvent from landside instead of common
     @Override
-    public void warehouseStorageQuery(AppointmentEvent deliveryDto) {
+    public void warehouseStorageQuery(AppointmentInformationCommand deliveryDto) {
         final String routingKey = "create.appointment";
         var eventHeader = EventHeader.builder().eventID(UUID.randomUUID()).eventCatalog(EventCatalog.WAREHOUSE_SPACE_QUERY).build();
 

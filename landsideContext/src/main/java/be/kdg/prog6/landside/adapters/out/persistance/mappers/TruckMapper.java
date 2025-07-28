@@ -11,7 +11,7 @@ public class TruckMapper {
         if (jpaEntity == null) {
             return null;
         }
-        return new Truck(jpaEntity.getId(), jpaEntity.getLicensePlate(), jpaEntity.getGrossWeight(), jpaEntity.getNetWeight());
+        return new Truck(jpaEntity.getId(), jpaEntity.getLicensePlate(), jpaEntity.getGrossWeight(), jpaEntity.getNetWeight(), jpaEntity.isCompleted());
     }
 
     // Map from domain model to JPA entity
@@ -19,7 +19,7 @@ public class TruckMapper {
         if (truck == null) {
             return null;
         }
-        return new TruckJPAEntity(truck.getId(), truck.getLicensePlate(), truck.getGrossWeight(), truck.getNetWeight());
+        return new TruckJPAEntity(truck.getId(), truck.getLicensePlate(), truck.getGrossWeight(), truck.getNetWeight(), truck.isCompleted());
 
     }
 }

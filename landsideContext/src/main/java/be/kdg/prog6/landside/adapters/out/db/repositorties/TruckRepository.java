@@ -7,6 +7,7 @@ import java.util.UUID;
 
 public interface TruckRepository extends JpaRepository<TruckJPAEntity, String> {
     TruckJPAEntity findByLicensePlate(String licensePlate);
+    TruckJPAEntity findByLicensePlateAndIsCompletedFalse(String licensePlate);
     TruckJPAEntity findByIdEquals(UUID id);
 
 

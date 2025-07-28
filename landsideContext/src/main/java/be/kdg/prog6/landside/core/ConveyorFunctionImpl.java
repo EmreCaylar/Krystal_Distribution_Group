@@ -30,7 +30,7 @@ public class ConveyorFunctionImpl implements ConveyorUseCase {
 
     @Override
     public PayloadDeliveryTicket dropOffGoods(String licensePlate) {
-        Truck truck = truckPort.getTruck(licensePlate);
+        Truck truck = truckPort.findByLicensePlateAndInProgress(licensePlate);
         if (truck == null){
             return null;
         }

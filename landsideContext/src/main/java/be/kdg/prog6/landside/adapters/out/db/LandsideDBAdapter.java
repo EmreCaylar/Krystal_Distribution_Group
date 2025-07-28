@@ -9,6 +9,7 @@ import be.kdg.prog6.landside.adapters.out.db.repositorties.TruckRepository;
 import be.kdg.prog6.landside.adapters.out.persistance.mappers.AppointmentMapper;
 import be.kdg.prog6.landside.adapters.out.persistance.mappers.PayloadDeliveryTicketMapper;
 import be.kdg.prog6.landside.adapters.out.persistance.mappers.TruckMapper;
+import be.kdg.prog6.landside.domain.AppointmentStatus;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.PayloadDeliveryTicket;
 import be.kdg.prog6.landside.domain.Truck;
@@ -47,7 +48,7 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
     @Override
     public DeliveryAppointment getAppointment(Truck truck) {
         TruckJPAEntity truckJPA = TruckMapper.toJPAEntity(truck);
-        AppointmentJPAEntity appointmentJPA = appointmentRepository.getAppointmentJPAEntityByTruckAndIsCompletedFalse(truckJPA);
+        AppointmentJPAEntity appointmentJPA = appointmentRepository.getAppointmentJPAEntityByTruckAndIsCompletedFalseAndStatus(truckJPA, AppointmentStatus.CONFIRMED);
 
         // Map JPA entity to domain model
         return AppointmentMapper.toDomain(appointmentJPA);
@@ -71,7 +72,7 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
     }
 
     @Override
-    public void SaveTruck(Truck truck) {
+    public void saveTruck(Truck truck) {
         TruckJPAEntity truckJPA = TruckMapper.toJPAEntity(truck);
         if (truckJPA.getId() == null){
             truckJPA.setId(UUID.randomUUID());
@@ -85,6 +86,24 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
     public Truck getTruck(String licensePlate) {
         // Fetch the JPA entity from the database
         TruckJPAEntity truckJPA = truckRepository.findByLicensePlate(licensePlate);
+
+        // Map JPA entity to domain model
+        return TruckMapper.toDomain(truckJPA);
+    }
+
+    @Override
+    public Truck findByLicensePlateAndInProgress(String licensePlate) {
+
+        // Fetch the JPA entity from the database
+        TruckJPAEntity truckJPA = truckRepository.findByLicensePlateAndIsCompletedFalse(licensePlate);
+
+        // Map JPA entity to domain model
+        return TruckMapper.toDomain(truckJPA);
+    }
+
+    @Override
+    public Truck getTruckById(UUID truckId) {
+        TruckJPAEntity truckJPA = truckRepository.findByIdEquals(truckId);
 
         // Map JPA entity to domain model
         return TruckMapper.toDomain(truckJPA);

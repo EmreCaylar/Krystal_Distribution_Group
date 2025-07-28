@@ -41,7 +41,7 @@ public class AppointmentCreaterEventListener implements EventHandler<Appointment
 
     @Override
     public void handle(Event eventBody) {
-        log.error("Handling event: {} ", eventBody);
+        log.info("Handling event: {} ", eventBody);
         wareHouseUseCase.getCurrentCapacityPercentage((AppointmentCreationCommand) eventBody);
     }
 }

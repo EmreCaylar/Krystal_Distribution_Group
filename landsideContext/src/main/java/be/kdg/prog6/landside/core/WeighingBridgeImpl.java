@@ -20,25 +20,25 @@ public class WeighingBridgeImpl implements WeighingBridgeUseCase {
     private UpdateAppointmentPort updateAppointmentPort;
     private LoadPDTPort loadPDTPort;
     private UpdatePDTPort updatePDTPort;
+    private SaveLoadedTruck saveLoadedTruck;
 
-    public WeighingBridgeImpl(AppointmentPort appointmentPort, TruckPort truckPort, UpdateAppointmentPort updateAppointmentPort, LoadPDTPort loadPDTPort, UpdatePDTPort updatePDTPort) {
+    public WeighingBridgeImpl(AppointmentPort appointmentPort, TruckPort truckPort, UpdateAppointmentPort updateAppointmentPort, LoadPDTPort loadPDTPort, UpdatePDTPort updatePDTPort, SaveLoadedTruck saveLoadedTruck) {
         this.appointmentPort = appointmentPort;
         this.truckPort = truckPort;
         this.updateAppointmentPort = updateAppointmentPort;
         this.loadPDTPort = loadPDTPort;
         this.updatePDTPort = updatePDTPort;
+        this.saveLoadedTruck = saveLoadedTruck;
     }
 
     @Override
     public boolean weightIn(String licensePlate, float weight) {
-        log.error("checking........ ");
-//        TODO: Swith to using uuid from license plate
-        Truck truck = truckPort.getTruck(licensePlate);
+        Truck truck = truckPort.findByLicensePlateAndInProgress(licensePlate);
         DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
         appointment.setWeight(weight);
         updateAppointmentPort.updateAppointment(appointment);
         if (appointment.weightChecksOnIn()){
-            log.debug("check success");
+            log.info("Weight is correct according to appointment. Truck is ready for loading. Truck: {}, Weight: {}", licensePlate, weight);
             return true;
         }else {
             log.error("Weight on arrival and appointment weight do not match. Please check the truck's weight or appointment details.");
@@ -51,7 +51,8 @@ public class WeighingBridgeImpl implements WeighingBridgeUseCase {
         PayloadDeliveryTicket payloadDeliveryTicket = loadPDTPort.loadPDT(pdt);
         payloadDeliveryTicket.setAmount(weight);
         updatePDTPort.updatePDT(payloadDeliveryTicket);
-        Truck truck = truckPort.getTruck(licensePlate);
+        Truck truck = truckPort.findByLicensePlateAndInProgress(licensePlate);
+        truck.setCompleted();
         DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
         appointment.setTruckWeightOnDeparture(weight);
         appointment.setCompleted(true);
@@ -59,11 +60,12 @@ public class WeighingBridgeImpl implements WeighingBridgeUseCase {
         appointment.setDepartureTime(LocalDateTime.now());
         appointment.setNetWeightDelivered(appointment.getTruckWeightOnArrival() - weight);
         updateAppointmentPort.updateAppointment(appointment);
+        saveLoadedTruck.saveTruck(truck);
         return appointment.weightChecksOnOut();
     }
 
     @Override
     public UUID getWarehouse(String licensePlate) {
-        return appointmentPort.getAppointment(truckPort.getTruck(licensePlate)).getDesignatedWarehouse();
+        return appointmentPort.getAppointment(truckPort.findByLicensePlateAndInProgress(licensePlate)).getDesignatedWarehouse();
     }
 }

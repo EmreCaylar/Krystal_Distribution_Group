@@ -47,7 +47,6 @@ public class DeliveryEventListener implements EventHandler<IncomingShipmentComma
     @Override
     public void handle(Event eventBody) {
         log.info("Handling event: {} ", eventBody);
-        log.error("getting delivery");
         receiveShipmentUseCase.receiveShipment((IncomingShipmentCommand) eventBody);
 
     }

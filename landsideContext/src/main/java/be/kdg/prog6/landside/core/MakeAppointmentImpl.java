@@ -1,11 +1,11 @@
 package be.kdg.prog6.landside.core;
 
-import be.kdg.prog6.common.events.AppointmentEvent;
 import be.kdg.prog6.landside.events.WarehouseStorageEvent;
 import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
 import be.kdg.prog6.landside.domain.AppointmentStatus;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.Truck;
+import be.kdg.prog6.landside.events.eventEntity.AppointmentInformationCommand;
 import be.kdg.prog6.landside.ports.in.MakeAppointmentUseCase;
 import be.kdg.prog6.landside.ports.in.MaterialUseCase;
 import be.kdg.prog6.landside.ports.in.ProcessAppointmentUseCase;
@@ -46,12 +46,12 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
 
     @Override
     public boolean createAppointment(AppointmentDTO appointmentDTO) {
-        Truck truck = new Truck(appointmentDTO.licensePlate(), appointmentDTO.truckWeightGross(), appointmentDTO.truckWeightNet());
-        saveLoadedTruck.SaveTruck(truck);
+        Truck truck = new Truck(appointmentDTO.licensePlate(), appointmentDTO.truckWeightGross(), appointmentDTO.truckWeightNet(), false);
+        saveLoadedTruck.saveTruck(truck);
         DeliveryAppointment appointment = new DeliveryAppointment(truck, appointmentDTO.appointmentDateTime(), appointmentDTO.amount(), appointmentDTO.material(), AppointmentStatus.PENDING);
         updateAppointmentPort.updateAppointment(appointment);
 
-        AppointmentEvent deliverEvent = new AppointmentEvent(appointment.getAppointmentId() ,appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
+        AppointmentInformationCommand deliverEvent = new AppointmentInformationCommand(appointment.getAppointmentId() ,appointmentDTO.licensePlate(), appointmentDTO.sellerId(), appointmentDTO.material());
         try {
             publishingEvent.warehouseStorageQuery(deliverEvent);
 

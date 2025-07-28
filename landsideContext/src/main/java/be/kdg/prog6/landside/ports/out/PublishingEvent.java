@@ -1,8 +1,8 @@
 package be.kdg.prog6.landside.ports.out;
 
-import be.kdg.prog6.common.events.AppointmentEvent;
+import be.kdg.prog6.landside.events.eventEntity.AppointmentInformationCommand;
 
 public interface PublishingEvent {
-    void warehouseStorageQuery(AppointmentEvent deliveryDto);
+    void warehouseStorageQuery(AppointmentInformationCommand deliveryDto);
 
 }
