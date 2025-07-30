@@ -59,8 +59,8 @@ public class LandsideControllerTest extends ContainersTest{
         appointment.setMaterialToBeDelivered("Material");
         appointment.setDesignatedWarehouse(UUID.randomUUID());
 
+        when(truckPort.findByLicensePlateAndInProgress(eq(licensePlate))).thenReturn(truck);
         when(appointmentPort.getAppointment(truck)).thenReturn(appointment);
-        when(truckPort.getTruck(eq(licensePlate))).thenReturn(truck);
 
         when(rabbitTemplate.convertSendAndReceive(anyString(), anyString(), anyString())).thenReturn(true); // Mock response
 

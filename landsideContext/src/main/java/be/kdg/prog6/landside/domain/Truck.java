@@ -18,6 +18,7 @@ public class Truck {
 
     public Truck(String licensePlate) {
         this.licensePlate = licensePlate;
+        isCompleted = false;
     }
 
     public String getLicensePlate() {

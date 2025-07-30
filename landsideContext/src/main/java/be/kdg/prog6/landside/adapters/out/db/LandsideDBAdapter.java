@@ -83,15 +83,6 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
     }
 
     @Override
-    public Truck getTruck(String licensePlate) {
-        // Fetch the JPA entity from the database
-        TruckJPAEntity truckJPA = truckRepository.findByLicensePlate(licensePlate);
-
-        // Map JPA entity to domain model
-        return TruckMapper.toDomain(truckJPA);
-    }
-
-    @Override
     public Truck findByLicensePlateAndInProgress(String licensePlate) {
 
         // Fetch the JPA entity from the database

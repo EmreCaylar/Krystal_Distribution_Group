@@ -5,9 +5,7 @@ import be.kdg.prog6.landside.core.WeighingBridgeImpl;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.PayloadDeliveryTicket;
 import be.kdg.prog6.landside.domain.Truck;
-import be.kdg.prog6.landside.ports.out.AppointmentPort;
-import be.kdg.prog6.landside.ports.out.TruckPort;
-import be.kdg.prog6.landside.ports.out.UpdateAppointmentPort;
+import be.kdg.prog6.landside.ports.out.*;
 import org.junit.jupiter.api.BeforeEach;
 import org.junit.jupiter.api.Test;
 import org.mockito.InjectMocks;
@@ -27,6 +25,14 @@ public class StubbingWeighingBridgeImplTest {
     @Mock
     private TruckPort truckPort;
     @Mock
+    private LoadPDTPort loadPDTPort;
+    @Mock
+    private UpdatePDTPort updatePDTPort;
+
+    @Mock
+    private SaveLoadedTruck saveLoadedTruck;
+
+    @Mock
     private UpdateAppointmentPort updateAppointmentPort;
 
     @InjectMocks
@@ -44,7 +50,7 @@ public class StubbingWeighingBridgeImplTest {
         Truck mockTruck = mock(Truck.class);
         DeliveryAppointment mockAppointment = mock(DeliveryAppointment.class);
 
-        when(truckPort.getTruck(licensePlate)).thenReturn(mockTruck);
+        when(truckPort.findByLicensePlateAndInProgress(licensePlate)).thenReturn(mockTruck);
         when(appointmentPort.getAppointment(mockTruck)).thenReturn(mockAppointment);
         when(mockAppointment.weightChecksOnIn()).thenReturn(true);
 
@@ -62,7 +68,7 @@ public class StubbingWeighingBridgeImplTest {
         Truck mockTruck = mock(Truck.class);
         DeliveryAppointment mockAppointment = mock(DeliveryAppointment.class);
 
-        when(truckPort.getTruck(licensePlate)).thenReturn(mockTruck);
+        when(truckPort.findByLicensePlateAndInProgress(licensePlate)).thenReturn(mockTruck);
         when(appointmentPort.getAppointment(mockTruck)).thenReturn(mockAppointment);
         when(mockAppointment.weightChecksOnIn()).thenReturn(false);
 
@@ -79,12 +85,16 @@ public class StubbingWeighingBridgeImplTest {
         float weight = 900f;
         Truck mockTruck = mock(Truck.class);
         DeliveryAppointment mockAppointment = mock(DeliveryAppointment.class);
+        PayloadDeliveryTicket pdt = mock(PayloadDeliveryTicket.class);
 
-        when(truckPort.getTruck(licensePlate)).thenReturn(mockTruck);
+        when(loadPDTPort.loadPDT(any(UUID.class))).thenReturn(pdt);
+        when(pdt.getPDTId()).thenReturn(UUID.randomUUID());
+        when(pdt.getAmount()).thenReturn(300f); // Mock the amount to be delivered
+        when(truckPort.findByLicensePlateAndInProgress(licensePlate)).thenReturn(mockTruck);
         when(appointmentPort.getAppointment(mockTruck)).thenReturn(mockAppointment);
         when(mockAppointment.weightChecksOnOut()).thenReturn(true);
         when(mockAppointment.getTruckWeightOnArrival()).thenReturn(1200f);
-        boolean result = weighingBridge.weighOut(new PayloadDeliveryTicket().getPDTId(), licensePlate, weight);
+        boolean result = weighingBridge.weighOut(pdt.getPDTId(), licensePlate, weight);
 
         assertTrue(result);
         verify(mockAppointment).setTruckWeightOnDeparture(weight);
@@ -102,7 +112,7 @@ public class StubbingWeighingBridgeImplTest {
         Truck mockTruck = mock(Truck.class);
         DeliveryAppointment mockAppointment = mock(DeliveryAppointment.class);
 
-        when(truckPort.getTruck(licensePlate)).thenReturn(mockTruck);
+        when(truckPort.findByLicensePlateAndInProgress(licensePlate)).thenReturn(mockTruck);
         when(appointmentPort.getAppointment(mockTruck)).thenReturn(mockAppointment);
         when(mockAppointment.getDesignatedWarehouse()).thenReturn(warehouseId);
 

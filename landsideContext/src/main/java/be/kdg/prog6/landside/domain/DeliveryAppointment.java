@@ -192,6 +192,7 @@ public class DeliveryAppointment {
     public DeliveryAppointment(Truck truck, LocalDateTime appointmentTime) {
         this.truck = truck;
         this.appointmentTime = appointmentTime;
+        this.appointmentStatus = AppointmentStatus.CONFIRMED;
     }
 
 
