@@ -1,0 +1,55 @@
+package be.kdg.prog6.waterside.adapters.in;
+import be.kdg.prog6.waterside.adapters.in.dto.ShipArrivalDto;
+import be.kdg.prog6.waterside.adapters.out.entity.MaterialLineJPAEntity;
+import be.kdg.prog6.waterside.domain.EnterpriseNumber;
+import be.kdg.prog6.waterside.domain.MaterialLine;
+import be.kdg.prog6.waterside.domain.PurchaseOrder;
+import be.kdg.prog6.waterside.events.ShipArrivalCommand;
+import be.kdg.prog6.waterside.ports.in.RegisterShippingOrderUseCase;
+import be.kdg.prog6.waterside.ports.out.PurchaseOrderSavePort;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.http.HttpStatus;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.time.LocalDateTime;
+import java.util.Collections;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/waterside")
+public class WatersideController {
+    private final RegisterShippingOrderUseCase shippingOrderUseCase;
+    private final PurchaseOrderSavePort purchaseOrderSavePort;
+
+
+    private static final Logger log = LoggerFactory.getLogger(WatersideController.class);
+
+    public WatersideController(RegisterShippingOrderUseCase shippingOrderUseCase, PurchaseOrderSavePort purchaseOrderSavePort) {
+        this.shippingOrderUseCase = shippingOrderUseCase;
+        this.purchaseOrderSavePort = purchaseOrderSavePort;
+    }
+
+    @GetMapping("/hello")
+    public void sayHelloB(){
+        System.out.println("Hello waterside context");
+    }
+
+    @PostMapping
+    public ResponseEntity<String> shipRequestDelivery(@RequestBody ShipArrivalDto dto){
+        ShipArrivalCommand arrivalCommand = new ShipArrivalCommand(UUID.fromString(dto.vesselId()) , UUID.fromString(dto.purchaseOrderId()) , LocalDateTime.now());
+        shippingOrderUseCase.register(arrivalCommand);
+        return ResponseEntity.status(HttpStatus.CREATED).body("we received the ShipArrivalRequest  everything is ok...");
+    }
+    @PostMapping("/createPO")
+    public ResponseEntity<String> createPo(@RequestParam String PoNr){
+        purchaseOrderSavePort.savePurchaseOrder(
+                new PurchaseOrder(
+                        UUID.fromString(PoNr),
+                        new EnterpriseNumber(UUID.randomUUID()),
+                        Collections.singletonList(new MaterialLine("s", 5)) // Assuming materials are not needed for this example
+                ));
+        return ResponseEntity.status(HttpStatus.CREATED).body("we received the ShipArrivalRequest  everything is ok...");
+    }
+}

@@ -25,6 +25,7 @@
             <option value="$PROJECT_DIR$/invoicingContext" />
             <option value="$PROJECT_DIR$/landsideContext" />
             <option value="$PROJECT_DIR$/warehousingContext" />
+            <option value="$PROJECT_DIR$/watersideContext" />
           </set>
         </option>
       </GradleProjectSettings>

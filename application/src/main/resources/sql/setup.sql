@@ -16,3 +16,21 @@ GRANT SHOW
     DATABASES ON *.* TO 'user'@'%';
 FLUSH
     PRIVILEGES;
+
+CREATE
+    DATABASE invoicing;
+GRANT ALL
+    ON invoicing.* TO 'user'@'%';
+GRANT SHOW
+    DATABASES ON *.* TO 'user'@'%';
+FLUSH
+    PRIVILEGES;
+
+CREATE
+    DATABASE waterside;
+GRANT ALL
+    ON waterside.* TO 'user'@'%';
+GRANT SHOW
+    DATABASES ON *.* TO 'user'@'%';
+FLUSH
+    PRIVILEGES;

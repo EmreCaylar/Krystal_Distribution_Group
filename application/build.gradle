@@ -15,6 +15,7 @@ dependencies {
     implementation project(':landsideContext')
     implementation project(':warehousingContext')
     implementation project(':invoicingContext')
+    implementation project(':watersideContext')
     implementation 'com.fasterxml.jackson.datatype:jackson-datatype-jsr310'
 
     implementation 'org.springframework.boot:spring-boot-starter-web'
