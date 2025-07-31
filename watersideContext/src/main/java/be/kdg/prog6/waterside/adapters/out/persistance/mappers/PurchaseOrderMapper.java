@@ -26,7 +26,8 @@ public class PurchaseOrderMapper {
                 purchaseOrder.getId(),
                 purchaseOrder.getBuyer().id(),
                 jpaMaterials,
-                purchaseOrder.getPickUpDateTime()
+                purchaseOrder.getPickUpDateTime(),
+                purchaseOrder.getSellerId()
         );
 
         // Set back-reference
@@ -48,7 +49,8 @@ public class PurchaseOrderMapper {
                 jpaEntity.getId(),
                 new EnterpriseNumber(jpaEntity.getBuyerEnterpriseNumber()),
                 domainLines,
-                jpaEntity.getPickUpDateTime()
+                jpaEntity.getPickUpDateTime(),
+                jpaEntity.getSellerId()
         );
     }
 }

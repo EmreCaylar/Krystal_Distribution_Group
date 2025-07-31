@@ -14,20 +14,20 @@ VALUES (uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), 'Company 1');
 -- Warehouse for Gypsum
 
 INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, current_stock, selleruuid, raw_material)
-VALUES (uuid_to_bin('E48D5A0E1B294F5A99CC3BD8F5B4A921'), 200, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('E7F55B3A1C8A4C3A88F1D7F7C90791E1'));
+VALUES (uuid_to_bin('E48D5A0E1B294F5A99CC3BD8F5B4A921'), 500, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('E7F55B3A1C8A4C3A88F1D7F7C90791E1'));
 
 -- Warehouse for Cement
 INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, current_stock, selleruuid, raw_material)
-VALUES (uuid_to_bin('2F5A8D2B3F2646A49A1D2E8C5D3B421B'), 200, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('B29E8FAF294A4C8E9B5F827F2B675E31'));
+VALUES (uuid_to_bin('2F5A8D2B3F2646A49A1D2E8C5D3B421B'), 500, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('B29E8FAF294A4C8E9B5F827F2B675E31'));
 
 -- Warehouse for Iron Ore
 INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, current_stock, selleruuid, raw_material)
-VALUES (uuid_to_bin('3D8A9E9D3F5648C49B7A2E7D4F1C2B3A'), 200, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('93BAEF651A8F4E7FAD1B1D7A8C1245D8'));
+VALUES (uuid_to_bin('3D8A9E9D3F5648C49B7A2E7D4F1C2B3A'), 500, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('93BAEF651A8F4E7FAD1B1D7A8C1245D8'));
 
 -- Warehouse for Petcoke
 INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, current_stock, selleruuid, raw_material)
-VALUES (uuid_to_bin('A1B5D3F62E4F4A1A8A7D2F3B9C1D5A1E'), 200, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('A3D58F4B5E8D4A7F9D2B9F8C4D812C3A'));
+VALUES (uuid_to_bin('A1B5D3F62E4F4A1A8A7D2F3B9C1D5A1E'), 500, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('A3D58F4B5E8D4A7F9D2B9F8C4D812C3A'));
 
 -- Warehouse for Slag
 INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, current_stock, selleruuid, raw_material)
-VALUES (uuid_to_bin('4F7C2A5B8D9F4B7F8A6D1F9E2C3B5D1A'), 200, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('D58B4A3C1F7A48399A2B7F1D3C1254E7'));
+VALUES (uuid_to_bin('4F7C2A5B8D9F4B7F8A6D1F9E2C3B5D1A'), 500, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('D58B4A3C1F7A48399A2B7F1D3C1254E7'));

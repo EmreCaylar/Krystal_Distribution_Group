@@ -22,6 +22,8 @@ public class PurchaseOrderJPAEntity {
 
     private LocalDateTime pickUpDateTime;
 
+    private UUID sellerId;
+
 
     public PurchaseOrderJPAEntity() {}
 
@@ -30,11 +32,20 @@ public class PurchaseOrderJPAEntity {
         this.buyerEnterpriseNumber = buyerEnterpriseNumber;
         this.materials = materials;
     }
-    public PurchaseOrderJPAEntity(UUID id, UUID buyerEnterpriseNumber, List<MaterialLineJPAEntity> materials, LocalDateTime pickUpDateTime) {
+    public PurchaseOrderJPAEntity(UUID id, UUID buyerEnterpriseNumber, List<MaterialLineJPAEntity> materials, LocalDateTime pickUpDateTime, UUID sellerId) {
         this.id = id;
         this.buyerEnterpriseNumber = buyerEnterpriseNumber;
         this.materials = materials;
         this.pickUpDateTime = pickUpDateTime;
+        this.sellerId = sellerId;
+    }
+
+    public UUID getSellerId() {
+        return sellerId;
+    }
+
+    public void setSellerId(UUID sellerId) {
+        this.sellerId = sellerId;
     }
 
     public void setId(UUID id) {

@@ -35,6 +35,18 @@ Authorization: Bearer {{access_token}}
   "purchaseOrderId": "{{PoNr}}"
 }
 
+> {%
+    // Extract Shipping Order ID (UUID format)
+    const regex = /Shipping Order ID: ([0-9a-fA-F-]{36})/;
+    const match = regex.exec(response.body);
+    if (match) {
+        client.global.set("ShippingOrderId", match[1]);
+        console.log("ShippingOrderId set:", match[1]);
+    } else {
+        console.log("ShippingOrderId not found");
+    }
+%}
+
 ### Ship bunkering
 
 POST http://localhost:8090/api/waterside/inspectionBunkeringProcess
@@ -42,6 +54,12 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "shippingOrderId": "92e443bf-f10b-44a8-8031-68523d42a7c2",
+  "shippingOrderId": "{{ShippingOrderId}}",
   "inspectorSignature": "signed"
 }
+
+### Ship loading
+
+POST http://localhost:8090/api/waterside/load?shippingOrderId={{ShippingOrderId}}
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

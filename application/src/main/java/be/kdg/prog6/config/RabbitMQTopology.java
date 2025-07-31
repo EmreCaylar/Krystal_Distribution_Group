@@ -72,21 +72,24 @@ public class RabbitMQTopology {
                 return BindingBuilder.bind(deliveryEventsQueue).to(deliveryEventsExchange).with("create.delivery");
         }
 
+        private static final String WATER_SIDE_EXCHANGE = "waterSideExchange";
+        private static final String LOADING_SHIP_QUEUE = "loadingShipQueue";
 
-//        @Bean
-//        TopicExchange warehouseEventAnswer(){
-//                return new TopicExchange(WAREHOUSE_AVAILABLE_SPACE_RESPONSE_TOPIC);
-//        }
-//
-//        @Bean
-//        Queue warehouseEventsAnswerQueue() {
-//                return new Queue(WAREHOUSE_EVENTS_ANSWER_QUEUE);
-//        }
-//
-//
-//        @Bean
-//        Binding eventsBindingWarehouseAnswer(TopicExchange warehouseEventsExchange, Queue warehouseEventsQueue) {
-//                return BindingBuilder.bind(warehouseEventsQueue).to(warehouseEventsExchange).with("warehouse.#");
-//        }
+        @Bean
+        public TopicExchange shipLoadingExchange() {
+                return new TopicExchange(WATER_SIDE_EXCHANGE);
+        }
+
+        @Bean
+        public Queue LoadingShipQueue() {
+                return new Queue(LOADING_SHIP_QUEUE);
+        }
+
+        @Bean
+        public Binding shipInBinding(Queue LoadingShipQueue, TopicExchange shipLoadingExchange) {
+                return BindingBuilder.bind(LoadingShipQueue)
+                        .to(shipLoadingExchange)
+                        .with("ship.#.load");
+        }
 
 }

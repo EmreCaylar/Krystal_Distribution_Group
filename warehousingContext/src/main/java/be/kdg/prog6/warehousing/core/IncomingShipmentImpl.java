@@ -29,7 +29,7 @@ public class IncomingShipmentImpl implements ReceiveShipmentUseCase {
     @Override
     @Transactional
     public void receiveShipment(IncomingShipmentCommand incomingShipmentCommand) {
-        registerShipment.saveShipment(incomingShipmentCommand);
+//        registerShipment.saveShipment(incomingShipmentCommand);
         Warehouse warehouse;
 
         Optional<Warehouse> optionalWarehouse = warehouseLoadPort.LoadWarehouseOfId(incomingShipmentCommand.warehouse());
@@ -37,7 +37,7 @@ public class IncomingShipmentImpl implements ReceiveShipmentUseCase {
             throw new NullPointerException("Warehouse not found for ID: " + incomingShipmentCommand.warehouse());
         } else {
             warehouse = optionalWarehouse.get();
-            updateWarehouseStockPort.updateWarehouse(warehouse);
+//            updateWarehouseStockPort.updateWarehouse(warehouse);
             WarehouseActivity warehouseActivity = warehouse.saveStock(incomingShipmentCommand.amount());
             warehouseActivityCreatePort.forEach(port -> port.createWarehouseActivity(warehouse.getWarehouseId(), warehouseActivity));
         }

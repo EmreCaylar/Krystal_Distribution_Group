@@ -71,9 +71,6 @@ public class Warehouse {
 
     // Handle stock saving
     public WarehouseActivity saveStock(int amount) {
-        if (getCurrentStock() + amount > capacityInKT) {
-            throw new IllegalArgumentException("Cannot save more stock than the warehouse capacity.");
-        }
         WarehouseActivity activity = new WarehouseActivity(WarehouseAction.SAVED, amount, LocalDateTime.now());
         activityWindow.addActivity(activity);
         return activity;

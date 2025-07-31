@@ -29,7 +29,7 @@ public class RegisterShippingOrderImpl implements RegisterShippingOrderUseCase {
     }
 
     @Override
-    public ShippingOrderRegisteredEvent register(ShipArrivalCommand command) {
+    public ShippingOrder register(ShipArrivalCommand command) {
         PurchaseOrder po = purchaseOrderLoadPort.loadPurchaseOrderById(command.purchaseOrderId());
         if (po == null) {
             log.error("Purchase order with ID {} not found", command.purchaseOrderId());
@@ -54,6 +54,6 @@ public class RegisterShippingOrderImpl implements RegisterShippingOrderUseCase {
 
         shippingOrderSavePort.saveShippingOrder(shippingOrder);
         log.info("Shipping order: {}", shippingOrder);
-        return new ShippingOrderRegisteredEvent();
+        return shippingOrder;
     }
 }
