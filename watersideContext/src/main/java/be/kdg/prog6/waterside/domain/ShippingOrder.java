@@ -47,6 +47,17 @@ public class ShippingOrder {
         return inspectorSignature;
     }
 
+    public boolean performInspection(String inspectorSignature){
+        this.inspectionOperation = true;
+        this.inspectorSignature = inspectorSignature;
+        this.signatureDateTime = LocalDateTime.now();
+        return true;
+    }
+
+    public boolean performBunkering(){
+        this.bunkeringOperation = true;
+        return true;
+    }
     public void setInspectorSignature(String inspectorSignature) {
         this.inspectorSignature = inspectorSignature;
     }
@@ -60,7 +71,7 @@ public class ShippingOrder {
     }
 
     public boolean isReadyToLoad() {
-        return inspectionOperation && bunkeringOperation;
+        return inspectionOperation && bunkeringOperation && status == ShippingOrderStatus.READY_FOR_LOADING;
     }
 
     public void markDeparted() {

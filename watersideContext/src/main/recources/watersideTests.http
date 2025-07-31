@@ -34,3 +34,14 @@ Authorization: Bearer {{access_token}}
   "vesselId": "b73a7a63-07f6-4a50-9bd8-718d51e7c415",
   "purchaseOrderId": "{{PoNr}}"
 }
+
+### Ship bunkering
+
+POST http://localhost:8090/api/waterside/inspectionBunkeringProcess
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+{
+  "shippingOrderId": "92e443bf-f10b-44a8-8031-68523d42a7c2",
+  "inspectorSignature": "signed"
+}

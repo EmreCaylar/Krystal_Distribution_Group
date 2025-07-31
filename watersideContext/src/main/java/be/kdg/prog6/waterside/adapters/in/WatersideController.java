@@ -1,15 +1,16 @@
 package be.kdg.prog6.waterside.adapters.in;
+import be.kdg.prog6.waterside.adapters.in.dto.OperationRequestDto;
 import be.kdg.prog6.waterside.adapters.in.dto.ShipArrivalDto;
-import be.kdg.prog6.waterside.adapters.out.entity.MaterialLineJPAEntity;
 import be.kdg.prog6.waterside.domain.EnterpriseNumber;
 import be.kdg.prog6.waterside.domain.MaterialLine;
 import be.kdg.prog6.waterside.domain.PurchaseOrder;
+import be.kdg.prog6.waterside.events.OperationRequestCommand;
 import be.kdg.prog6.waterside.events.ShipArrivalCommand;
+import be.kdg.prog6.waterside.ports.in.OperationsUseCase;
 import be.kdg.prog6.waterside.ports.in.RegisterShippingOrderUseCase;
 import be.kdg.prog6.waterside.ports.out.PurchaseOrderSavePort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
-import org.springframework.cglib.core.Local;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -22,14 +23,17 @@ import java.util.UUID;
 @RequestMapping("/waterside")
 public class WatersideController {
     private final RegisterShippingOrderUseCase shippingOrderUseCase;
+//    TODO: remove port line
     private final PurchaseOrderSavePort purchaseOrderSavePort;
+    private final OperationsUseCase operationsUseCase;
 
 
     private static final Logger log = LoggerFactory.getLogger(WatersideController.class);
 
-    public WatersideController(RegisterShippingOrderUseCase shippingOrderUseCase, PurchaseOrderSavePort purchaseOrderSavePort) {
+    public WatersideController(RegisterShippingOrderUseCase shippingOrderUseCase, PurchaseOrderSavePort purchaseOrderSavePort, OperationsUseCase operationsUseCase) {
         this.shippingOrderUseCase = shippingOrderUseCase;
         this.purchaseOrderSavePort = purchaseOrderSavePort;
+        this.operationsUseCase = operationsUseCase;
     }
 
     @GetMapping("/hello")
@@ -37,17 +41,6 @@ public class WatersideController {
         System.out.println("Hello waterside context");
     }
 
-    @PostMapping
-    public ResponseEntity<String> shipRequestDelivery(@RequestBody ShipArrivalDto dto){
-        ShipArrivalCommand arrivalCommand = new ShipArrivalCommand(UUID.fromString(dto.vesselId()) , UUID.fromString(dto.purchaseOrderId()) , LocalDateTime.now());
-        try{
-        shippingOrderUseCase.register(arrivalCommand);}
-        catch (Exception e){
-            log.error("Error while registering shipping order: {}", e.getMessage());
-            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Error while processing the request: " + e.getMessage());
-        }
-        return ResponseEntity.status(HttpStatus.CREATED).body("we received the ShipArrivalRequest  everything is ok...");
-    }
     @PostMapping("/createPO")
     public ResponseEntity<String> createPo(@RequestParam String PoNr){
         purchaseOrderSavePort.savePurchaseOrder(
@@ -58,5 +51,39 @@ public class WatersideController {
                         LocalDateTime.now()// Assuming materials are not needed for this example
                 ));
         return ResponseEntity.status(HttpStatus.CREATED).body("we received the ShipArrivalRequest  everything is ok...");
+    }
+
+    @PostMapping
+    public ResponseEntity<String> dockedShip(@RequestBody ShipArrivalDto dto){
+        ShipArrivalCommand arrivalCommand = new ShipArrivalCommand(UUID.fromString(dto.vesselId()) , UUID.fromString(dto.purchaseOrderId()) , LocalDateTime.now());
+        try{
+        shippingOrderUseCase.register(arrivalCommand);}
+        catch (Exception e){
+            log.error("Error while registering shipping order: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Error while processing the request: " + e.getMessage());
+        }
+        return ResponseEntity.status(HttpStatus.CREATED).body("Ship arrival saved successfully.");
+    }
+
+    @PostMapping("/inspectionBunkeringProcess")
+    public ResponseEntity<String> inspectionAndBunkering(@RequestBody OperationRequestDto requestDto) {
+        OperationRequestCommand operationRequestCommand = new OperationRequestCommand(UUID.fromString(requestDto.shippingOrderId()), requestDto.inspectorSignature(), LocalDateTime.now());
+
+        if (operationsUseCase.startBunkeringAndInspection(operationRequestCommand)) {
+            return ResponseEntity.status(HttpStatus.ACCEPTED).body("Inspection and bunkering operations completed successfully ");
+        } else {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong during bunkering and inspection operations. Please try again later.");
+        }
+    }
+
+    @PostMapping("")
+    public ResponseEntity<String> loadRequestedMaterials(@RequestBody OperationRequestDto requestDto) {
+        OperationRequestCommand operationRequestCommand = new OperationRequestCommand(UUID.fromString(requestDto.shippingOrderId()), requestDto.inspectorSignature(), LocalDateTime.now());
+
+        if (operationsUseCase.startBunkeringAndInspection(operationRequestCommand)) {
+            return ResponseEntity.status(HttpStatus.ACCEPTED).body("Inspection and bunkering operations completed successfully ");
+        } else {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong during bunkering and inspection operations. Please try again later.");
+        }
     }
 }
