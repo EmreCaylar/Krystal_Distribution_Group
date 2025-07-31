@@ -13,6 +13,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
+
 @Service
 public class RegisterShippingOrderImpl implements RegisterShippingOrderUseCase {
     private static final Logger log = LoggerFactory.getLogger(RegisterShippingOrderImpl.class);
@@ -35,10 +37,21 @@ public class RegisterShippingOrderImpl implements RegisterShippingOrderUseCase {
         }
         ShippingOrder shippingOrder = new ShippingOrder();
 
-        shippingOrder.registration(
+        shippingOrder.arrivalRegistration(
                 command.vesselId(),
-                po
+                po,
+                LocalDateTime.now()
         );
+
+        if (shippingOrder.appointmentCheck()){
+            log.info("Appointment check passed for shipping order: {}", shippingOrder);
+        } else {
+            log.warn("Appointment check failed for shipping order: {}", shippingOrder);
+            throw new IllegalStateException("Appointment check failed");
+
+        }
+
+
         shippingOrderSavePort.saveShippingOrder(shippingOrder);
         log.info("Shipping order: {}", shippingOrder);
         return new ShippingOrderRegisteredEvent();

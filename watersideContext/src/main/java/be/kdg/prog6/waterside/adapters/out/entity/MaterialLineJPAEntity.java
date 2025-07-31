@@ -12,6 +12,7 @@ public class MaterialLineJPAEntity {
 
     private String material;
     private int amount;
+    private float pricePerTonn;
 
     @ManyToOne
     @JoinColumn(name = "purchase_order_id", nullable = false)
@@ -19,10 +20,19 @@ public class MaterialLineJPAEntity {
 
     public MaterialLineJPAEntity() {}
 
-    public MaterialLineJPAEntity(String material, int amount, PurchaseOrderJPAEntity purchaseOrder) {
+    public MaterialLineJPAEntity(String material, int amount, float pricePerTonn, PurchaseOrderJPAEntity purchaseOrder) {
         this.material = material;
         this.amount = amount;
+        this.pricePerTonn = pricePerTonn;
         this.purchaseOrder = purchaseOrder;
+    }
+
+    public float getPricePerTonn() {
+        return pricePerTonn;
+    }
+
+    public void setPricePerTonn(float pricePerTonn) {
+        this.pricePerTonn = pricePerTonn;
     }
 
     public UUID getId() {

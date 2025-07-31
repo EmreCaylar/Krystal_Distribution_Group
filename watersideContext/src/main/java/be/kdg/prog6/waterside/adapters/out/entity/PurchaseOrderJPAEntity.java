@@ -1,6 +1,8 @@
 package be.kdg.prog6.waterside.adapters.out.entity;
 
 import jakarta.persistence.*;
+
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.UUID;
 
@@ -13,10 +15,13 @@ public class PurchaseOrderJPAEntity {
     private UUID id;
 
     @Column(name = "buyer", nullable = false)
-    private UUID buyerEnterpriseNumber; // Flattened EnterpriseNumber (e.g. as String)
+    private UUID buyerEnterpriseNumber;
 
     @OneToMany(mappedBy = "purchaseOrder", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<MaterialLineJPAEntity> materials;
+
+    private LocalDateTime pickUpDateTime;
+
 
     public PurchaseOrderJPAEntity() {}
 
@@ -24,6 +29,32 @@ public class PurchaseOrderJPAEntity {
         this.id = id;
         this.buyerEnterpriseNumber = buyerEnterpriseNumber;
         this.materials = materials;
+    }
+    public PurchaseOrderJPAEntity(UUID id, UUID buyerEnterpriseNumber, List<MaterialLineJPAEntity> materials, LocalDateTime pickUpDateTime) {
+        this.id = id;
+        this.buyerEnterpriseNumber = buyerEnterpriseNumber;
+        this.materials = materials;
+        this.pickUpDateTime = pickUpDateTime;
+    }
+
+    public void setId(UUID id) {
+        this.id = id;
+    }
+
+    public void setBuyerEnterpriseNumber(UUID buyerEnterpriseNumber) {
+        this.buyerEnterpriseNumber = buyerEnterpriseNumber;
+    }
+
+    public void setMaterials(List<MaterialLineJPAEntity> materials) {
+        this.materials = materials;
+    }
+
+    public LocalDateTime getPickUpDateTime() {
+        return pickUpDateTime;
+    }
+
+    public void setPickUpDateTime(LocalDateTime pickUpDateTime) {
+        this.pickUpDateTime = pickUpDateTime;
     }
 
     public UUID getId() {

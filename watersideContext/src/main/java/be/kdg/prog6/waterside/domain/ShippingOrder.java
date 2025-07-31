@@ -2,6 +2,7 @@ package be.kdg.prog6.waterside.domain;
 
 import com.fasterxml.jackson.annotation.JsonCreator;
 
+import java.time.LocalDateTime;
 import java.util.UUID;
 
 public class ShippingOrder {
@@ -9,19 +10,53 @@ public class ShippingOrder {
     private UUID vessel;
     private PurchaseOrder purchaseOrder;
     private ShippingOrderStatus status;
+
     private boolean inspectionOperation;
     private boolean bunkeringOperation;
+
+    private LocalDateTime expectedTimeOfArrival;
+    private LocalDateTime actualTimeOfArrival;
+    private LocalDateTime expectedTimeOfDeparture;
+    private LocalDateTime actualTimeOfDeparture;
+
+    private String inspectorSignature;
+    private LocalDateTime signatureDateTime;
 
     public ShippingOrder() {
     }
 
-    public ShippingOrder(ShippingOrderUUID id, UUID vessel, PurchaseOrder purchaseOrder, ShippingOrderStatus status, boolean inspectionOperation, boolean bunkeringOperation) {
+    public ShippingOrder(ShippingOrderUUID id, UUID vessel, PurchaseOrder purchaseOrder,
+                         ShippingOrderStatus status, boolean inspectionOperation, boolean bunkeringOperation,
+                         LocalDateTime expectedTimeOfArrival, LocalDateTime actualTimeOfArrival, LocalDateTime expectedTimeOfDeparture, LocalDateTime actualTimeOfDeparture,
+                         String inspectorSignature, LocalDateTime signatureDateTime) {
         shippingOrderId = id;
         this.vessel = vessel;
         this.purchaseOrder = purchaseOrder;
         this.status = status;
         this.inspectionOperation = inspectionOperation;
         this.bunkeringOperation = bunkeringOperation;
+        this.expectedTimeOfArrival = expectedTimeOfArrival;
+        this.actualTimeOfArrival = actualTimeOfArrival;
+        this.expectedTimeOfDeparture = expectedTimeOfDeparture;
+        this.actualTimeOfDeparture = actualTimeOfDeparture;
+        this.inspectorSignature = inspectorSignature;
+        this.signatureDateTime = signatureDateTime;
+    }
+
+    public String getInspectorSignature() {
+        return inspectorSignature;
+    }
+
+    public void setInspectorSignature(String inspectorSignature) {
+        this.inspectorSignature = inspectorSignature;
+    }
+
+    public LocalDateTime getSignatureDateTime() {
+        return signatureDateTime;
+    }
+
+    public void setSignatureDateTime(LocalDateTime signatureDateTime) {
+        this.signatureDateTime = signatureDateTime;
     }
 
     public boolean isReadyToLoad() {
@@ -33,6 +68,46 @@ public class ShippingOrder {
             throw new IllegalStateException("Ship is not ready to depart.");
         }
         this.status = ShippingOrderStatus.DEPARTED;
+    }
+
+    public ShippingOrderUUID getShippingOrderId() {
+        return shippingOrderId;
+    }
+
+    public void setShippingOrderId(ShippingOrderUUID shippingOrderId) {
+        this.shippingOrderId = shippingOrderId;
+    }
+
+    public LocalDateTime getExpectedTimeOfArrival() {
+        return expectedTimeOfArrival;
+    }
+
+    public void setExpectedTimeOfArrival(LocalDateTime expectedTimeOfArrival) {
+        this.expectedTimeOfArrival = expectedTimeOfArrival;
+    }
+
+    public LocalDateTime getActualTimeOfArrival() {
+        return actualTimeOfArrival;
+    }
+
+    public void setActualTimeOfArrival(LocalDateTime actualTimeOfArrival) {
+        this.actualTimeOfArrival = actualTimeOfArrival;
+    }
+
+    public LocalDateTime getExpectedTimeOfDeparture() {
+        return expectedTimeOfDeparture;
+    }
+
+    public void setExpectedTimeOfDeparture(LocalDateTime expectedTimeOfDeparture) {
+        this.expectedTimeOfDeparture = expectedTimeOfDeparture;
+    }
+
+    public LocalDateTime getActualTimeOfDeparture() {
+        return actualTimeOfDeparture;
+    }
+
+    public void setActualTimeOfDeparture(LocalDateTime actualTimeOfDeparture) {
+        this.actualTimeOfDeparture = actualTimeOfDeparture;
     }
 
     public ShippingOrderUUID getId() {
@@ -47,10 +122,12 @@ public class ShippingOrder {
         this.status = status;
     }
 
-    public void registration(UUID vessel, PurchaseOrder purchaseOrder){
+    public void arrivalRegistration(UUID vessel, PurchaseOrder purchaseOrder, LocalDateTime actualTimeOfArrival){
         this.vessel = vessel;
         this.purchaseOrder = purchaseOrder;
         this.status = ShippingOrderStatus.ARRIVED;
+        this.actualTimeOfArrival = actualTimeOfArrival;
+        this.expectedTimeOfArrival = purchaseOrder.getPickUpDateTime();
     }
 
     public void setInspectionOperation(boolean inspectionOperation) {
@@ -112,5 +189,9 @@ public class ShippingOrder {
                 ", inspectionOperation=" + inspectionOperation +
                 ", bunkeringOperation=" + bunkeringOperation +
                 '}';
+    }
+    public boolean appointmentCheck(){
+        return purchaseOrder.getPickUpDateTime().getDayOfYear() == actualTimeOfArrival.getDayOfYear() &&
+                purchaseOrder.getPickUpDateTime().getYear() == actualTimeOfArrival.getYear();
     }
 }

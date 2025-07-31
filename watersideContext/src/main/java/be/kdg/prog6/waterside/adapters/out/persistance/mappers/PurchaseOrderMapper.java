@@ -17,6 +17,7 @@ public class PurchaseOrderMapper {
                 .map(line -> new MaterialLineJPAEntity(
                         line.material(),
                         line.amountInTons(),
+                        line.pricePerTonn(),
                         null // Will be set after construction to avoid circular dependency
                 ))
                 .collect(Collectors.toList());
@@ -24,7 +25,8 @@ public class PurchaseOrderMapper {
         PurchaseOrderJPAEntity jpa = new PurchaseOrderJPAEntity(
                 purchaseOrder.getId(),
                 purchaseOrder.getBuyer().id(),
-                jpaMaterials
+                jpaMaterials,
+                purchaseOrder.getPickUpDateTime()
         );
 
         // Set back-reference
@@ -37,14 +39,16 @@ public class PurchaseOrderMapper {
         List<MaterialLine> domainLines = jpaEntity.getMaterials().stream()
                 .map(line -> new MaterialLine(
                         line.getMaterial(),
-                        line.getAmount()
+                        line.getAmount(),
+                        line.getPricePerTonn()
                 ))
                 .collect(Collectors.toList());
 
         return new PurchaseOrder(
                 jpaEntity.getId(),
                 new EnterpriseNumber(jpaEntity.getBuyerEnterpriseNumber()),
-                domainLines
+                domainLines,
+                jpaEntity.getPickUpDateTime()
         );
     }
 }

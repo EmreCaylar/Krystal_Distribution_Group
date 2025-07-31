@@ -9,6 +9,7 @@ import be.kdg.prog6.waterside.ports.in.RegisterShippingOrderUseCase;
 import be.kdg.prog6.waterside.ports.out.PurchaseOrderSavePort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.cglib.core.Local;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -39,7 +40,12 @@ public class WatersideController {
     @PostMapping
     public ResponseEntity<String> shipRequestDelivery(@RequestBody ShipArrivalDto dto){
         ShipArrivalCommand arrivalCommand = new ShipArrivalCommand(UUID.fromString(dto.vesselId()) , UUID.fromString(dto.purchaseOrderId()) , LocalDateTime.now());
-        shippingOrderUseCase.register(arrivalCommand);
+        try{
+        shippingOrderUseCase.register(arrivalCommand);}
+        catch (Exception e){
+            log.error("Error while registering shipping order: {}", e.getMessage());
+            return ResponseEntity.status(HttpStatus.NOT_FOUND).body("Error while processing the request: " + e.getMessage());
+        }
         return ResponseEntity.status(HttpStatus.CREATED).body("we received the ShipArrivalRequest  everything is ok...");
     }
     @PostMapping("/createPO")
@@ -48,7 +54,8 @@ public class WatersideController {
                 new PurchaseOrder(
                         UUID.fromString(PoNr),
                         new EnterpriseNumber(UUID.randomUUID()),
-                        Collections.singletonList(new MaterialLine("s", 5)) // Assuming materials are not needed for this example
+                        Collections.singletonList(new MaterialLine("s", 5, 12.5f)),
+                        LocalDateTime.now()// Assuming materials are not needed for this example
                 ));
         return ResponseEntity.status(HttpStatus.CREATED).body("we received the ShipArrivalRequest  everything is ok...");
     }

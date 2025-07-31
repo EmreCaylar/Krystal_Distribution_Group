@@ -11,7 +11,13 @@ public class ShippingOrderMapper {
             PurchaseOrderMapper.toJPA(shippingOrder.getPurchaseOrder()),
             shippingOrder.getStatus(),
             shippingOrder.isInspectionOperation(),
-            shippingOrder.isBunkeringOperation()
+            shippingOrder.isBunkeringOperation(),
+            shippingOrder.getExpectedTimeOfArrival(),
+            shippingOrder.getActualTimeOfArrival(),
+            shippingOrder.getExpectedTimeOfDeparture(),
+            shippingOrder.getActualTimeOfDeparture(),
+            shippingOrder.getInspectorSignature(),
+            shippingOrder.getSignatureDateTime()
         );
     }
 
@@ -22,7 +28,14 @@ public class ShippingOrderMapper {
                 PurchaseOrderMapper.toDomain(jpaEntity.getPurchaseOrder()),
                 jpaEntity.getStatus(),
                 jpaEntity.isInspectionOperation(),
-                jpaEntity.isBunkeringOperation()
+                jpaEntity.isBunkeringOperation(),
+                jpaEntity.getExpectedTimeOfArrival(),
+                jpaEntity.getActualTimeOfArrival(),
+                jpaEntity.getExpectedTimeOfDeparture(),
+                jpaEntity.getActualTimeOfDeparture(),
+                jpaEntity.getInspectorSignature(),
+                jpaEntity.getSignatureDateTime()
+
         );
     }
 }
