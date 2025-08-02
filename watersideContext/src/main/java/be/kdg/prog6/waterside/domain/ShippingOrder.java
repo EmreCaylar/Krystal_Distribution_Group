@@ -178,6 +178,10 @@ public class ShippingOrder {
         this.purchaseOrder = purchaseOrder;
     }
 
+    public boolean isAllowedToDeport() {
+        return status == ShippingOrderStatus.READY_FOR_DEPARTURE;
+    }
+
     public record ShippingOrderUUID(UUID uuid) {
         @JsonCreator
         public ShippingOrderUUID(String uuid) {

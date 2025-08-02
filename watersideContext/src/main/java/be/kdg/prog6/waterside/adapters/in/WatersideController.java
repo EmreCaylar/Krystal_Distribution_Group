@@ -4,10 +4,7 @@ import be.kdg.prog6.waterside.adapters.in.dto.ShipArrivalDto;
 import be.kdg.prog6.waterside.domain.*;
 import be.kdg.prog6.waterside.events.OperationRequestCommand;
 import be.kdg.prog6.waterside.events.ShipArrivalCommand;
-import be.kdg.prog6.waterside.ports.in.LoadShipUseCase;
-import be.kdg.prog6.waterside.ports.in.OperationsUseCase;
-import be.kdg.prog6.waterside.ports.in.RegisterShippingOrderUseCase;
-import be.kdg.prog6.waterside.ports.in.ShowOrderStatusUseCase;
+import be.kdg.prog6.waterside.ports.in.*;
 import be.kdg.prog6.waterside.ports.out.PurchaseOrderSavePort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -29,16 +26,18 @@ public class WatersideController {
     private final OperationsUseCase operationsUseCase;
     private final LoadShipUseCase loadShipUseCase;
     private final ShowOrderStatusUseCase showOrderStatusUseCase;
+    private final ShipDepartureUseCase shipDepartureUseCase;
 
 
     private static final Logger log = LoggerFactory.getLogger(WatersideController.class);
 
-    public WatersideController(RegisterShippingOrderUseCase shippingOrderUseCase, PurchaseOrderSavePort purchaseOrderSavePort, OperationsUseCase operationsUseCase, LoadShipUseCase loadShipUseCase, ShowOrderStatusUseCase showOrderStatusUseCase) {
+    public WatersideController(RegisterShippingOrderUseCase shippingOrderUseCase, PurchaseOrderSavePort purchaseOrderSavePort, OperationsUseCase operationsUseCase, LoadShipUseCase loadShipUseCase, ShowOrderStatusUseCase showOrderStatusUseCase, ShipDepartureUseCase shipDepartureUseCase) {
         this.shippingOrderUseCase = shippingOrderUseCase;
         this.purchaseOrderSavePort = purchaseOrderSavePort;
         this.operationsUseCase = operationsUseCase;
         this.loadShipUseCase = loadShipUseCase;
         this.showOrderStatusUseCase = showOrderStatusUseCase;
+        this.shipDepartureUseCase = shipDepartureUseCase;
     }
 
     @GetMapping("/hello")
@@ -104,6 +103,7 @@ public class WatersideController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Something went wrong during bunkering and inspection operations. Please try again later. (error message: " + e.getMessage() + ")");
         }
     }
+
     @GetMapping
     public ResponseEntity<String> getShippingOrderStatus(@RequestParam String shippingOrderId) {
         UUID shippingOrderUUID;
@@ -119,4 +119,21 @@ public class WatersideController {
             return ResponseEntity.status(HttpStatus.OK).body("Shipping order fetched successfully, but something went wrong during loading of the ship.");
         }
     }
+
+    @PostMapping("/{shippingOrderId}/requestDeparture")
+    public ResponseEntity<String> requestShipDeparture(@PathVariable String shippingOrderId) {
+        UUID shippingOrderUUID;
+        try {
+            shippingOrderUUID = UUID.fromString(shippingOrderId); // Validate UUID format
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid shipping order ID format.");
+        }
+        if (shipDepartureUseCase.isAllowedToDepart(shippingOrderUUID)){
+            return ResponseEntity.status(HttpStatus.OK).body("the Ship is allowed to leave  ");
+        } else {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("this ship is not allowed to leave.");
+        }
+
+    }
+
 }
