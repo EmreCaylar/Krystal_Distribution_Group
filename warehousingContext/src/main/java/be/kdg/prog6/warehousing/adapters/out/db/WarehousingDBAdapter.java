@@ -17,7 +17,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class WarehousingDBAdapter implements RegisterShipment, MaterialsManagement, WarehouseLoadPort, UpdateWarehouseStockPort, WarehouseActivityCreatePort {
+public class WarehousingDBAdapter implements RegisterShipment, LoadMaterialsPort, WarehouseLoadPort, UpdateWarehouseStockPort, WarehouseActivityCreatePort {
 
     private static final Logger log = LoggerFactory.getLogger(WarehousingDBAdapter.class);
     private final RawMaterialRepository rawMaterialRepository;

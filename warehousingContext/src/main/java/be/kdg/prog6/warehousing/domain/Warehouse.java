@@ -70,19 +70,20 @@ public class Warehouse {
     }
 
     // Handle stock saving
-    public WarehouseActivity saveStock(int amount) {
+    public WarehouseActivity saveStock(double amount) {
         WarehouseActivity activity = new WarehouseActivity(WarehouseAction.SAVED, amount, LocalDateTime.now());
         activityWindow.addActivity(activity);
         return activity;
     }
 
     // Handle stock selling
-    public void sellStock(int amount) {
+    public WarehouseActivity sellStock(double amount) {
         if (getCurrentStock() - amount < 0) {
             throw new IllegalArgumentException("Insufficient stock to sell.");
         }
         WarehouseActivity activity = new WarehouseActivity(WarehouseAction.SOLD, amount, LocalDateTime.now());
         activityWindow.addActivity(activity);
+        return activity;
     }
 
 public int getStock(){
@@ -90,9 +91,9 @@ public int getStock(){
 }
 
     // Calculate current stock based on the activity history (event sourcing)
-    public int getCurrentStock() {
+    public double getCurrentStock() {
         return activityWindow.getActivities().stream()
-                .mapToInt(activity -> activity.action() == WarehouseAction.SAVED ? activity.amount() : -activity.amount())
+                .mapToDouble(activity -> activity.action() == WarehouseAction.SAVED ? activity.amount() : -activity.amount())
                 .sum();
     }
 

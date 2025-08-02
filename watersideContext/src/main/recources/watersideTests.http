@@ -63,3 +63,10 @@ Authorization: Bearer {{access_token}}
 POST http://localhost:8090/api/waterside/load?shippingOrderId={{ShippingOrderId}}
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+
+### Status check
+
+GET http://localhost:8090/api/waterside?shippingOrderId={{ShippingOrderId}}
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

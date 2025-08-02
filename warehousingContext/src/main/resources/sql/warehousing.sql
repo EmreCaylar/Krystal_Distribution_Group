@@ -31,3 +31,9 @@ VALUES (uuid_to_bin('A1B5D3F62E4F4A1A8A7D2F3B9C1D5A1E'), 500, 0, uuid_to_bin('B2
 -- Warehouse for Slag
 INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, current_stock, selleruuid, raw_material)
 VALUES (uuid_to_bin('4F7C2A5B8D9F4B7F8A6D1F9E2C3B5D1A'), 500, 0, uuid_to_bin('B239F3D41C244A788DD33BB21F78E203'), uuid_to_bin('D58B4A3C1F7A48399A2B7F1D3C1254E7'));
+
+insert into warehousing.warehouse_activity (amount, pit, uuid, warehouse, warehouse_action)
+values (50, '2025-08-02 16:44:53.896000', 'b11d9986-345e-409a-9e64-c7dd9fc4a614', '2f5a8d2b-3f26-46a4-9a1d-2e8c5d3b421b', 'SAVED');
+
+insert into warehousing.warehouse_activity (amount, pit, uuid, warehouse, warehouse_action)
+values (50, '2025-08-02 16:44:53.896000', 'b11d9986-345e-409a-9e64-c7dd9fc4a624', 'e48d5a0e-1b29-4f5a-99cc-3bd8f5b4a921', 'SAVED');

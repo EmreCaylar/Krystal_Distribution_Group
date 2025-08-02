@@ -4,6 +4,6 @@ import be.kdg.prog6.warehousing.domain.RawMaterials;
 
 import java.util.List;
 
-public interface MaterialsManagement {
+public interface LoadMaterialsPort {
     List<RawMaterials> getAllMaterials();
 }

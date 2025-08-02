@@ -4,7 +4,6 @@ import be.kdg.prog6.warehousing.domain.WarehouseAction;
 import jakarta.persistence.*;
 import org.hibernate.annotations.JdbcTypeCode;
 
-import java.math.BigDecimal;
 import java.sql.Types;
 import java.time.LocalDateTime;
 import java.util.UUID;
@@ -21,7 +20,7 @@ public class WarehouseJPAActivity {
     @Enumerated(EnumType.STRING)
     private WarehouseAction warehouseAction;
 
-    private int amount ;
+    private double amount ;
 
     @JdbcTypeCode(Types.VARCHAR)
     private UUID warehouse;
@@ -53,11 +52,11 @@ public class WarehouseJPAActivity {
         return warehouseAction;
     }
 
-    public int getAmount() {
+    public double getAmount() {
         return amount;
     }
 
-    public void setAmount(int amount) {
+    public void setAmount(double amount) {
         this.amount = amount;
     }
 

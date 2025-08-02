@@ -2,16 +2,16 @@ package be.kdg.prog6.warehousing.core;
 
 import be.kdg.prog6.warehousing.domain.RawMaterials;
 import be.kdg.prog6.warehousing.ports.in.MaterialManagementUseCase;
-import be.kdg.prog6.warehousing.ports.out.MaterialsManagement;
+import be.kdg.prog6.warehousing.ports.out.LoadMaterialsPort;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
 
 @Service
 public class MaterialManagementImpl implements MaterialManagementUseCase {
-    private final MaterialsManagement materialsManagement;
+    private final LoadMaterialsPort materialsManagement;
 
-    public MaterialManagementImpl(MaterialsManagement materialsManagement) {
+    public MaterialManagementImpl(LoadMaterialsPort materialsManagement) {
         this.materialsManagement = materialsManagement;
     }
 

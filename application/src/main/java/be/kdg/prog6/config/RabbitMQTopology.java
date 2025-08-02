@@ -92,4 +92,26 @@ public class RabbitMQTopology {
                         .with("ship.#.load");
         }
 
+        public static final String EXCHANGE = "warehousing.loading.exchange";
+        public static final String ROUTING_KEY = "loading.completed";
+        public static final String QUEUE = "waterside.loading.queue";
+
+        @Bean
+        public TopicExchange loadingExchange() {
+                return new TopicExchange(EXCHANGE);
+        }
+
+        @Bean
+        public Queue loadingQueue() {
+                return new Queue(QUEUE);
+        }
+
+        @Bean
+        public Binding loadingBinding() {
+                return BindingBuilder
+                        .bind(loadingQueue())
+                        .to(loadingExchange())
+                        .with(ROUTING_KEY);
+        }
+
 }

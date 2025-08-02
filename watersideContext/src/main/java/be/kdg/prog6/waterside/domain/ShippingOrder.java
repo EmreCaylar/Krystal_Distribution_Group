@@ -205,4 +205,12 @@ public class ShippingOrder {
         return purchaseOrder.getPickUpDateTime().getDayOfYear() == actualTimeOfArrival.getDayOfYear() &&
                 purchaseOrder.getPickUpDateTime().getYear() == actualTimeOfArrival.getYear();
     }
+
+    public void boatLoaded(){
+        this.status = ShippingOrderStatus.READY_FOR_DEPARTURE;
+    }
+
+    public void boatFailedToLoad(){
+        this.status = ShippingOrderStatus.ISSUE_DURING_LOADING;
+    }
 }
