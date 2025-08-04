@@ -139,6 +139,7 @@ public class ShippingOrder {
         this.status = ShippingOrderStatus.ARRIVED;
         this.actualTimeOfArrival = actualTimeOfArrival;
         this.expectedTimeOfArrival = purchaseOrder.getPickUpDateTime();
+        this.expectedTimeOfDeparture = actualTimeOfArrival.plusHours(2);
     }
 
     public void setInspectionOperation(boolean inspectionOperation) {
@@ -216,5 +217,10 @@ public class ShippingOrder {
 
     public void boatFailedToLoad(){
         this.status = ShippingOrderStatus.ISSUE_DURING_LOADING;
+    }
+
+    public void departure(){
+        this.actualTimeOfDeparture = LocalDateTime.now();
+        this.status = ShippingOrderStatus.DEPARTED;
     }
 }

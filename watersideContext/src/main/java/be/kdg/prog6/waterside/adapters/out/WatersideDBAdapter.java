@@ -56,9 +56,10 @@ private final MaterialLineRepo materialLineRepo;
     }
 
     @Override
-    public void savePurchaseOrder(PurchaseOrder purchaseOrder) {
+    public PurchaseOrder savePurchaseOrder(PurchaseOrder purchaseOrder) {
         PurchaseOrderJPAEntity poEntity = PurchaseOrderMapper.toJPA(purchaseOrder);
         purchaseOrderRepo.save(poEntity);
+        return PurchaseOrderMapper.toDomain(poEntity);
     }
 
     @Override

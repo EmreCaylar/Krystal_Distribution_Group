@@ -5,7 +5,7 @@ import be.kdg.prog6.waterside.domain.PurchaseOrder;
 import java.util.UUID;
 
 public interface PurchaseOrderSavePort {
-    void savePurchaseOrder(PurchaseOrder purchaseOrder);
+    PurchaseOrder savePurchaseOrder(PurchaseOrder purchaseOrder);
 
     void updatePurchaseOrder(PurchaseOrder purchaseOrder);
 

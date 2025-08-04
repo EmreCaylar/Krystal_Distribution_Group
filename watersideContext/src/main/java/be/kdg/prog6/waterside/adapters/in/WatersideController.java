@@ -1,7 +1,10 @@
 package be.kdg.prog6.waterside.adapters.in;
 import be.kdg.prog6.waterside.adapters.in.dto.OperationRequestDto;
+import be.kdg.prog6.waterside.adapters.in.dto.PurchaseOrderDto;
 import be.kdg.prog6.waterside.adapters.in.dto.ShipArrivalDto;
 import be.kdg.prog6.waterside.domain.*;
+import be.kdg.prog6.waterside.events.CreatePurchaseOrderCommand;
+import be.kdg.prog6.waterside.events.MaterialLineCommand;
 import be.kdg.prog6.waterside.events.OperationRequestCommand;
 import be.kdg.prog6.waterside.events.ShipArrivalCommand;
 import be.kdg.prog6.waterside.ports.in.*;
@@ -21,23 +24,22 @@ import java.util.UUID;
 @RequestMapping("/waterside")
 public class WatersideController {
     private final RegisterShippingOrderUseCase shippingOrderUseCase;
-//    TODO: remove port line
-    private final PurchaseOrderSavePort purchaseOrderSavePort;
     private final OperationsUseCase operationsUseCase;
     private final LoadShipUseCase loadShipUseCase;
     private final ShowOrderStatusUseCase showOrderStatusUseCase;
     private final ShipDepartureUseCase shipDepartureUseCase;
+    private final CreatePurchaseOrderUseCase createPurchaseOrderUseCase;
 
 
     private static final Logger log = LoggerFactory.getLogger(WatersideController.class);
 
-    public WatersideController(RegisterShippingOrderUseCase shippingOrderUseCase, PurchaseOrderSavePort purchaseOrderSavePort, OperationsUseCase operationsUseCase, LoadShipUseCase loadShipUseCase, ShowOrderStatusUseCase showOrderStatusUseCase, ShipDepartureUseCase shipDepartureUseCase) {
+    public WatersideController(RegisterShippingOrderUseCase shippingOrderUseCase, OperationsUseCase operationsUseCase, LoadShipUseCase loadShipUseCase, ShowOrderStatusUseCase showOrderStatusUseCase, ShipDepartureUseCase shipDepartureUseCase, CreatePurchaseOrderUseCase createPurchaseOrderUseCase) {
         this.shippingOrderUseCase = shippingOrderUseCase;
-        this.purchaseOrderSavePort = purchaseOrderSavePort;
         this.operationsUseCase = operationsUseCase;
         this.loadShipUseCase = loadShipUseCase;
         this.showOrderStatusUseCase = showOrderStatusUseCase;
         this.shipDepartureUseCase = shipDepartureUseCase;
+        this.createPurchaseOrderUseCase = createPurchaseOrderUseCase;
     }
 
     @GetMapping("/hello")
@@ -45,23 +47,24 @@ public class WatersideController {
         System.out.println("Hello waterside context");
     }
 
-    /**
-     * This endpoint is used to create a Purchase Order for testing purposes.
-     * It simulates the creation of a Purchase Order with predefined materials.
-     * @param PoNr The Purchase Order number as a String (UUID format).
-     * @return ResponseEntity with status CREATED and a message indicating success.
-     */
     @PostMapping("/createPO")
-    public ResponseEntity<String> createPo(@RequestParam String PoNr){
-        purchaseOrderSavePort.savePurchaseOrder(
-                new PurchaseOrder(
-                        UUID.fromString(PoNr),
-                        new EnterpriseNumber(UUID.randomUUID()),
-                        List.of((new MaterialLine("CEMENT", 5, 12.5f)), new MaterialLine("GYPSIUM", 200, 2.5f)),
-                        LocalDateTime.now(),// Assuming materials are not needed for this example
-                        UUID.fromString("b239f3d4-1c24-4a78-8dd3-3bb21f78e203")
-                ));
-        return ResponseEntity.status(HttpStatus.CREATED).body("we received the ShipArrivalRequest  everything is ok...");
+    public ResponseEntity<String> createPo(@RequestBody PurchaseOrderDto Po){
+        CreatePurchaseOrderCommand command = new CreatePurchaseOrderCommand(
+                UUID.randomUUID(),
+                Po.getBuyerId(),
+                Po.getMaterials().stream().map(material -> new MaterialLineCommand(material.getMaterial(), material.getAmountInTons(), material.getPricePerTonn())).toList(),
+                Po.getPickUpDateTime(),
+                Po.getSellerId()
+        );
+        PurchaseOrder purchaseOrder = createPurchaseOrderUseCase.createPurchaseOrder(command);
+        if (purchaseOrder == null) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Failed to create Purchase Order.");
+        }
+        return ResponseEntity.status(HttpStatus.CREATED)
+                .body("We received the purchase order, we await the pick up at "
+                        + purchaseOrder.getPickUpDateTime()
+                        + ". Your Purchase Order ID is: "
+                        + purchaseOrder.getId());
     }
 
     @PostMapping

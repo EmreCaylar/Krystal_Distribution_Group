@@ -1,5 +1,5 @@
-@PoNr = 2c2ff88e-a123-4c6f-93fe-27101a6a6536
-
+#@PoNr = 2c2ff88e-a123-4c6f-93fe-27101a6a6536
+# RUN THIS FILE MANUALLY, OTHERWISE IT WONT WORK
 ### Set password token with normal user
 
 POST http://localhost:8180/realms/MineralFlowSystem/protocol/openid-connect/token HTTP/1.1
@@ -17,11 +17,48 @@ GET http://localhost:8090/api/waterside/hello
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
+#### Create Purchase Order for ship
+#
+#POST http://localhost:8090/api/waterside/createPO?PoNr={{PoNr}}
+#Content-Type: application/json
+#Authorization: Bearer {{access_token}}
+
 ### Create Purchase Order for ship
 
 POST http://localhost:8090/api/waterside/createPO?PoNr={{PoNr}}
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+{
+  "id": "0a1d5f6c-7c9a-4e23-a3fc-bc184b1c2ac9",
+  "buyerId": "35d3f8eb-c5be-4e4f-92cd-f7c917f9330a",
+  "materials": [
+    {
+      "material": "CEMENT",
+      "amountInTons": 5,
+      "pricePerTonn": 12.5
+    },
+    {
+      "material": "GYPSIUM",
+      "amountInTons": 2,
+      "pricePerTonn": 2.5
+    }
+  ],
+  "pickUpDateTime": "2025-08-05T14:30:00",
+  "sellerId": "b239f3d4-1c24-4a78-8dd3-3bb21f78e203"
+}
+
+> {%
+    // Extract Purchase Order ID (UUID format)
+    const regex = /Purchase Order ID is: ([0-9a-fA-F-]{36})/;
+    const match = regex.exec(response.body);
+    if (match) {
+        client.global.set("PoNr", match[1]);
+        console.log("PoNr set:", match[1]);
+    } else {
+        console.log("PoNr not found");
+    }
+%}
 
 
 ### Ship docking
@@ -68,5 +105,12 @@ Authorization: Bearer {{access_token}}
 ### Status check
 
 GET http://localhost:8090/api/waterside?shippingOrderId={{ShippingOrderId}}
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
+
+### Departure
+
+POST http://localhost:8090/api/waterside/{{ShippingOrderId}}/requestDeparture
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
