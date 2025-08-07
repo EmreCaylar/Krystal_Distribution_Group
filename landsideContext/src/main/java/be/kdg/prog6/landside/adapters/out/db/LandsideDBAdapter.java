@@ -21,6 +21,7 @@ import org.springframework.stereotype.Repository;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 @Repository
@@ -56,10 +57,9 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
 
     @Override
     public DeliveryAppointment getAppointmentById(UUID appointmentId) {
-        AppointmentJPAEntity appointmentJPA = appointmentRepository.getReferenceById(appointmentId);
-
+        Optional<AppointmentJPAEntity> appointmentJPA = appointmentRepository.findById(appointmentId);
+        return appointmentJPA.map(AppointmentMapper::toDomain).orElse(null);
         // Map JPA entity to domain model
-        return AppointmentMapper.toDomain(appointmentJPA);
     }
 
     @Override

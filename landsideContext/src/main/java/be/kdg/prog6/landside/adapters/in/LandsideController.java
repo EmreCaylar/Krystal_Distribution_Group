@@ -2,6 +2,7 @@ package be.kdg.prog6.landside.adapters.in;
 
 
 import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
+import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.PayloadDeliveryTicket;
 import be.kdg.prog6.landside.ports.in.*;
 import org.springframework.http.HttpStatus;
@@ -39,16 +40,31 @@ public class LandsideController {
 
     @PostMapping("/appointment")
     public ResponseEntity<String> createAppointmentDTO(@RequestBody AppointmentDTO appointmentDTO) {
-        if (makeAppointmentUseCase.createAppointment(appointmentDTO)) {
+        DeliveryAppointment appointment = makeAppointmentUseCase.createAppointment(appointmentDTO);
+        if (appointment != null) {
             return ResponseEntity.status(HttpStatus.CREATED)
-                    .body("Appointment request was saved successfully, check back later for confirmation. If you want to check the status of your appointment, please use the GET method on /landside/appointment/{licensePlate} with your truck's license plate.");
-//            TODO: add endpoint to check appointment status
+                    .body("Appointment request was saved successfully, check back later for confirmation. If you want to check the status of your appointment, please use the GET method on /landside/appointment/" + appointment.getAppointmentId() + " with your truck's license plate.");
         } else {
             return ResponseEntity.badRequest()
                     .body("Not enough space in the warehouse for this delivery.");
         }
     }
 
+    @GetMapping("/appointment/{uuid}")
+    public ResponseEntity<String> getAppointmentStatus(@PathVariable String uuid){
+        UUID appointmentUUID;
+        try {
+            appointmentUUID = UUID.fromString(uuid); // Validate UUID format
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("Invalid shipping order ID format.");
+        }
+        boolean isConfirmed = makeAppointmentUseCase.checkAppointmentStatus(appointmentUUID);
+        if (isConfirmed) {
+            return ResponseEntity.status(HttpStatus.OK).body("Appointment found and confirmed");
+        } else {
+            return ResponseEntity.status(HttpStatus.OK).body("Appointment fetched successfully, but was not confirmed yet, check back later.");
+        }
+    }
 
     @PostMapping("/gate/truck/{licensePlate}/time/{time}")
     public ResponseEntity<String> truckArrivalAtGate(@PathVariable String licensePlate, @PathVariable LocalDateTime time){

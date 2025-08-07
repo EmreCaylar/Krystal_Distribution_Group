@@ -238,6 +238,10 @@ public class DeliveryAppointment {
         this.appointmentStatus = AppointmentStatus.CONFIRMED;
     }
 
+    public boolean isConfirmed(){
+        return this.appointmentStatus == AppointmentStatus.CONFIRMED;
+    }
+
     public boolean weightChecksOnIn(){
         return truck.getGrossWeight() == truckWeightOnArrival;
     }

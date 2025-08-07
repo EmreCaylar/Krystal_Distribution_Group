@@ -34,6 +34,19 @@ Authorization: Bearer {{access_token}}
   "truckWeightNet": 10,
   "truckWeightGross": 60
 }
+> {%
+    const match = response.body.match(/[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}/);
+    if (match) {
+        client.global.set("appointmentId", match[0]);
+    }
+%}
+
+### 3. get status
+
+GET http://localhost:8090/api/landside/appointment/{{appointmentId}}
+Content-Type: application/json
+Authorization: Bearer {{access_token}}
+
 ### 2. Truck arrival
 
 POST http://localhost:8090/api/landside/gate/truck/{{licensePlate}}/time/{{appointmentTime}}

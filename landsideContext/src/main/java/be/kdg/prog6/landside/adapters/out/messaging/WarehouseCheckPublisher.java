@@ -28,7 +28,6 @@ public class WarehouseCheckPublisher implements PublishingEvent {
 
     public static final String WAREHOUSE_AVAILABLE_SPACE_TOPIC = "warehouse.events.topic";
 
-//TODO: use appointmentEvent from landside instead of common
     @Override
     public void warehouseStorageQuery(AppointmentInformationCommand deliveryDto) {
         final String routingKey = "create.appointment";

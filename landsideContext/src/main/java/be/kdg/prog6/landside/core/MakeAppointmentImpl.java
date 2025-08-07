@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.client.RestTemplate;
 
 import java.time.LocalDateTime;
+import java.util.UUID;
 
 
 @Service
@@ -45,7 +46,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
     }
 
     @Override
-    public boolean createAppointment(AppointmentDTO appointmentDTO) {
+    public DeliveryAppointment createAppointment(AppointmentDTO appointmentDTO) {
         Truck truck = new Truck(appointmentDTO.licensePlate(), appointmentDTO.truckWeightGross(), appointmentDTO.truckWeightNet(), false);
         saveLoadedTruck.saveTruck(truck);
         DeliveryAppointment appointment = new DeliveryAppointment(truck, appointmentDTO.appointmentDateTime(), appointmentDTO.amount(), appointmentDTO.material(), AppointmentStatus.PENDING);
@@ -57,14 +58,20 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
 
         }catch (Exception e) {
             log.error("Error publishing weigh-in event: {}", e.getMessage());
-            return false;
+            return null;
         }
-        return true;
+        return appointment;
     }
 
     @Override
     public boolean amountOfAppointments(LocalDateTime dateTime) {
         return appointmentLoadAtHourPort.getAppointmentsAtHour(dateTime).size() < 40;
+    }
+
+    @Override
+    public boolean checkAppointmentStatus(UUID appointmentId) {
+        DeliveryAppointment appointment = appointmentPort.getAppointmentById(appointmentId);
+        return appointment.isConfirmed();
     }
 
     @Override
