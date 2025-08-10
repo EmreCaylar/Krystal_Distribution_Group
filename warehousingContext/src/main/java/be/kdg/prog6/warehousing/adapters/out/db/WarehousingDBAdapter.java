@@ -1,6 +1,14 @@
 package be.kdg.prog6.warehousing.adapters.out.db;
 
 import be.kdg.prog6.common.util.GenericMapper;
+import be.kdg.prog6.warehousing.adapters.out.db.entity.RawMaterialJPAEntity;
+import be.kdg.prog6.warehousing.adapters.out.db.entity.SellerJPAEntity;
+import be.kdg.prog6.warehousing.adapters.out.db.entity.WarehouseJPAActivity;
+import be.kdg.prog6.warehousing.adapters.out.db.entity.WarehouseJPAEntity;
+import be.kdg.prog6.warehousing.adapters.out.db.repository.RawMaterialRepository;
+import be.kdg.prog6.warehousing.adapters.out.db.repository.SellerRepository;
+import be.kdg.prog6.warehousing.adapters.out.db.repository.WarehouseActivityRepository;
+import be.kdg.prog6.warehousing.adapters.out.db.repository.WarehouseRepository;
 import be.kdg.prog6.warehousing.adapters.out.persistance.WarehouseMapper;
 import be.kdg.prog6.warehousing.domain.RawMaterials;
 import be.kdg.prog6.warehousing.domain.Seller;
@@ -17,7 +25,7 @@ import java.util.List;
 import java.util.Optional;
 
 @Repository
-public class WarehousingDBAdapter implements RegisterShipment, LoadMaterialsPort, WarehouseLoadPort, UpdateWarehouseStockPort, WarehouseActivityCreatePort {
+public class WarehousingDBAdapter implements RegisterShipment, LoadMaterialsPort, WarehouseLoadPort, UpdateWarehouseStockPort, WarehouseActivityCreatePort, LoadSellersPort {
 
     private static final Logger log = LoggerFactory.getLogger(WarehousingDBAdapter.class);
     private final RawMaterialRepository rawMaterialRepository;
@@ -103,5 +111,10 @@ public class WarehousingDBAdapter implements RegisterShipment, LoadMaterialsPort
         warehouseJPAActivity.setPit(warehouseActivity.dateTime());
         warehouseJPAActivity.setWarehouseAction(warehouseActivity.action());
         warehouseActivityRepository.save(warehouseJPAActivity);
+    }
+
+    @Override
+    public List<Seller> fetchAllSellers() {
+        return List.of();
     }
 }

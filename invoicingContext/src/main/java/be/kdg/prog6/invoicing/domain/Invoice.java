@@ -1,32 +1,39 @@
 package be.kdg.prog6.invoicing.domain;
 
+import java.math.BigDecimal;
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
-
 public class Invoice {
-    private UUID uuid;
-    private List<LineItem> items;
-    private float total;
+    private final UUID id;
+    private final LocalDate startDate;
+    private LocalDate endDate;
+    private boolean isPaid;
+    private final List<LineItem> lineItems = new ArrayList<>();
 
-    public Invoice(List<LineItem> items, float total) {
-        this.items = items;
-        this.total = total;
+    public Invoice(LocalDate startDate) {
+        this.id = UUID.randomUUID();
+        this.startDate = startDate;
+        this.isPaid = false;
     }
 
-    public UUID getUuid() {
-        return uuid;
+    public void addLineItem(LineItem item) {
+        this.lineItems.add(item);
     }
 
-    public void setUuid(UUID uuid) {
-        this.uuid = uuid;
+    public BigDecimal getTotal() {
+        return lineItems.stream()
+                .map(LineItem::getCharge)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    @Override
-    public String toString() {
-        return "Invoice{" +
-                "uuid=" + uuid +
-                ", items=" + items +
-                ", total=" + total +
-                '}';
+    public void markAsPaid(LocalDate paymentDate) {
+        this.isPaid = true;
+        this.endDate = paymentDate;
+    }
+
+    public boolean isPaid() {
+        return this.isPaid;
     }
 }

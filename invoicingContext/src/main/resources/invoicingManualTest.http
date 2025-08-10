@@ -13,3 +13,8 @@ client_id=landside&client_secret=UiYi1k5rjsxvWLSheggZThT68eM221pe&username=devel
 GET http://localhost:8090/api/invoicing/hello
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+### GET request check publisher
+GET http://localhost:8090/api/invoicing/calculate
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

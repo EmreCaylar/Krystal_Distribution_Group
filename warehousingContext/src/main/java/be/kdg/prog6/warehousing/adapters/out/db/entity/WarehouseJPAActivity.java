@@ -1,4 +1,4 @@
-package be.kdg.prog6.warehousing.adapters.out.db;
+package be.kdg.prog6.warehousing.adapters.out.db.entity;
 
 import be.kdg.prog6.warehousing.domain.WarehouseAction;
 import jakarta.persistence.*;

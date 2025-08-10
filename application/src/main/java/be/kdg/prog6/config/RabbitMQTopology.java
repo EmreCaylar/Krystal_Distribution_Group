@@ -114,4 +114,26 @@ public class RabbitMQTopology {
                         .with(ROUTING_KEY);
         }
 
+        public static final String SELLER_REQUEST_QUEUE = "warehousing.seller.request";
+        public static final String SELLER_EXCHANGE = "sellerExchange";
+        public static final String SELLER_REQUEST_ROUTING_KEY = "seller.request";
+
+        @Bean
+        public Queue sellerRequestQueue() {
+                return new Queue(SELLER_REQUEST_QUEUE);
+        }
+
+        @Bean
+        public TopicExchange sellerExchange() {
+                return new TopicExchange(SELLER_EXCHANGE);
+        }
+
+        @Bean
+        public Binding sellerRequestBinding() {
+                return BindingBuilder
+                        .bind(sellerRequestQueue())
+                        .to(sellerExchange())
+                        .with(SELLER_REQUEST_ROUTING_KEY);
+        }
+
 }

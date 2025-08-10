@@ -14,6 +14,8 @@ import java.util.List;
 public class RabbitWarehousingEventHandler {
     private static final String truckWeightedInQueue = "warehouse-queue";
     private static final String loadingShipQueue = "loadingShipQueue";
+    private static final String sellerRequestQueue = "warehousing.seller.request";
+
 
     private static final Logger LOGGER = LoggerFactory.getLogger(RabbitWarehousingEventHandler.class);
     private final List<EventHandler<? extends Event>> eventHandlers;
@@ -21,7 +23,7 @@ public class RabbitWarehousingEventHandler {
     public RabbitWarehousingEventHandler(List<EventHandler<? extends Event>> eventHandlers) {
         this.eventHandlers = eventHandlers;
     }
-    @RabbitListener(queues = {truckWeightedInQueue, loadingShipQueue}, messageConverter = "#{jackson2JsonMessageConverter}")
+    @RabbitListener(queues = {truckWeightedInQueue, loadingShipQueue, sellerRequestQueue}, messageConverter = "#{jackson2JsonMessageConverter}")
     public void receiveEventMessage(EventMessage eventMessage) {
         LOGGER.info(eventMessage.toString());
         eventHandlers.stream().filter(eventHandler ->
