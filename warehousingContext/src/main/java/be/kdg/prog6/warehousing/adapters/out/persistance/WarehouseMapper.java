@@ -18,7 +18,6 @@ public class WarehouseMapper {
                 new Warehouse.WarehouseUUID(
                 warehouseJPAEntity.getWarehouseUUID()),
                 warehouseJPAEntity.getCapacityInKT(),
-                warehouseJPAEntity.getCurrentStock(),
                 MaterialMapper.toDomain(warehouseJPAEntity.getMaterial()));
     }
 }

@@ -9,6 +9,7 @@ import be.kdg.prog6.warehousing.adapters.out.db.repository.RawMaterialRepository
 import be.kdg.prog6.warehousing.adapters.out.db.repository.SellerRepository;
 import be.kdg.prog6.warehousing.adapters.out.db.repository.WarehouseActivityRepository;
 import be.kdg.prog6.warehousing.adapters.out.db.repository.WarehouseRepository;
+import be.kdg.prog6.warehousing.adapters.out.persistance.SellerMapper;
 import be.kdg.prog6.warehousing.adapters.out.persistance.WarehouseMapper;
 import be.kdg.prog6.warehousing.domain.RawMaterials;
 import be.kdg.prog6.warehousing.domain.Seller;
@@ -20,9 +21,8 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
-import java.util.ArrayList;
-import java.util.List;
-import java.util.Optional;
+import java.util.*;
+import java.util.stream.Collectors;
 
 @Repository
 public class WarehousingDBAdapter implements RegisterShipment, LoadMaterialsPort, WarehouseLoadPort, UpdateWarehouseStockPort, WarehouseActivityCreatePort, LoadSellersPort {
@@ -97,6 +97,49 @@ public class WarehousingDBAdapter implements RegisterShipment, LoadMaterialsPort
         return warehouseList;
     }
 
+    @Override
+    public Map<UUID, List<Warehouse>> LoadAllAndMap() {
+        Map<UUID, List<Warehouse>> map = warehouseRepository.findAll().stream()
+                // Group by sellerId from the JPA entity
+                .collect(Collectors.groupingBy(
+                        wJpa -> wJpa.getOwnedBy().getSellerId(),
+                        Collectors.mapping(wJpa -> {
+                            // Map to domain
+                            Warehouse warehouse = WarehouseMapper.toDomain(wJpa);
+
+                            // Load activities for this warehouse
+                            List<WarehouseJPAActivity> activities = warehouseActivityRepository.findByWarehouse(warehouse.getWarehouseId().uuid());
+
+                            if (activities.isEmpty()) {
+                                return null;  // filter out later
+                            }
+
+                            // Add activities to the domain warehouse
+                            activities.forEach(activity ->
+                                    warehouse.addWarehouseActivity(
+                                            new WarehouseActivity(
+                                                    activity.getWarehouseAction(),
+                                                    activity.getAmount(),
+                                                    activity.getPit()
+                                            )
+                                    )
+                            );
+                            return warehouse;
+                        }, Collectors.toList())
+                ));
+
+// Remove warehouses with no activities (null) from the lists
+        map.replaceAll((sellerId, warehouses) ->
+                warehouses.stream()
+                        .filter(Objects::nonNull)
+                        .collect(Collectors.toList())
+        );
+
+// Remove sellers with empty warehouse lists after filtering
+        map.entrySet().removeIf(entry -> entry.getValue().isEmpty());
+return map;
+    }
+
 
     @Override
     public void updateWarehouse(Warehouse warehouse) {
@@ -115,6 +158,9 @@ public class WarehousingDBAdapter implements RegisterShipment, LoadMaterialsPort
 
     @Override
     public List<Seller> fetchAllSellers() {
-        return List.of();
+        return sellerRepository.findAll()
+            .stream()
+            .map(SellerMapper::toDomain)
+            .toList();
     }
 }

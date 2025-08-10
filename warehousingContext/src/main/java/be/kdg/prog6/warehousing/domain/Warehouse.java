@@ -8,16 +8,9 @@ import java.util.UUID;
 public class Warehouse {
     private WarehouseUUID warehouseId;
     private int capacityInKT;
-    private int currentStock;
     private ActivityWindow activityWindow = new ActivityWindow();
     private RawMaterials rawMaterials;
 
-
-    public Warehouse(WarehouseUUID warehouseId, int capacityInKT, int currentStock) {
-        this.warehouseId = warehouseId;
-        this.capacityInKT = capacityInKT;
-        this.currentStock = currentStock;
-    }
 
     public Warehouse() {
     }
@@ -28,12 +21,12 @@ public class Warehouse {
     }
 
 
-    public Warehouse(WarehouseUUID warehouseId, int capacityInKT, int currentStock, RawMaterials rawMaterials) {
+    public Warehouse(WarehouseUUID warehouseId, int capacityInKT, RawMaterials rawMaterials) {
         this.warehouseId = warehouseId;
         this.capacityInKT = capacityInKT;
-        this.currentStock = currentStock;
         this.rawMaterials = rawMaterials;
     }
+
 
     public RawMaterials getRawMaterials() {
         return rawMaterials;
@@ -59,10 +52,6 @@ public class Warehouse {
         this.capacityInKT = capacityInKT;
     }
 
-
-    public void setCurrentStock(int currentStock) {
-        this.currentStock = currentStock;
-    }
 
     // Handle stock saving
     public WarehouseActivity saveStock(double amount) {
@@ -101,7 +90,6 @@ public int getStock(){
         return "Warehouse{" +
                 "warehouseId=" + warehouseId +
                 ", capacityInKT=" + capacityInKT +
-                ", currentStock=" + currentStock +
                 '}';
     }
 

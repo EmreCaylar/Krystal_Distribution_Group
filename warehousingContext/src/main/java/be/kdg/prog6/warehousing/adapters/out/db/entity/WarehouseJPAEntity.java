@@ -15,7 +15,6 @@ public class WarehouseJPAEntity {
 
 
     private int capacityInKT;
-    private int currentStock;
 
     @ManyToOne
     @JoinColumn(name = "sellerUUID", nullable = false)
@@ -31,11 +30,6 @@ public class WarehouseJPAEntity {
 
     }
 
-    public WarehouseJPAEntity(UUID warehouseUUID, int capacityInKT, int currentStock) {
-        this.warehouseUUID = warehouseUUID;
-        this.capacityInKT = capacityInKT;
-        this.currentStock = currentStock;
-    }
 
     public UUID getWarehouseUUID() {
         return warehouseUUID;
@@ -51,14 +45,6 @@ public class WarehouseJPAEntity {
 
     public void setCapacityInKT(int capacityInKT) {
         this.capacityInKT = capacityInKT;
-    }
-
-    public int getCurrentStock() {
-        return currentStock;
-    }
-
-    public void setCurrentStock(int currentStock) {
-        this.currentStock = currentStock;
     }
 
     public SellerJPAEntity getOwnedBy() {
