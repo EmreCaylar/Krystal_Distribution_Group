@@ -14,7 +14,7 @@ public class LineItem {
     private final LocalDateTime dateOfArrival;
     private int daysOfStorage;
     private BigDecimal charge;
-    private boolean activeForStorage;
+    private boolean activeForStorage = true;
     private LocalDate endDate;
 
     public LocalDate getEndDate() {
@@ -135,6 +135,8 @@ public class LineItem {
                 ", dateOfArrival=" + dateOfArrival +
                 ", daysOfStorage=" + daysOfStorage +
                 ", charge=" + charge +
+                ", activeForStorage=" + activeForStorage +
+                ", endDate=" + endDate +
                 '}';
     }
 }

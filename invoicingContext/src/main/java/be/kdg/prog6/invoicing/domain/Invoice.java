@@ -89,11 +89,11 @@ public class Invoice {
     public String toString() {
         return "Invoice{" +
                 "id=" + id +
+                ", sellerId=" + sellerId +
                 ", startDate=" + startDate +
                 ", endDate=" + endDate +
                 ", isPaid=" + isPaid +
                 ", lineItems=" + lineItems +
-                ", sellerId=" + sellerId +
                 '}';
     }
 

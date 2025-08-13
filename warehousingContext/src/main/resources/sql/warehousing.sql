@@ -37,6 +37,3 @@ values (50, '2025-08-12 16:44:53.896000', 'b11d9986-345e-409a-9e64-c7dd9fc4a614'
 
 insert into warehousing.warehouse_activity (amount, pit, uuid, warehouse, warehouse_action)
 values (50, '2025-08-12 16:44:53.896000', 'b11d9986-345e-409a-9e64-c7dd9fc4a624', 'e48d5a0e-1b29-4f5a-99cc-3bd8f5b4a921', 'SAVED');
-
-insert into warehousing.warehouse_activity (amount, pit, uuid, warehouse, warehouse_action)
-values (25, '2025-08-12 16:44:53.896000', '43e5acdf-69ae-4ae6-a07c-56da74a2c13e', 'e48d5a0e-1b29-4f5a-99cc-3bd8f5b4a921', 'SOLD');

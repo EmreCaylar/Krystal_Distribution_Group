@@ -222,9 +222,6 @@ public class CalculateInvoiceTest {
 
         // The existing line items remain
         assertEquals(2, invoice.getLineItems().size());
-        BigDecimal expectedTotal = (BigDecimal.valueOf(amount1)
-                .multiply(BigDecimal.valueOf(3))
-                .multiply(BigDecimal.valueOf(price)));
 
         assertEquals(0, invoice.calculateTotal().compareTo(new BigDecimal(1800)),
                 "Total charge should match expected");
@@ -271,8 +268,10 @@ public class CalculateInvoiceTest {
         assertEquals(LocalDate.now().minusDays(1), invoice.getLineItems().get(0).getEndDate());
 
         // Second line item partially sold, leftover should still accrue
-        LineItem secondItem = invoice.getLineItems().get(1);
-        assertEquals(3, secondItem.getAmountInTons());
+        assertEquals(3, invoice.getLineItems().stream()
+                .filter(LineItem::isActiveForStorage)  // only include active items
+                .mapToDouble(LineItem::getAmountInTons)
+                .sum());
 
         // Check that new closed line item exists for sold part
         Optional<LineItem> closedPart = invoice.getLineItems().stream()
@@ -280,13 +279,10 @@ public class CalculateInvoiceTest {
                 .findFirst();
         assertTrue(closedPart.isPresent());
 
-        // Increment storage days and calculate charge for all line items
-        invoice.getLineItems().forEach(li -> li.incrementDaysOfStorage(warehouseDto.getPricePerTon()));
-        log.error("invoice: {}",invoice);
         // Check total
-        BigDecimal expectedTotal = invoice.calculateTotal();
-        assertEquals(new BigDecimal("1070"), expectedTotal, "Total charge should match expected");
-    }
+
+        assertEquals(0, invoice.calculateTotal().compareTo(new BigDecimal(1630)),
+                "Total charge should match expected");    }
 
 
 }

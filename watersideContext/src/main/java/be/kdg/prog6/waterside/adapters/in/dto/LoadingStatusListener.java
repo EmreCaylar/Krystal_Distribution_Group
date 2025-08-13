@@ -40,6 +40,7 @@ public class LoadingStatusListener implements EventHandler<LoadingCompletedEvent
 
     @Override
     public void handle(Event eventBody) {
+        log.error("Handling loading event completed");
         wrapUpLoadingShipUseCase.WrapUpShip((LoadingCompletedEvent) eventBody);
     }
 }
