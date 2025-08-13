@@ -1,4 +1,4 @@
-package be.kdg.prog6.invoicing.adapters.out;
+package be.kdg.prog6.invoicing.adapters.out.messaging;
 
 import be.kdg.prog6.common.events.EventHeader;
 import be.kdg.prog6.invoicing.events.SellerRequestEvent;

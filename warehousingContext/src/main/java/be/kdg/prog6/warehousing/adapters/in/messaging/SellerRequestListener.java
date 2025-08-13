@@ -41,7 +41,7 @@ public class SellerRequestListener implements EventHandler<SellerRequestEvent> {
 
     @Override
     public void handle(Event eventBody) {
-        log.error("Received request to fetch all sellers");
+        log.info("Received request to fetch all sellers");
         fetchDataForInvoicing.fetchData();
     }
 }

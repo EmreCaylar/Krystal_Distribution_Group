@@ -3,6 +3,7 @@ package be.kdg.prog6.common.events;
 
 public enum EventCatalog {
     SELLER_REQUEST("Seller Request Event"),
+    SELLER_REQUEST_ANSWER("Seller Request Event answer"),
     LOADING_SHIP_STATUS("Status of loading the materials"),
     LOADING_SHIP_REQUEST("Loading Ship Request Event"),
     DELIVERY_CREATED("Delivery Created Event"),

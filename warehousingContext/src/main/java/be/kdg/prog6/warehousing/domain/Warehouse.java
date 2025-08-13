@@ -89,7 +89,7 @@ public int getStock(){
     public String toString() {
         return "Warehouse{" +
                 "warehouseId=" + warehouseId +
-                ", capacityInKT=" + capacityInKT +
+                ", materialPrice=" + rawMaterials.getPricePerTon() +
                 '}';
     }
 

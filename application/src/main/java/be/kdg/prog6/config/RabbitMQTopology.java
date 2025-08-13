@@ -111,7 +111,7 @@ public class RabbitMQTopology {
                 return BindingBuilder
                         .bind(loadingQueue())
                         .to(loadingExchange())
-                        .with(ROUTING_KEY);
+                        .with(SELLER_WAREHOUSES);
         }
 
         public static final String SELLER_REQUEST_QUEUE = "warehousing.seller.request";
@@ -136,4 +136,29 @@ public class RabbitMQTopology {
                         .with(SELLER_REQUEST_ROUTING_KEY);
         }
 
+        public static final String INVOICING_EXCHANGE = "invoicing.exchange";
+        public static final String SELLER_WAREHOUSES_QUEUE = "seller.warehouses.queue";
+        public static final String SELLER_WAREHOUSES = "seller.warehouses";
+
+        @Bean
+        public Exchange invoicingExchange() {
+                return ExchangeBuilder.topicExchange(INVOICING_EXCHANGE)
+                        .durable(true)
+                        .build();
+        }
+
+        @Bean
+        public Queue sellerWarehousesQueue() {
+                return QueueBuilder.durable(SELLER_WAREHOUSES_QUEUE)
+                        .build();
+        }
+
+        @Bean
+        public Binding sellerWarehousesBinding(Queue sellerWarehousesQueue, Exchange invoicingExchange) {
+                return BindingBuilder
+                        .bind(sellerWarehousesQueue)
+                        .to(invoicingExchange)
+                        .with(SELLER_WAREHOUSES)
+                        .noargs();
+        }
 }

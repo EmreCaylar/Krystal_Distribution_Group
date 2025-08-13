@@ -16,6 +16,8 @@ import be.kdg.prog6.warehousing.domain.Seller;
 import be.kdg.prog6.warehousing.domain.Warehouse;
 import be.kdg.prog6.warehousing.domain.WarehouseActivity;
 import be.kdg.prog6.warehousing.events.commands.IncomingShipmentCommand;
+import be.kdg.prog6.warehousing.events.events.SellerWarehousesEvent;
+import be.kdg.prog6.warehousing.events.events.WarehouseData;
 import be.kdg.prog6.warehousing.ports.out.*;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -98,47 +100,42 @@ public class WarehousingDBAdapter implements RegisterShipment, LoadMaterialsPort
     }
 
     @Override
-    public Map<UUID, List<Warehouse>> LoadAllAndMap() {
-        Map<UUID, List<Warehouse>> map = warehouseRepository.findAll().stream()
-                // Group by sellerId from the JPA entity
-                .collect(Collectors.groupingBy(
-                        wJpa -> wJpa.getOwnedBy().getSellerId(),
-                        Collectors.mapping(wJpa -> {
-                            // Map to domain
-                            Warehouse warehouse = WarehouseMapper.toDomain(wJpa);
+    public SellerWarehousesEvent LoadAllAndMap() {
+        List<WarehouseJPAEntity> warehouseJPAs = warehouseRepository.findAll();
 
-                            // Load activities for this warehouse
-                            List<WarehouseJPAActivity> activities = warehouseActivityRepository.findByWarehouse(warehouse.getWarehouseId().uuid());
+        Map<UUID, List<WarehouseJPAActivity>> activitiesByWarehouseId =
+                warehouseActivityRepository.findAll().stream()
+                        .collect(Collectors.groupingBy(WarehouseJPAActivity::getWarehouse));
 
-                            if (activities.isEmpty()) {
-                                return null;  // filter out later
-                            }
+        Map<UUID, Map<UUID, WarehouseData>> map =
+                warehouseJPAs.stream()
+                        .map(wJpa -> {
+                            UUID warehouseId = wJpa.getWarehouseUUID();
 
-                            // Add activities to the domain warehouse
-                            activities.forEach(activity ->
-                                    warehouse.addWarehouseActivity(
-                                            new WarehouseActivity(
-                                                    activity.getWarehouseAction(),
-                                                    activity.getAmount(),
-                                                    activity.getPit()
-                                            )
-                                    )
+                            List<WarehouseActivity> activities = activitiesByWarehouseId
+                                    .getOrDefault(warehouseId, List.of())
+                                    .stream()
+                                    .map(a -> new WarehouseActivity(a.getWarehouseAction(), a.getAmount(), a.getPit()))
+                                    .toList();
+                            WarehouseData warehouseData = new WarehouseData(wJpa.getMaterial().getPricePerTon(), wJpa.getMaterial().getName(), activities);
+
+                            return Map.entry(
+                                    wJpa.getOwnedBy().getSellerId(),
+                                    Map.entry(warehouseId, warehouseData)
                             );
-                            return warehouse;
-                        }, Collectors.toList())
-                ));
+                        })
+                        .collect(Collectors.groupingBy(
+                                Map.Entry::getKey,
+                                Collectors.toMap(
+                                        e -> e.getValue().getKey(),
+                                        e -> e.getValue().getValue()
+                                )
+                        ));
 
-// Remove warehouses with no activities (null) from the lists
-        map.replaceAll((sellerId, warehouses) ->
-                warehouses.stream()
-                        .filter(Objects::nonNull)
-                        .collect(Collectors.toList())
-        );
-
-// Remove sellers with empty warehouse lists after filtering
-        map.entrySet().removeIf(entry -> entry.getValue().isEmpty());
-return map;
+        return new SellerWarehousesEvent(map);
     }
+
+
 
 
     @Override

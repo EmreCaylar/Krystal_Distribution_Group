@@ -1,0 +1,9 @@
+package be.kdg.prog6.invoicing.adapters.out.db.repository;
+
+import be.kdg.prog6.invoicing.adapters.out.db.entity.LineItemJpaEntity;
+import org.springframework.data.jpa.repository.JpaRepository;
+
+import java.util.UUID;
+
+public interface LineItemRepository extends JpaRepository<LineItemJpaEntity, UUID> {
+}

@@ -1,9 +1,11 @@
 package be.kdg.prog6.warehousing.core;
 
-import be.kdg.prog6.warehousing.domain.Seller;
 import be.kdg.prog6.warehousing.domain.Warehouse;
+import be.kdg.prog6.warehousing.domain.WarehouseActivity;
+import be.kdg.prog6.warehousing.events.events.SellerWarehousesEvent;
 import be.kdg.prog6.warehousing.ports.in.FetchDataForInvoicingUseCase;
 import be.kdg.prog6.warehousing.ports.out.LoadSellersPort;
+import be.kdg.prog6.warehousing.ports.out.PublishSellerInformationPort;
 import be.kdg.prog6.warehousing.ports.out.WarehouseLoadPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
@@ -18,16 +20,18 @@ public class FetchDataForInvoicingImpl implements FetchDataForInvoicingUseCase {
     private static final Logger log = LoggerFactory.getLogger(FetchDataForInvoicingImpl.class);
     private final LoadSellersPort sellersPort;
     private final WarehouseLoadPort warehouseLoadPort;
+    private final PublishSellerInformationPort publishSellerInformationPort;
 
-    public FetchDataForInvoicingImpl(LoadSellersPort sellersPort, WarehouseLoadPort warehouseLoadPort) {
+    public FetchDataForInvoicingImpl(LoadSellersPort sellersPort, WarehouseLoadPort warehouseLoadPort, PublishSellerInformationPort publishSellerInformationPort) {
         this.sellersPort = sellersPort;
         this.warehouseLoadPort = warehouseLoadPort;
+        this.publishSellerInformationPort = publishSellerInformationPort;
     }
 
     @Override
     public void fetchData() {
-        Map<UUID, List<Warehouse>> warehouses = warehouseLoadPort.LoadAllAndMap();
-        warehouses.forEach((uuid, warehouses1) -> warehouses1.forEach(warehouse -> log.error("warehouse with id: {} has current stock of: {}", warehouse.getWarehouseId(), warehouse.getCurrentStock())));
-
+        SellerWarehousesEvent warehouseInformation = warehouseLoadPort.LoadAllAndMap();
+        log.info("SellerWarehousEvent before publishing: {}", warehouseInformation);
+        publishSellerInformationPort.publish(warehouseInformation);
     }
 }
