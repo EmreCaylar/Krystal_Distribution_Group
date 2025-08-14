@@ -115,6 +115,7 @@ public class WarehousingDBAdapter implements RegisterShipment, LoadMaterialsPort
                             List<WarehouseActivity> activities = activitiesByWarehouseId
                                     .getOrDefault(warehouseId, List.of())
                                     .stream()
+                                    .sorted(Comparator.comparing(WarehouseJPAActivity::getPit))
                                     .map(a -> new WarehouseActivity(a.getWarehouseAction(), a.getAmount(), a.getPit()))
                                     .toList();
                             WarehouseData warehouseData = new WarehouseData(wJpa.getMaterial().getPricePerTon(), wJpa.getMaterial().getName(), activities);
