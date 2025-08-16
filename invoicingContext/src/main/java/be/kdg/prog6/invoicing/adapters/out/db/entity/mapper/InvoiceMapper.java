@@ -14,10 +14,10 @@ public class InvoiceMapper {
                 invoiceJpaEntity.getSellerId(),
                 invoiceJpaEntity.getLineItems().stream()
                         .map(LineItemMapper::toDomain)
-                        .collect(Collectors.toList()),
+                        .collect(Collectors.toSet()),
                 invoiceJpaEntity.getPurchaseOrders().stream()
                         .map(PurchaseOrderMapper::toDomain)
-                        .collect(Collectors.toList()));
+                        .collect(Collectors.toSet()));
     }
     public static InvoiceJpaEntity toJPA(Invoice invoice) {
         return new InvoiceJpaEntity(
@@ -28,10 +28,10 @@ public class InvoiceMapper {
                 invoice.getSellerId(),
                 invoice.getLineItems().stream()
                         .map(LineItemMapper::toJPA)
-                        .collect(Collectors.toList()),
+                        .collect(Collectors.toSet()),
                 invoice.getPurchaseOrderLines().stream()
                         .map(PurchaseOrderMapper::toJPA)
-                        .collect(Collectors.toList())
+                        .collect(Collectors.toSet())
         );
     }
 }

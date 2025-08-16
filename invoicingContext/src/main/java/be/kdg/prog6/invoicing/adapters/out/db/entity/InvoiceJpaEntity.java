@@ -3,8 +3,8 @@ package be.kdg.prog6.invoicing.adapters.out.db.entity;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 
 @Entity
@@ -21,11 +21,11 @@ public class InvoiceJpaEntity {
 
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "invoice_id")
-    private List<LineItemJpaEntity> lineItems = new ArrayList<>();
+    private Set<LineItemJpaEntity> lineItems = new HashSet<>();
     private UUID sellerId = null;
     @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
     @JoinColumn(name = "invoice_id") // foreign key in InvoiceLine table
-    private List<PurchaseOrderLineJpaEntity> purchaseOrders = new ArrayList<>();
+    private Set<PurchaseOrderLineJpaEntity> purchaseOrders = new HashSet<>();
 
     public InvoiceJpaEntity(UUID sellerId) {
         this.sellerId = sellerId;
@@ -50,11 +50,11 @@ public class InvoiceJpaEntity {
         this.sellerId = sellerId;
     }
 
-    public List<PurchaseOrderLineJpaEntity> getPurchaseOrders() {
+    public Set<PurchaseOrderLineJpaEntity> getPurchaseOrders() {
         return purchaseOrders;
     }
 
-    public void setPurchaseOrders(List<PurchaseOrderLineJpaEntity> purchaseOrders) {
+    public void setPurchaseOrders(Set<PurchaseOrderLineJpaEntity> purchaseOrders) {
         this.purchaseOrders = purchaseOrders;
     }
 
@@ -90,11 +90,11 @@ public class InvoiceJpaEntity {
         isPaid = paid;
     }
 
-    public List<LineItemJpaEntity> getLineItems() {
+    public Set<LineItemJpaEntity> getLineItems() {
         return lineItems;
     }
 
-    public void setLineItems(List<LineItemJpaEntity> lineItems) {
+    public void setLineItems(Set<LineItemJpaEntity> lineItems) {
         this.lineItems = lineItems;
     }
 
@@ -103,7 +103,7 @@ public class InvoiceJpaEntity {
     }
 
 
-    public InvoiceJpaEntity(UUID uuid, LocalDate startDate, LocalDate endDate, boolean isPaid, UUID sellerId, List<LineItemJpaEntity> lineItems, List<PurchaseOrderLineJpaEntity> purchaseOrders) {
+    public InvoiceJpaEntity(UUID uuid, LocalDate startDate, LocalDate endDate, boolean isPaid, UUID sellerId, Set<LineItemJpaEntity> lineItems, Set<PurchaseOrderLineJpaEntity> purchaseOrders) {
         this.uuid = uuid;
         this.startDate = startDate;
         this.endDate = endDate;

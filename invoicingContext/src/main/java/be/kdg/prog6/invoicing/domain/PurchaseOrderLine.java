@@ -84,4 +84,12 @@ public class PurchaseOrderLine {
     public void setPurchaseId(UUID purchaseId) {
         this.purchaseId = purchaseId;
     }
+
+    public BigDecimal getTotalCommission() {
+        return totalCommission;
+    }
+
+    public void setTotalCommission(BigDecimal totalCommission) {
+        this.totalCommission = totalCommission;
+    }
 }

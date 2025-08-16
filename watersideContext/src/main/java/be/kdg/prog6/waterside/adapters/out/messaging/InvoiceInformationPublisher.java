@@ -29,12 +29,14 @@ public class InvoiceInformationPublisher implements PublishPurchaseOrderPort {
     public void publishPurchaseOrderInvoiceCommand(PurchaseOrderInvoiceCommand purchaseOrderInvoiceCommand) {
         String routingKey = "invoice." + purchaseOrderInvoiceCommand.getPurchaseId() + ".purchaseorder";
 
+
         var eventHeader = EventHeader.builder()
                 .eventID(UUID.randomUUID())
                 .eventCatalog(EventCatalog.PURCHASE_ORDER_INVOICE_REQUEST) // Use correct enum value
                 .build();
 
-        log.info("Publishing PurchaseOrderInvoiceCommand to exchange: {}, with routing key: {}",
+        log.info("Publishing PurchaseOrderInvoiceCommand {} to exchange: {}, with routing key: {}",
+                purchaseOrderInvoiceCommand,
                 PURCHASEORDERINVOICEEXCHANGE, routingKey);
 
         try {

@@ -11,6 +11,7 @@ import be.kdg.prog6.invoicing.ports.out.LoadInvoicesPort;
 import be.kdg.prog6.invoicing.ports.out.PublisherSellerRequestPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.scheduling.annotation.Scheduled;
 import org.springframework.stereotype.Service;
 
 import java.time.LocalDate;
@@ -31,7 +32,10 @@ public class CalculateDailyAmountImpl implements CalculateDailyAmountUseCase {
     }
 
     @Override
+//    @Scheduled(cron = "0 0 8 * * ?", zone = "Europe/Brussels")  // runs every day at 8 AM Brussels time
+    @Scheduled(cron = "0 0 8 * * *")
     public void calculateDailyAmount() {
+        log.warn("Calculating daily amount for all sellers, requesting warehouse data...");
         sellerRequestPublisherPort.publishSellerRequest();
     }
 
@@ -56,15 +60,22 @@ public class CalculateDailyAmountImpl implements CalculateDailyAmountUseCase {
                             warehouseId, warehouseDto.getMaterial(),
                             warehouseDto.getPricePerTon(),
                             warehouseDto.getActivities());
+                    List<WarehouseActivityDto> yesterdaysActivities = new ArrayList<>();
+                    if (!loadInvoicesPort.loadAllPaidInvoices(sellerId).isEmpty()) {
+                        log.info("Found existing invoice for seller: {}", sellerId);
+                        // Filter yesterday's activities
+                        yesterdaysActivities = warehouseDto.getActivities().stream()
+                                .filter(a -> a.getDateTime().toLocalDate().isEqual(LocalDate.now().minusDays(1)))
+                                .toList();
 
-                    // Filter yesterday's activities
-                    List<WarehouseActivityDto> yesterdaysActivities = warehouseDto.getActivities().stream()
-                            .filter(a -> a.getDateTime().toLocalDate().isEqual(LocalDate.now().minusDays(1)))
-                            .toList();
-
-                    if (yesterdaysActivities.isEmpty()) {
-                        log.warn("no activities yesterday");
-                        return;
+                        if (yesterdaysActivities.isEmpty()) {
+                            log.warn("no activities yesterday");
+                            return;
+                        }
+                    } else {
+                        yesterdaysActivities = warehouseDto.getActivities().stream()
+                                .toList();
+                        log.error("No existing invoice found for seller: {}, processing all activities: {}", sellerId, yesterdaysActivities);
                     }
 
                     for (WarehouseActivityDto activity : yesterdaysActivities) {

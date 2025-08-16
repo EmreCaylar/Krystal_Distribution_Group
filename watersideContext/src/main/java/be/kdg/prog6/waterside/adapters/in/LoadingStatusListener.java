@@ -1,4 +1,4 @@
-package be.kdg.prog6.waterside.adapters.in.dto;
+package be.kdg.prog6.waterside.adapters.in;
 
 import be.kdg.prog6.common.events.EventCatalog;
 import be.kdg.prog6.waterside.events.Event;
@@ -9,8 +9,6 @@ import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Component;
-
-import be.kdg.prog6.waterside.adapters.in.EventHandler;
 
 @Component
 public class LoadingStatusListener implements EventHandler<LoadingCompletedEvent> {
@@ -40,7 +38,7 @@ public class LoadingStatusListener implements EventHandler<LoadingCompletedEvent
 
     @Override
     public void handle(Event eventBody) {
-        log.error("Handling loading event completed");
+        log.info("Handling loading event completed");
         wrapUpLoadingShipUseCase.WrapUpShip((LoadingCompletedEvent) eventBody);
     }
 }

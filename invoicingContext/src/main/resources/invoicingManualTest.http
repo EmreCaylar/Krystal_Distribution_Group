@@ -18,3 +18,8 @@ Authorization: Bearer {{access_token}}
 GET http://localhost:8090/api/invoicing/calculate
 Content-Type: application/json
 Authorization: Bearer {{access_token}}
+
+### GET current running invoice
+GET http://localhost:8090/api/invoicing/b239f3d4-1c24-4a78-8dd3-3bb21f78e203
+Content-Type: application/json
+Authorization: Bearer {{access_token}}

@@ -87,7 +87,7 @@ public class UnloadMaterialsIntoShipImpl implements UnloadMaterialsIntoShipUseCa
                 Instant.now()
         );
 
-
+        log.info("Loading completed for order {} with status: {}", eventBody.shippingOrderId(), loadingCompletedEvent);
 
         publishLoadingResult.publishLoadingResultEvent(loadingCompletedEvent);
     }

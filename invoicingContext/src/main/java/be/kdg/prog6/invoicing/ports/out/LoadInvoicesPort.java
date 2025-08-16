@@ -8,4 +8,5 @@ import java.util.UUID;
 
 public interface LoadInvoicesPort {
     Optional<Invoice> loadInvoicesForSeller(UUID sellerId);
+    List<Invoice> loadAllPaidInvoices(UUID sellerId);
 }

@@ -8,6 +8,7 @@ import be.kdg.prog6.invoicing.ports.out.SaveInvoicePort;
 import be.kdg.prog6.invoicing.ports.out.LoadInvoicesPort;
 import org.springframework.stereotype.Repository;
 
+import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
 
@@ -23,8 +24,16 @@ public class invoicingDBAdapter implements LoadInvoicesPort, SaveInvoicePort {
 
     @Override
     public Optional<Invoice> loadInvoicesForSeller(UUID sellerId) {
-        return Optional.ofNullable(invoiceRepository.findUnpaidInvoiceWithLineItems(sellerId))
+        return Optional.ofNullable(invoiceRepository.findUnpaidInvoiceWithLineItemsAndPurchaseOrders(sellerId))
                 .map(InvoiceMapper::toDomain);
+    }
+
+    @Override
+    public List<Invoice> loadAllPaidInvoices(UUID sellerId) {
+        return invoiceRepository.findAllPaidInvoices(sellerId)
+                .stream()
+                .map(InvoiceMapper::toDomain)
+                .toList();
     }
 
 

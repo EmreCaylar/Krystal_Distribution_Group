@@ -3,18 +3,18 @@ package be.kdg.prog6.invoicing.domain;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.ArrayList;
-import java.util.List;
+import java.util.HashSet;
+import java.util.Set;
 import java.util.UUID;
 public class Invoice {
     private final UUID id;
     private final LocalDate startDate;
     private LocalDate endDate;
     private boolean isPaid;
-    private List<LineItem> lineItems = new ArrayList<>();
+    private Set<LineItem> lineItems = new HashSet<>();
     private final UUID sellerId;
 
-    private List<PurchaseOrderLine> purchaseOrderLines = new ArrayList<>();
+    private Set<PurchaseOrderLine> purchaseOrderLines= new HashSet<>();
 
     public Invoice(LocalDate startDate, UUID sellerId) {
         this.id = UUID.randomUUID();
@@ -32,9 +32,15 @@ public class Invoice {
     }
 
     public BigDecimal getTotal() {
-        return lineItems.stream()
+        BigDecimal totalCharges = lineItems.stream()
                 .map(LineItem::getCharge)
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        BigDecimal totalCommissions = purchaseOrderLines.stream()
+                .map(PurchaseOrderLine::getTotalCommission)
+                .reduce(BigDecimal.ZERO, BigDecimal::add);
+
+        return totalCharges.add(totalCommissions);
     }
 
     public void addPurchaseOrderLine(PurchaseOrderLine line) {
@@ -45,15 +51,15 @@ public class Invoice {
         this.endDate = paymentDate;
     }
 
-    public void setLineItems(List<LineItem> lineItems) {
+    public void setLineItems(Set<LineItem> lineItems) {
         this.lineItems = lineItems;
     }
 
-    public List<PurchaseOrderLine> getPurchaseOrderLines() {
+    public Set<PurchaseOrderLine> getPurchaseOrderLines() {
         return purchaseOrderLines;
     }
 
-    public void setPurchaseOrderLines(List<PurchaseOrderLine> purchaseOrderLines) {
+    public void setPurchaseOrderLines(Set<PurchaseOrderLine> purchaseOrderLines) {
         this.purchaseOrderLines = purchaseOrderLines;
     }
 
@@ -61,7 +67,7 @@ public class Invoice {
         return this.isPaid;
     }
 
-    public Invoice(UUID id, LocalDate startDate, LocalDate endDate, boolean isPaid, UUID sellerId, List<LineItem> lineItems, List<PurchaseOrderLine> purchaseOrderLines) {
+    public Invoice(UUID id, LocalDate startDate, LocalDate endDate, boolean isPaid, UUID sellerId, Set<LineItem> lineItems, Set<PurchaseOrderLine> purchaseOrderLines) {
         this.id = id;
         this.startDate = startDate;
         this.endDate = endDate;
@@ -92,7 +98,7 @@ public class Invoice {
         isPaid = paid;
     }
 
-    public List<LineItem> getLineItems() {
+    public Set<LineItem> getLineItems() {
         return lineItems;
     }
 

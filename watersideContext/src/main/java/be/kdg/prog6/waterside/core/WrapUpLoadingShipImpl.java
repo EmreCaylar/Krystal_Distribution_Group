@@ -30,7 +30,7 @@ public class WrapUpLoadingShipImpl implements WrapUpLoadingShipUseCase {
     @Override
     public void WrapUpShip(LoadingCompletedEvent loadingCompletedEvent) {
         ShippingOrder shippingOrder = shippingOrderLoadPort.loadShippingOrderById(loadingCompletedEvent.shippingOrderId());
-        log.error("wrapping up loading ship with ID {}. Status: {}",
+        log.info("wrapping up loading ship with ID {}. Status: {}",
                 loadingCompletedEvent.shippingOrderId(), loadingCompletedEvent.status());
         if (loadingCompletedEvent.status() == LoadingStatus.SUCCESS) {
             shippingOrder.boatLoaded();

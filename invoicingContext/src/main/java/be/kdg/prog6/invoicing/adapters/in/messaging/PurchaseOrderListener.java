@@ -32,7 +32,7 @@ public class PurchaseOrderListener implements EventHandler<PurchaseOrderInvoiceC
     @Override
     public Event map(String eventBody) {
         try {
-            return objectMapper.readValue(eventBody, SellerWarehousesEvent.class);
+            return objectMapper.readValue(eventBody, PurchaseOrderInvoiceCommand.class);
         } catch (JsonProcessingException e) {
             throw new RuntimeException(e);
         }

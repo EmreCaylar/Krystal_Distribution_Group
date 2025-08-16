@@ -111,8 +111,9 @@ public class RabbitMQTopology {
                 return BindingBuilder
                         .bind(loadingQueue())
                         .to(loadingExchange())
-                        .with(SELLER_WAREHOUSES);
+                        .with("loading.completed");  // match publisher routing key
         }
+
 
         public static final String SELLER_REQUEST_QUEUE = "warehousing.seller.request";
         public static final String SELLER_EXCHANGE = "sellerExchange";
