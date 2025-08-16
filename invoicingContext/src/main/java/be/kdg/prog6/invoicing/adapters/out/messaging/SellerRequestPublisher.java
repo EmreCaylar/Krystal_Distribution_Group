@@ -2,19 +2,18 @@ package be.kdg.prog6.invoicing.adapters.out.messaging;
 
 import be.kdg.prog6.common.events.EventHeader;
 import be.kdg.prog6.invoicing.events.SellerRequestEvent;
-import be.kdg.prog6.invoicing.ports.out.SellerRequestPublisherPort;
+import be.kdg.prog6.invoicing.ports.out.PublisherSellerRequestPort;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.springframework.amqp.rabbit.core.RabbitTemplate;
 import be.kdg.prog6.common.events.EventCatalog;
-import be.kdg.prog6.common.events.EventHeader;
 import be.kdg.prog6.common.events.EventMessage;
 import org.springframework.stereotype.Component;
 
 import java.util.UUID;
 
 @Component
-public class SellerRequestPublisher implements SellerRequestPublisherPort {
+public class SellerRequestPublisher implements PublisherSellerRequestPort {
 
     private final RabbitTemplate rabbitTemplate;
     private final ObjectMapper objectMapper;

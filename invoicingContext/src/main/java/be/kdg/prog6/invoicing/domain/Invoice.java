@@ -1,5 +1,6 @@
 package be.kdg.prog6.invoicing.domain;
 
+
 import java.math.BigDecimal;
 import java.time.LocalDate;
 import java.util.ArrayList;
@@ -12,6 +13,8 @@ public class Invoice {
     private boolean isPaid;
     private List<LineItem> lineItems = new ArrayList<>();
     private final UUID sellerId;
+
+    private List<PurchaseOrderLine> purchaseOrderLines = new ArrayList<>();
 
     public Invoice(LocalDate startDate, UUID sellerId) {
         this.id = UUID.randomUUID();
@@ -34,22 +37,38 @@ public class Invoice {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
+    public void addPurchaseOrderLine(PurchaseOrderLine line) {
+        this.purchaseOrderLines.add(line);
+    }
     public void markAsPaid(LocalDate paymentDate) {
         this.isPaid = true;
         this.endDate = paymentDate;
+    }
+
+    public void setLineItems(List<LineItem> lineItems) {
+        this.lineItems = lineItems;
+    }
+
+    public List<PurchaseOrderLine> getPurchaseOrderLines() {
+        return purchaseOrderLines;
+    }
+
+    public void setPurchaseOrderLines(List<PurchaseOrderLine> purchaseOrderLines) {
+        this.purchaseOrderLines = purchaseOrderLines;
     }
 
     public boolean isPaid() {
         return this.isPaid;
     }
 
-    public Invoice(UUID id, LocalDate startDate, LocalDate endDate, boolean isPaid, UUID sellerId, List<LineItem> lineItems) {
+    public Invoice(UUID id, LocalDate startDate, LocalDate endDate, boolean isPaid, UUID sellerId, List<LineItem> lineItems, List<PurchaseOrderLine> purchaseOrderLines) {
         this.id = id;
         this.startDate = startDate;
         this.endDate = endDate;
         this.isPaid = isPaid;
         this.sellerId = sellerId;
         this.lineItems = lineItems;
+        this.purchaseOrderLines = purchaseOrderLines;
     }
 
 

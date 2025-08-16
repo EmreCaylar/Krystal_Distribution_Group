@@ -4,7 +4,7 @@ import be.kdg.prog6.invoicing.core.CalculateDailyAmountImpl;
 import be.kdg.prog6.invoicing.events.SellerWarehousesEvent;
 import be.kdg.prog6.invoicing.events.dto.WarehouseActivityDto;
 import be.kdg.prog6.invoicing.events.dto.WarehouseDto;
-import be.kdg.prog6.invoicing.ports.out.CreateInvoicePort;
+import be.kdg.prog6.invoicing.ports.out.SaveInvoicePort;
 import be.kdg.prog6.invoicing.ports.out.LoadInvoicesPort;
 import org.junit.jupiter.api.BeforeEach;
 
@@ -35,13 +35,13 @@ public class CalculateInvoiceTest {
     @InjectMocks
     private CalculateDailyAmountImpl calculateDailyAmount;
     @Mock
-    private CreateInvoicePort createInvoicePort;
+    private SaveInvoicePort createInvoicePort;
     @Mock
     private LoadInvoicesPort loadInvoicesPort;
 
     @BeforeEach
     void setUp() {
-        createInvoicePort = mock(CreateInvoicePort.class);
+        createInvoicePort = mock(SaveInvoicePort.class);
         loadInvoicesPort = mock(LoadInvoicesPort.class);
 
         calculateDailyAmount = new CalculateDailyAmountImpl(null, createInvoicePort, loadInvoicesPort);

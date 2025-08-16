@@ -14,6 +14,9 @@ public class InvoiceMapper {
                 invoiceJpaEntity.getSellerId(),
                 invoiceJpaEntity.getLineItems().stream()
                         .map(LineItemMapper::toDomain)
+                        .collect(Collectors.toList()),
+                invoiceJpaEntity.getPurchaseOrders().stream()
+                        .map(PurchaseOrderMapper::toDomain)
                         .collect(Collectors.toList()));
     }
     public static InvoiceJpaEntity toJPA(Invoice invoice) {
@@ -25,6 +28,9 @@ public class InvoiceMapper {
                 invoice.getSellerId(),
                 invoice.getLineItems().stream()
                         .map(LineItemMapper::toJPA)
+                        .collect(Collectors.toList()),
+                invoice.getPurchaseOrderLines().stream()
+                        .map(PurchaseOrderMapper::toJPA)
                         .collect(Collectors.toList())
         );
     }

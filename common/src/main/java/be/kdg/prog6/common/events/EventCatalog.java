@@ -2,6 +2,7 @@ package be.kdg.prog6.common.events;
 
 
 public enum EventCatalog {
+    PURCHASE_ORDER_INVOICE_REQUEST("Purchase order invoice request"),
     SELLER_REQUEST("Seller Request Event"),
     SELLER_REQUEST_ANSWER("Seller Request Event answer"),
     LOADING_SHIP_STATUS("Status of loading the materials"),

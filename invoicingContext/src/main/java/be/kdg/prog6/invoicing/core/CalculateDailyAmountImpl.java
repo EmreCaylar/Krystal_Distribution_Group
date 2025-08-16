@@ -6,9 +6,9 @@ import be.kdg.prog6.invoicing.domain.LineItem;
 import be.kdg.prog6.invoicing.events.SellerWarehousesEvent;
 import be.kdg.prog6.invoicing.events.dto.WarehouseDto;
 import be.kdg.prog6.invoicing.ports.in.CalculateDailyAmountUseCase;
-import be.kdg.prog6.invoicing.ports.out.CreateInvoicePort;
+import be.kdg.prog6.invoicing.ports.out.SaveInvoicePort;
 import be.kdg.prog6.invoicing.ports.out.LoadInvoicesPort;
-import be.kdg.prog6.invoicing.ports.out.SellerRequestPublisherPort;
+import be.kdg.prog6.invoicing.ports.out.PublisherSellerRequestPort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
@@ -20,11 +20,11 @@ import java.util.*;
 public class CalculateDailyAmountImpl implements CalculateDailyAmountUseCase {
     private static final Logger log = LoggerFactory.getLogger(CalculateDailyAmountImpl.class);
 
-    private final SellerRequestPublisherPort sellerRequestPublisherPort;
-    private final CreateInvoicePort createInvoicePort;
+    private final PublisherSellerRequestPort sellerRequestPublisherPort;
+    private final SaveInvoicePort createInvoicePort;
     private final LoadInvoicesPort loadInvoicesPort;
 
-    public CalculateDailyAmountImpl(SellerRequestPublisherPort sellerRequestPublisherPort, CreateInvoicePort createInvoicePort, LoadInvoicesPort loadInvoicesPort) {
+    public CalculateDailyAmountImpl(PublisherSellerRequestPort sellerRequestPublisherPort, SaveInvoicePort createInvoicePort, LoadInvoicesPort loadInvoicesPort) {
         this.sellerRequestPublisherPort = sellerRequestPublisherPort;
         this.createInvoicePort = createInvoicePort;
         this.loadInvoicesPort = loadInvoicesPort;

@@ -23,6 +23,9 @@ public class InvoiceJpaEntity {
     @JoinColumn(name = "invoice_id")
     private List<LineItemJpaEntity> lineItems = new ArrayList<>();
     private UUID sellerId = null;
+    @OneToMany(cascade = CascadeType.ALL, orphanRemoval = true)
+    @JoinColumn(name = "invoice_id") // foreign key in InvoiceLine table
+    private List<PurchaseOrderLineJpaEntity> purchaseOrders = new ArrayList<>();
 
     public InvoiceJpaEntity(UUID sellerId) {
         this.sellerId = sellerId;
@@ -40,6 +43,19 @@ public class InvoiceJpaEntity {
     }
 
     public InvoiceJpaEntity() {
+    }
+
+
+    public void setSellerId(UUID sellerId) {
+        this.sellerId = sellerId;
+    }
+
+    public List<PurchaseOrderLineJpaEntity> getPurchaseOrders() {
+        return purchaseOrders;
+    }
+
+    public void setPurchaseOrders(List<PurchaseOrderLineJpaEntity> purchaseOrders) {
+        this.purchaseOrders = purchaseOrders;
     }
 
     public UUID getUuid() {
@@ -87,13 +103,14 @@ public class InvoiceJpaEntity {
     }
 
 
-    public InvoiceJpaEntity(UUID uuid, LocalDate startDate, LocalDate endDate, boolean isPaid, UUID sellerId, List<LineItemJpaEntity> lineItems) {
+    public InvoiceJpaEntity(UUID uuid, LocalDate startDate, LocalDate endDate, boolean isPaid, UUID sellerId, List<LineItemJpaEntity> lineItems, List<PurchaseOrderLineJpaEntity> purchaseOrders) {
         this.uuid = uuid;
         this.startDate = startDate;
         this.endDate = endDate;
         this.isPaid = isPaid;
         this.sellerId = sellerId;
         this.lineItems = lineItems;
+        this.purchaseOrders = purchaseOrders;
     }
 }
 

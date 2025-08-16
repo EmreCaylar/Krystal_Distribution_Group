@@ -161,4 +161,21 @@ public class RabbitMQTopology {
                         .with(SELLER_WAREHOUSES)
                         .noargs();
         }
+
+        @Bean
+        public Queue invoiceQueue() {
+                return new Queue("purchase.order.invoice.queue", true);
+        }
+
+        @Bean
+        public TopicExchange invoiceExchange() {
+                return new TopicExchange("purchaseOrderInvoiceExchange");
+        }
+
+        @Bean
+        public Binding invoiceBinding(Queue invoiceQueue, TopicExchange invoiceExchange) {
+                return BindingBuilder.bind(invoiceQueue)
+                        .to(invoiceExchange)
+                        .with("invoice.*.purchaseorder");
+        }
 }
