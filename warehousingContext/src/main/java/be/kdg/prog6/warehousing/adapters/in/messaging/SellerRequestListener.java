@@ -2,9 +2,9 @@ package be.kdg.prog6.warehousing.adapters.in.messaging;
 
 import be.kdg.prog6.common.events.EventCatalog;
 import be.kdg.prog6.warehousing.adapters.in.EventHandler;
-import be.kdg.prog6.warehousing.core.FetchDataForInvoicingImpl;
 import be.kdg.prog6.warehousing.events.Event;
 import be.kdg.prog6.warehousing.events.events.SellerRequestEvent;
+import be.kdg.prog6.warehousing.ports.in.FetchDataForInvoicingUseCase;
 import com.fasterxml.jackson.core.JsonProcessingException;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;
@@ -16,9 +16,9 @@ public class SellerRequestListener implements EventHandler<SellerRequestEvent> {
 
     private static final Logger log = LoggerFactory.getLogger(SellerRequestListener.class);
     private final ObjectMapper objectMapper;
-    private final FetchDataForInvoicingImpl fetchDataForInvoicing;
+    private final FetchDataForInvoicingUseCase fetchDataForInvoicing;
 
-    public SellerRequestListener(ObjectMapper objectMapper, FetchDataForInvoicingImpl fetchDataForInvoicing) {
+    public SellerRequestListener(ObjectMapper objectMapper, FetchDataForInvoicingUseCase fetchDataForInvoicing) {
         this.objectMapper = objectMapper;
         this.fetchDataForInvoicing = fetchDataForInvoicing;
     }

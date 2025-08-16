@@ -78,7 +78,7 @@ public class CalculateInvoiceTest {
         Invoice invoice = captor.getValue();
         assertEquals(1, invoice.getLineItems().size());
 
-        LineItem li = invoice.getLineItems().get(0);
+        LineItem li = invoice.getLineItems().stream().findFirst().orElseThrow();
         assertEquals("CEMENT", li.getMaterialName());
         assertEquals(daysOfStorage, li.getDaysOfStorage());
         assertEquals(50, li.getAmountInTons());
@@ -118,7 +118,7 @@ public class CalculateInvoiceTest {
         Invoice invoice = captor.getValue();
         assertEquals(2, invoice.getLineItems().size());
 
-        LineItem li = invoice.getLineItems().get(0);
+        LineItem li = invoice.getLineItems().stream().findFirst().orElseThrow();
         assertEquals("CEMENT", li.getMaterialName());
         assertEquals(daysOfStorage, li.getDaysOfStorage());
         assertEquals(amount*2, invoice.getLineItems().stream()
@@ -265,7 +265,7 @@ public class CalculateInvoiceTest {
         Invoice invoice = captor.getValue();
 
         // First line item should be closed
-        assertEquals(LocalDate.now().minusDays(1), invoice.getLineItems().get(0).getEndDate());
+        assertEquals(LocalDate.now().minusDays(1), invoice.getLineItems().stream().findFirst().orElseThrow().getEndDate());
 
         // Second line item partially sold, leftover should still accrue
         assertEquals(3, invoice.getLineItems().stream()
