@@ -70,6 +70,7 @@ public class DeliveryAppointment {
         this.appointmentStatus = appointmentStatus;
     }
 
+
     public AppointmentStatus getAppointmentStatus() {
         return appointmentStatus;
     }

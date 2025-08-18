@@ -18,11 +18,13 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Optional;
 import java.util.UUID;
+import java.util.stream.Collectors;
 
 @Repository
 public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, TruckPort, ConveyorPort, UpdateAppointmentPort, AppointmentLoadAtHourPort, RemoveTruckPort, LoadPDTPort, UpdatePDTPort {
@@ -60,6 +62,14 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
         Optional<AppointmentJPAEntity> appointmentJPA = appointmentRepository.findById(appointmentId);
         return appointmentJPA.map(AppointmentMapper::toDomain).orElse(null);
         // Map JPA entity to domain model
+    }
+
+    @Override
+    public List<DeliveryAppointment> fetchAppointmentOnDate(LocalDate date) {
+        return appointmentRepository.findAll().stream()
+                .filter(a -> a.getDateTime().toLocalDate().equals(date))
+                .map(AppointmentMapper::toDomain)
+                .collect(Collectors.toList());
     }
 
     @Override

@@ -55,6 +55,8 @@
         - KC_DB_USERNAME=keycloak
         - KC_DB_PASSWORD=password
       command: start-dev
+      volumes:
+        - ./realm-export.json:/opt/keycloak/data/import/MineralFlowSystem-realm.json
       ports:
         - "8180:8080"
       depends_on:

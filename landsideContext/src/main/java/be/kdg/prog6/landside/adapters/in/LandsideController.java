@@ -5,12 +5,17 @@ import be.kdg.prog6.landside.adapters.out.persistance.AppointmentDTO;
 import be.kdg.prog6.landside.domain.DeliveryAppointment;
 import be.kdg.prog6.landside.domain.PayloadDeliveryTicket;
 import be.kdg.prog6.landside.ports.in.*;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.List;
 import java.util.NoSuchElementException;
 import java.util.UUID;
 
@@ -21,15 +26,17 @@ public class LandsideController {
     private final GateUseCase gateUseCase;
     private final WeighingBridgeUseCase weighingBridgeUseCase;
     private final ConveyorUseCase conveyorUseCase;
+private final GetAppointmentsUseCase getAppointmentsUseCase;
+    private static final Logger log = LoggerFactory.getLogger(LandsideController.class);
 
 
 
-
-    public LandsideController(MakeAppointmentUseCase makeAppointmentUseCase, GateUseCase gateUseCase, WeighingBridgeUseCase weighingBridgeUseCase, ConveyorUseCase conveyorUseCase) {
+    public LandsideController(MakeAppointmentUseCase makeAppointmentUseCase, GateUseCase gateUseCase, WeighingBridgeUseCase weighingBridgeUseCase, ConveyorUseCase conveyorUseCase, GetAppointmentsUseCase getAppointmentsUseCase) {
         this.makeAppointmentUseCase = makeAppointmentUseCase;
         this.gateUseCase = gateUseCase;
         this.weighingBridgeUseCase = weighingBridgeUseCase;
         this.conveyorUseCase = conveyorUseCase;
+        this.getAppointmentsUseCase = getAppointmentsUseCase;
     }
 
     @GetMapping("/hello")
@@ -40,6 +47,13 @@ public class LandsideController {
 
     @PostMapping("/appointment")
     public ResponseEntity<String> createAppointmentDTO(@RequestBody AppointmentDTO appointmentDTO) {
+        try {
+            UUID.fromString(appointmentDTO.sellerId());
+        } catch (IllegalArgumentException e) {
+            return ResponseEntity.status(HttpStatus.BAD_REQUEST)
+                    .body("Invalid appointment ID format.");
+        }
+
         DeliveryAppointment appointment = makeAppointmentUseCase.createAppointment(appointmentDTO);
         if (appointment != null) {
             return ResponseEntity.status(HttpStatus.CREATED)
@@ -49,6 +63,17 @@ public class LandsideController {
                     .body("Not enough space in the warehouse for this delivery.");
         }
     }
+
+    @GetMapping("/appointments")
+    public ResponseEntity<List<DeliveryAppointment>> getAppointmentsByDate(@RequestParam @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+        List<DeliveryAppointment> appointments = getAppointmentsUseCase.fetchAppointmentsOnDate(date);
+        if (appointments.isEmpty()) {
+            log.warn("No appointments");
+            return ResponseEntity.noContent().build();
+        }
+        return ResponseEntity.ok(appointments);
+    }
+
 
     @GetMapping("/appointment/{uuid}")
     public ResponseEntity<String> getAppointmentStatus(@PathVariable String uuid){
