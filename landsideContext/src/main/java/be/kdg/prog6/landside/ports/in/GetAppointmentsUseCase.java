@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface GetAppointmentsUseCase {
     List<DeliveryAppointment> fetchAppointmentsOnDate(LocalDate date);
+    int fetchCountOfPresentTrucks(LocalDate date);
 }

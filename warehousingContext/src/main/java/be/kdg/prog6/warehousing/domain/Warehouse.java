@@ -10,6 +10,7 @@ public class Warehouse {
     private int capacityInKT;
     private ActivityWindow activityWindow = new ActivityWindow();
     private RawMaterials rawMaterials;
+    private Seller sellerId;
 
 
     public Warehouse() {
@@ -21,12 +22,21 @@ public class Warehouse {
     }
 
 
-    public Warehouse(WarehouseUUID warehouseId, int capacityInKT, RawMaterials rawMaterials) {
+    public Warehouse(WarehouseUUID warehouseId, int capacityInKT, RawMaterials rawMaterials, Seller sellerId) {
         this.warehouseId = warehouseId;
         this.capacityInKT = capacityInKT;
         this.rawMaterials = rawMaterials;
+        this.sellerId = sellerId;
     }
 
+
+    public Seller getSellerId() {
+        return sellerId;
+    }
+
+    public void setSellerId(Seller sellerId) {
+        this.sellerId = sellerId;
+    }
 
     public RawMaterials getRawMaterials() {
         return rawMaterials;

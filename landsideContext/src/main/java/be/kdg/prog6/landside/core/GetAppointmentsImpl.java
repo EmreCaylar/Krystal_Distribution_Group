@@ -20,4 +20,10 @@ public class GetAppointmentsImpl implements GetAppointmentsUseCase {
     public List<DeliveryAppointment> fetchAppointmentsOnDate(LocalDate date) {
         return appointmentPort.fetchAppointmentOnDate(date);
     }
+
+    @Override
+    public int fetchCountOfPresentTrucks(LocalDate date) {
+        return appointmentPort.fetchAppointmentsInProgress(date).size();
+    }
+
 }

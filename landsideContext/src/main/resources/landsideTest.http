@@ -47,6 +47,13 @@ GET http://localhost:8090/api/landside/appointments?date=2025-08-18
 Accept: application/json
 Authorization: Bearer {{access_token}}
 
+
+###
+
+GET http://localhost:8090/api/landside/trucks-on-site?date=2025-08-18
+Accept: application/json
+Authorization: Bearer {{access_token}}
+
 ### 3. get status
 
 GET http://localhost:8090/api/landside/appointment/{{appointmentId}}

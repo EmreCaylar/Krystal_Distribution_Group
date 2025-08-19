@@ -73,6 +73,15 @@ public class LandsideDBAdapter implements AppointmentPort, SaveLoadedTruck, Truc
     }
 
     @Override
+    public List<DeliveryAppointment> fetchAppointmentsInProgress(LocalDate date) {
+        return appointmentRepository.findAll().stream()
+                .filter(a -> a.getDateTime().toLocalDate().equals(date))
+                .filter(AppointmentJPAEntity::isOnSite)
+                .map(AppointmentMapper::toDomain)
+                .collect(Collectors.toList());
+    }
+
+    @Override
     public List<DeliveryAppointment> getAppointmentsAtHour(LocalDateTime localDateTime) {
         List<DeliveryAppointment> list = new ArrayList<DeliveryAppointment>();
         List<AppointmentJPAEntity> jpaList = appointmentRepository.getAppointmentJPAEntitiesByDateTimeEqualsAndIsCompletedFalse(localDateTime);

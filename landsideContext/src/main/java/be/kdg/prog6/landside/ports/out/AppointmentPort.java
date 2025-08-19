@@ -13,5 +13,6 @@ public interface AppointmentPort {
     DeliveryAppointment getAppointment(Truck truck);
     DeliveryAppointment getAppointmentById(UUID appointmentId);
     List<DeliveryAppointment> fetchAppointmentOnDate(LocalDate date);
+    List<DeliveryAppointment> fetchAppointmentsInProgress(LocalDate date);
 
 }

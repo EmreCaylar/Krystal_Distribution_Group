@@ -136,7 +136,10 @@ public class WarehousingDBAdapter implements RegisterShipment, LoadMaterialsPort
         return new SellerWarehousesEvent(map);
     }
 
-
+    @Override
+    public List<Warehouse> LoadAllWarehouses() {
+        return warehouseRepository.findAll().stream().map(WarehouseMapper::toDomain).toList();
+    }
 
 
     @Override

@@ -74,6 +74,19 @@ private final GetAppointmentsUseCase getAppointmentsUseCase;
         return ResponseEntity.ok(appointments);
     }
 
+    @GetMapping("/trucks-on-site")
+    public ResponseEntity<Integer> getTrucksOnSite(
+            @RequestParam(value = "date", required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+
+        if (date == null) {
+            date = LocalDate.now();
+        }
+
+        int count = getAppointmentsUseCase.fetchCountOfPresentTrucks(date);
+        return ResponseEntity.ok(count);
+    }
+
 
     @GetMapping("/appointment/{uuid}")
     public ResponseEntity<String> getAppointmentStatus(@PathVariable String uuid){

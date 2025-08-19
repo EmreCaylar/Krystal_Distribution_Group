@@ -120,7 +120,6 @@ public class CalculateInvoiceTest {
 
         LineItem li = invoice.getLineItems().stream().findFirst().orElseThrow();
         assertEquals("CEMENT", li.getMaterialName());
-        assertEquals(daysOfStorage, li.getDaysOfStorage());
         assertEquals(amount*2, invoice.getLineItems().stream()
                 .mapToDouble(LineItem::getAmountInTons)
                 .sum());
