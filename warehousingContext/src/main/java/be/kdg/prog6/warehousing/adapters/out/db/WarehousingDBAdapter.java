@@ -138,7 +138,23 @@ public class WarehousingDBAdapter implements RegisterShipment, LoadMaterialsPort
 
     @Override
     public List<Warehouse> LoadAllWarehouses() {
-        return warehouseRepository.findAll().stream().map(WarehouseMapper::toDomain).toList();
+        List<WarehouseJPAEntity> warehouseJPA = warehouseRepository.findAll();
+        List<Warehouse> warehouseList = new ArrayList<>();
+
+        for (WarehouseJPAEntity warehouseJPAEntity : warehouseJPA) {
+            Warehouse domainWarehouse = WarehouseMapper.toDomain(warehouseJPAEntity);
+
+            // Fetch and add activity history
+            List<WarehouseJPAActivity> activities = warehouseActivityRepository.findByWarehouse(warehouseJPAEntity.getWarehouseUUID());
+            for (WarehouseJPAActivity activity : activities) {
+                domainWarehouse.addWarehouseActivity(
+                        new WarehouseActivity(activity.getWarehouseAction(), activity.getAmount(), activity.getPit())
+                );
+            }
+
+            warehouseList.add(domainWarehouse);
+        }
+        return warehouseList;
     }
 
 

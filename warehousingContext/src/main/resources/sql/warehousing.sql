@@ -37,3 +37,44 @@ values (50, '2025-08-12 16:44:53.896000', 'b11d9986-345e-409a-9e64-c7dd9fc4a614'
 
 insert into warehousing.warehouse_activity (amount, pit, uuid, warehouse, warehouse_action)
 values (50, '2025-08-12 16:44:53.896000', 'b11d9986-345e-409a-9e64-c7dd9fc4a624', 'e48d5a0e-1b29-4f5a-99cc-3bd8f5b4a921', 'SAVED');
+
+-- Insert second seller (Company 2)
+INSERT INTO warehousing.seller (selleruuid, company_name)
+VALUES (uuid_to_bin('5fd233aa-0419-497b-a945-c1b6a311cfd6'), 'Company 2');
+
+-- Insert warehouses for Company 2, same raw materials but almost full (e.g., 90% capacity)
+-- Warehouse for Gypsum
+INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, selleruuid, raw_material)
+VALUES (uuid_to_bin('54465dd3-5648-479b-bfca-9e34bac13ce9'), 500, uuid_to_bin('5fd233aa-0419-497b-a945-c1b6a311cfd6'), uuid_to_bin('E7F55B3A1C8A4C3A88F1D7F7C90791E1'));
+
+-- Warehouse for Cement
+INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, selleruuid, raw_material)
+VALUES (uuid_to_bin('029f3177-6e35-4e83-a4db-c9182c610105'), 500, uuid_to_bin('5fd233aa-0419-497b-a945-c1b6a311cfd6'), uuid_to_bin('B29E8FAF294A4C8E9B5F827F2B675E31'));
+
+-- Warehouse for Iron Ore
+INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, selleruuid, raw_material)
+VALUES (uuid_to_bin('30c1aed6-51ae-4bf0-916e-30adbee4f395'), 500, uuid_to_bin('5fd233aa-0419-497b-a945-c1b6a311cfd6'), uuid_to_bin('93BAEF651A8F4E7FAD1B1D7A8C1245D8'));
+
+-- Warehouse for Petcoke
+INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, selleruuid, raw_material)
+VALUES (uuid_to_bin('40f10c86-4c3b-40aa-8eaf-37e8e11da646'), 500, uuid_to_bin('5fd233aa-0419-497b-a945-c1b6a311cfd6'), uuid_to_bin('A3D58F4B5E8D4A7F9D2B9F8C4D812C3A'));
+
+-- Warehouse for Slag
+INSERT INTO warehousing.warehouse (warehouseuuid, capacity_inkt, selleruuid, raw_material)
+VALUES (uuid_to_bin('938b0b18-ebbf-42a7-aa9e-21ca9a8f2c89'), 500, uuid_to_bin('5fd233aa-0419-497b-a945-c1b6a311cfd6'), uuid_to_bin('D58B4A3C1F7A48399A2B7F1D3C1254E7'));
+
+-- Insert warehouse activity to simulate almost full (e.g., 450/500 KT)
+INSERT INTO warehousing.warehouse_activity (amount, pit, uuid, warehouse, warehouse_action)
+VALUES (450, '2025-08-20 12:00:00', 'a1111111-2222-3333-4444-555555555555', '54465dd3-5648-479b-bfca-9e34bac13ce9', 'SAVED');
+
+INSERT INTO warehousing.warehouse_activity (amount, pit, uuid, warehouse, warehouse_action)
+VALUES (450, '2025-08-20 12:00:00', 'b1111111-2222-3333-4444-555555555555', '029f3177-6e35-4e83-a4db-c9182c610105', 'SAVED');
+
+INSERT INTO warehousing.warehouse_activity (amount, pit, uuid, warehouse, warehouse_action)
+VALUES (450, '2025-08-20 12:00:00', 'c1111111-2222-3333-4444-555555555555', '30c1aed6-51ae-4bf0-916e-30adbee4f395', 'SAVED');
+
+INSERT INTO warehousing.warehouse_activity (amount, pit, uuid, warehouse, warehouse_action)
+VALUES (450, '2025-08-20 12:00:00', 'd1111111-2222-3333-4444-555555555555', '40f10c86-4c3b-40aa-8eaf-37e8e11da646', 'SAVED');
+
+INSERT INTO warehousing.warehouse_activity (amount, pit, uuid, warehouse, warehouse_action)
+VALUES (505, '2025-08-20 12:00:00', 'e1111111-2222-3333-4444-555555555555', '938b0b18-ebbf-42a7-aa9e-21ca9a8f2c89', 'SAVED');

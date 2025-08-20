@@ -83,6 +83,7 @@ public class WarehousingController {
         List<WarehouseDto> dtos = warehousesUseCase.getAllWarehouses().stream()
                 .map(WarehouseDtoMapper::toDto)
                 .toList();
+        log.error("dto {}", dtos);
         return ResponseEntity.ok(dtos);
     }
 }
