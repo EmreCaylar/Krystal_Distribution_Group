@@ -29,4 +29,19 @@ public class MaterialLineDTO {
     public void setPricePerTonn(float pricePerTonn) {
         this.pricePerTonn = pricePerTonn;
     }
+
+    public MaterialLineDTO(String material, int amountInTons, float pricePerTonn) {
+        this.material = material;
+        this.amountInTons = amountInTons;
+        this.pricePerTonn = pricePerTonn;
+    }
+
+    @Override
+    public String toString() {
+        return "MaterialLineDTO{" +
+                "material='" + material + '\'' +
+                ", amountInTons=" + amountInTons +
+                ", pricePerTonn=" + pricePerTonn +
+                '}';
+    }
 }

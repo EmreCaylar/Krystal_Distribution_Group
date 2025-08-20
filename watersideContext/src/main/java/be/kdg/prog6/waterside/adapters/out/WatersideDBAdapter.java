@@ -13,8 +13,11 @@ import be.kdg.prog6.waterside.ports.out.PurchaseOrderLoadPort;
 import be.kdg.prog6.waterside.ports.out.PurchaseOrderSavePort;
 import be.kdg.prog6.waterside.ports.out.ShippingOrderLoadPort;
 import be.kdg.prog6.waterside.ports.out.ShippingOrderSavePort;
+import jakarta.persistence.EntityNotFoundException;
 import org.springframework.stereotype.Repository;
 
+import java.time.LocalDate;
+import java.util.List;
 import java.util.UUID;
 
 @Repository
@@ -38,8 +41,20 @@ private final MaterialLineRepo materialLineRepo;
     }
 
     @Override
-    public ShippingOrder loadByPurchaseOrderId(UUID purchaseOrderId) {
-        return null;
+    public ShippingOrder loadByPurchaseOrderId(PurchaseOrder purchaseOrder) {
+        return shippingOrderRepo
+                .findByPurchaseOrder(PurchaseOrderMapper.toJPA(purchaseOrder))
+                .map(ShippingOrderMapper::toDomain)
+                .orElseThrow(() -> new EntityNotFoundException(
+                        "ShippingOrder not found for purchase order " + purchaseOrder.getId()
+                ));
+    }
+
+
+    @Override
+    public List<ShippingOrder> loadAllShippingOrderOnDate(LocalDate date) {
+        return shippingOrderRepo.findAll().stream()
+                .filter(po -> po.getExpectedTimeOfArrival().toLocalDate().equals(date)).map(ShippingOrderMapper::toDomain).toList();
     }
 
     @Override
@@ -53,6 +68,12 @@ private final MaterialLineRepo materialLineRepo;
         PurchaseOrderJPAEntity po = purchaseOrderRepo.findById(purchaseOrderId).orElseThrow(() ->
             new IllegalArgumentException("Purchase order not found with ID: " + purchaseOrderId));
         return PurchaseOrderMapper.toDomain(po);
+    }
+
+    @Override
+    public List<PurchaseOrder> loadAllPurchaseOrderOnDate(LocalDate date) {
+        return purchaseOrderRepo.findAll().stream()
+                .filter(po -> po.getPickUpDateTime().toLocalDate().equals(date)).map(PurchaseOrderMapper::toDomain).toList();
     }
 
     @Override

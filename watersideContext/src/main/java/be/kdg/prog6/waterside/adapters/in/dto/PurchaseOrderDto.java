@@ -51,4 +51,23 @@ public class PurchaseOrderDto {
     public void setSellerId(UUID sellerId) {
         this.sellerId = sellerId;
     }
+
+    public PurchaseOrderDto(UUID id, UUID buyerId, List<MaterialLineDTO> materials, LocalDateTime pickUpDateTime, UUID sellerId) {
+        this.id = id;
+        this.buyerId = buyerId;
+        this.materials = materials;
+        this.pickUpDateTime = pickUpDateTime;
+        this.sellerId = sellerId;
+    }
+
+    @Override
+    public String toString() {
+        return "PurchaseOrderDto{" +
+                "id=" + id +
+                ", buyerId=" + buyerId +
+                ", materials=" + materials +
+                ", pickUpDateTime=" + pickUpDateTime +
+                ", sellerId=" + sellerId +
+                '}';
+    }
 }

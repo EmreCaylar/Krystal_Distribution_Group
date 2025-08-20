@@ -1,22 +1,21 @@
 package be.kdg.prog6.waterside.adapters.in;
-import be.kdg.prog6.waterside.adapters.in.dto.OperationRequestDto;
-import be.kdg.prog6.waterside.adapters.in.dto.PurchaseOrderDto;
-import be.kdg.prog6.waterside.adapters.in.dto.ShipArrivalDto;
+import be.kdg.prog6.waterside.adapters.in.dto.*;
+import be.kdg.prog6.waterside.adapters.in.dto.mapper.ShippingOrderDtoMapper;
 import be.kdg.prog6.waterside.domain.*;
 import be.kdg.prog6.waterside.events.CreatePurchaseOrderCommand;
 import be.kdg.prog6.waterside.events.MaterialLineCommand;
 import be.kdg.prog6.waterside.events.OperationRequestCommand;
 import be.kdg.prog6.waterside.events.ShipArrivalCommand;
 import be.kdg.prog6.waterside.ports.in.*;
-import be.kdg.prog6.waterside.ports.out.PurchaseOrderSavePort;
 import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Collections;
 import java.util.List;
 import java.util.UUID;
 
@@ -29,17 +28,18 @@ public class WatersideController {
     private final ShowOrderStatusUseCase showOrderStatusUseCase;
     private final ShipDepartureUseCase shipDepartureUseCase;
     private final CreatePurchaseOrderUseCase createPurchaseOrderUseCase;
-
+    private final GetOrderUseCase getOrderUseCase;
 
     private static final Logger log = LoggerFactory.getLogger(WatersideController.class);
 
-    public WatersideController(RegisterShippingOrderUseCase shippingOrderUseCase, OperationsUseCase operationsUseCase, LoadShipUseCase loadShipUseCase, ShowOrderStatusUseCase showOrderStatusUseCase, ShipDepartureUseCase shipDepartureUseCase, CreatePurchaseOrderUseCase createPurchaseOrderUseCase) {
+    public WatersideController(RegisterShippingOrderUseCase shippingOrderUseCase, OperationsUseCase operationsUseCase, LoadShipUseCase loadShipUseCase, ShowOrderStatusUseCase showOrderStatusUseCase, ShipDepartureUseCase shipDepartureUseCase, CreatePurchaseOrderUseCase createPurchaseOrderUseCase, GetOrderUseCase getOrderUseCase) {
         this.shippingOrderUseCase = shippingOrderUseCase;
         this.operationsUseCase = operationsUseCase;
         this.loadShipUseCase = loadShipUseCase;
         this.showOrderStatusUseCase = showOrderStatusUseCase;
         this.shipDepartureUseCase = shipDepartureUseCase;
         this.createPurchaseOrderUseCase = createPurchaseOrderUseCase;
+        this.getOrderUseCase = getOrderUseCase;
     }
 
     @GetMapping("/hello")
@@ -137,6 +137,36 @@ public class WatersideController {
             return ResponseEntity.status(HttpStatus.BAD_REQUEST).body("this ship is not allowed to leave.");
         }
 
+    }
+
+    @GetMapping("/purchaseOrders")
+    public ResponseEntity<List<PurchaseOrderDto>> getPurchaseOrders(
+            @RequestParam(value = "date", required = false)
+            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate date) {
+
+        if (date == null) {
+            date = LocalDate.now();
+        }
+        List<PurchaseOrderDto> pos = getOrderUseCase.getAllPurchaseOrdersOfDate(date).stream().map(
+                po -> new PurchaseOrderDto(
+                        po.getId(),
+                        po.getBuyer().id(),
+                        po.getMaterials().stream().map(line -> new MaterialLineDTO(
+                                line.material(),
+                                line.amountInTons(),
+                                line.pricePerTonn())).toList(),
+                        po.getPickUpDateTime(),
+                        po.getSellerId()
+                        )
+        )
+                        .toList();
+        List<ShippingOrderDto> sos = getOrderUseCase.getAllShippingOrdersOfDate(date).stream().map(
+                ShippingOrderDtoMapper::toDto)
+                .toList();
+        log.error("purchase orders: {}, Shipping orders: {}", pos, sos);
+
+
+        return ResponseEntity.ok(pos);
     }
 
 }
