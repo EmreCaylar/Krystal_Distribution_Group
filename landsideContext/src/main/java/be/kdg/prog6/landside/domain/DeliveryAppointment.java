@@ -21,8 +21,9 @@ public class DeliveryAppointment {
     private boolean isOnSite = false;
     private float truckWeightOnDeparture;
     private AppointmentStatus appointmentStatus;
+    private PayloadDeliveryTicket payloadDeliveryTicket;
 
-    public DeliveryAppointment(UUID appointmentId, Truck truck, int amountToBeDelivered, String materialToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse, boolean isOnSite, float weightOnDeparture, AppointmentStatus appointmentStatus) {
+    public DeliveryAppointment(UUID appointmentId, Truck truck, int amountToBeDelivered, String materialToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse, boolean isOnSite, float weightOnDeparture, AppointmentStatus appointmentStatus, PayloadDeliveryTicket payloadDeliveryTicket) {
         this.appointmentId = appointmentId;
         this.truck = truck;
         this.amountToBeDelivered = amountToBeDelivered;
@@ -37,6 +38,7 @@ public class DeliveryAppointment {
         this.isOnSite = isOnSite;
         this.truckWeightOnDeparture = weightOnDeparture;
         this.appointmentStatus = appointmentStatus;
+        this.payloadDeliveryTicket = payloadDeliveryTicket;
     }
 
     public DeliveryAppointment(Truck truck, LocalDateTime appointmentTime, int amountToBeDelivered, String materialToBeDelivered, UUID designatedWarehouse) {
@@ -70,6 +72,13 @@ public class DeliveryAppointment {
         this.appointmentStatus = appointmentStatus;
     }
 
+    public PayloadDeliveryTicket getPayloadDeliveryTicket() {
+        return payloadDeliveryTicket;
+    }
+
+    public void setPayloadDeliveryTicket(PayloadDeliveryTicket payloadDeliveryTicket) {
+        this.payloadDeliveryTicket = payloadDeliveryTicket;
+    }
 
     public AppointmentStatus getAppointmentStatus() {
         return appointmentStatus;

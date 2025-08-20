@@ -33,7 +33,11 @@ public class AppointmentJPAEntity {
     @Enumerated(EnumType.STRING)
     private AppointmentStatus status;
 
-    public AppointmentJPAEntity(UUID appointmentId, TruckJPAEntity truckJPA, String materialToBeDelivered, int amountToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse, boolean onSite, float truckWeightOnDeparture, AppointmentStatus appointmentStatus) {
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "PDTId", referencedColumnName = "PDTId")
+    private PayloadDeliveryTicketJPAEntity payloadDeliveryTicket;
+
+    public AppointmentJPAEntity(UUID appointmentId, TruckJPAEntity truckJPA, String materialToBeDelivered, int amountToBeDelivered, LocalDateTime appointmentTime, LocalDateTime actualArrivalTime, LocalDateTime departureTime, float truckWeightOnArrival, float netWeightDelivered, boolean completed, UUID designatedWarehouse, boolean onSite, float truckWeightOnDeparture, AppointmentStatus appointmentStatus, PayloadDeliveryTicketJPAEntity payloadDeliveryTicket) {
         this.appointment = appointmentId;
         this.truck = truckJPA;
         this.material = materialToBeDelivered;
@@ -47,7 +51,8 @@ public class AppointmentJPAEntity {
         this.designatedWarehouse = designatedWarehouse;
         this.isOnSite = onSite;
         this.weightOnDeparture = truckWeightOnDeparture;
-        this.status = appointmentStatus; // <--- Set the status
+        this.status = appointmentStatus;
+        this.payloadDeliveryTicket = payloadDeliveryTicket;
     }
 
 
@@ -67,6 +72,14 @@ public class AppointmentJPAEntity {
 
     public AppointmentJPAEntity() {
 
+    }
+
+    public PayloadDeliveryTicketJPAEntity getPayloadDeliveryTicket() {
+        return payloadDeliveryTicket;
+    }
+
+    public void setPayloadDeliveryTicket(PayloadDeliveryTicketJPAEntity payloadDeliveryTicket) {
+        this.payloadDeliveryTicket = payloadDeliveryTicket;
     }
 
     public AppointmentJPAEntity(UUID appointment, LocalDateTime dateTime, TruckJPAEntity truck, String material, int amount) {

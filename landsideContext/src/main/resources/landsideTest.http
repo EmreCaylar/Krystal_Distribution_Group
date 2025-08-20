@@ -1,14 +1,14 @@
 @sellerId = "b239f3d4-1c24-4a78-8dd3-3bb21f78e203"
 @licensePlateBody = "ABC123"
 @licensePlate = ABC123
-@appointmentTimeBody= "2024-11-15T12:00:00"
-@appointmentTime= 2024-11-15T12:00:00
+@appointmentTimeBody= "2025-08-20T12:00:00"
+@appointmentTime= 2025-08-20T12:00:00
 ### Set password token with normal user
 
 POST http://localhost:8180/realms/MineralFlowSystem/protocol/openid-connect/token HTTP/1.1
 content-type: application/x-www-form-urlencoded
 
-client_id=landside&client_secret=gjuJu3vICGZPXVghdEiYEyw1zr0P36jw&username=developer&password=password&grant_type=password&scope=openid
+client_id=landside&client_secret=UiYi1k5rjsxvWLSheggZThT68eM221pe&username=developer&password=password&grant_type=password&scope=openid
 
 > {%
     client.global.set("access_token", response.body.access_token)

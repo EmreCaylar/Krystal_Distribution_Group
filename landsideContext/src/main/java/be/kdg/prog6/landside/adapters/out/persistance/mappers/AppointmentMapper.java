@@ -25,7 +25,8 @@ public class AppointmentMapper {
                     deliveryAppointment.getDesignatedWarehouse(),
                     deliveryAppointment.isOnSite(),
                     deliveryAppointment.getTruckWeightOnDeparture(),
-                    deliveryAppointment.getAppointmentStatus()
+                    deliveryAppointment.getAppointmentStatus(),
+                    deliveryAppointment.getPayloadDeliveryTicket() != null ? PayloadDeliveryTicketMapper.toJPA(deliveryAppointment.getPayloadDeliveryTicket()) : null
             );
         }
 
@@ -44,7 +45,8 @@ public class AppointmentMapper {
                     appointmentJPA.getDesignatedWarehouse(),
                     appointmentJPA.isOnSite(),
                     appointmentJPA.getWeightOnDeparture(),
-                    appointmentJPA.getStatus()
+                    appointmentJPA.getStatus(),
+                    appointmentJPA.getPayloadDeliveryTicket() != null ? PayloadDeliveryTicketMapper.toDomain(appointmentJPA.getPayloadDeliveryTicket()) : null
             );
         }
 }
