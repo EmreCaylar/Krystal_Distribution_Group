@@ -13,7 +13,6 @@ public class ShippingOrderDtoMapper {
         return new ShippingOrderDto(
                 shippingOrder.getShippingOrderId().toString(),
                 shippingOrder.getVessel(),
-                shippingOrder.getPurchaseOrder() != null ? PurchaseOrderDtoMapper.toDto(shippingOrder.getPurchaseOrder()) : null,
                 shippingOrder.getStatus() != null ? shippingOrder.getStatus().name() : null,
                 shippingOrder.isInspectionOperation(),
                 shippingOrder.isBunkeringOperation(),

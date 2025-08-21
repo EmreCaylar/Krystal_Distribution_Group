@@ -10,8 +10,18 @@ public class PurchaseOrderDto {
     private List<MaterialLineDTO> materials;
     private LocalDateTime pickUpDateTime;
     private UUID sellerId;
+    private ShippingOrderDto shippingOrderDto;
 
     // Getters and setters
+
+    public ShippingOrderDto getShippingOrderDto() {
+        return shippingOrderDto;
+    }
+
+    public void setShippingOrderDto(ShippingOrderDto shippingOrderDto) {
+        this.shippingOrderDto = shippingOrderDto;
+    }
+
     public UUID getId() {
         return id;
     }
@@ -52,12 +62,16 @@ public class PurchaseOrderDto {
         this.sellerId = sellerId;
     }
 
-    public PurchaseOrderDto(UUID id, UUID buyerId, List<MaterialLineDTO> materials, LocalDateTime pickUpDateTime, UUID sellerId) {
+    public PurchaseOrderDto(UUID id, UUID buyerId, List<MaterialLineDTO> materials, LocalDateTime pickUpDateTime, UUID sellerId, ShippingOrderDto shippingOrderDto) {
         this.id = id;
         this.buyerId = buyerId;
         this.materials = materials;
         this.pickUpDateTime = pickUpDateTime;
         this.sellerId = sellerId;
+        this.shippingOrderDto = shippingOrderDto;
+    }
+
+    public PurchaseOrderDto() {
     }
 
     @Override

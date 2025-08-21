@@ -16,8 +16,12 @@ import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
+import java.util.ArrayList;
 import java.util.List;
+import java.util.Map;
 import java.util.UUID;
+import java.util.function.Function;
+import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/waterside")
@@ -147,24 +151,33 @@ public class WatersideController {
         if (date == null) {
             date = LocalDate.now();
         }
-        List<PurchaseOrderDto> pos = getOrderUseCase.getAllPurchaseOrdersOfDate(date).stream().map(
-                po -> new PurchaseOrderDto(
-                        po.getId(),
-                        po.getBuyer().id(),
-                        po.getMaterials().stream().map(line -> new MaterialLineDTO(
-                                line.material(),
-                                line.amountInTons(),
-                                line.pricePerTonn())).toList(),
-                        po.getPickUpDateTime(),
-                        po.getSellerId()
-                        )
-        )
-                        .toList();
-        List<ShippingOrderDto> sos = getOrderUseCase.getAllShippingOrdersOfDate(date).stream().map(
-                ShippingOrderDtoMapper::toDto)
-                .toList();
-        log.error("purchase orders: {}, Shipping orders: {}", pos, sos);
+        List<PurchaseOrderDto> pos = new ArrayList<>();
 
+        List<PurchaseOrder> purchaseOrders = getOrderUseCase.getAllPurchaseOrdersOfDate(date);
+        List<ShippingOrder> shippingOrders = getOrderUseCase.getAllShippingOrdersOfDate(date);
+
+        Map<UUID, ShippingOrder> shippingOrderMap = shippingOrders.stream()
+                .collect(Collectors.toMap(
+                        so -> so.getPurchaseOrder().getId(),
+                        Function.identity()
+                ));
+
+        for (PurchaseOrder po : purchaseOrders) {
+            PurchaseOrderDto dto = new PurchaseOrderDto();
+            dto.setId(po.getId());
+            dto.setBuyerId(po.getBuyer().id());
+            dto.setMaterials(po.getMaterials().stream()
+                    .map(MaterialLineDTO::fromDomain)
+                    .collect(Collectors.toList()));
+            dto.setPickUpDateTime(po.getPickUpDateTime());
+            dto.setSellerId(po.getSellerId());
+
+            ShippingOrder shippingOrder = shippingOrderMap.get(po.getId());
+            if (shippingOrder != null) {
+                dto.setShippingOrderDto(ShippingOrderDtoMapper.toDto(shippingOrder));
+            }
+            pos.add(dto);
+        }
 
         return ResponseEntity.ok(pos);
     }

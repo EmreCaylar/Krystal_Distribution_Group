@@ -18,7 +18,8 @@ public class PurchaseOrderDtoMapper {
                         line.amountInTons(),
                         line.pricePerTonn())).toList(),
                 po.getPickUpDateTime(),
-                po.getSellerId()
+                po.getSellerId(),
+                null
         );
     }
 }

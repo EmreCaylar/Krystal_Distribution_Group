@@ -1,5 +1,7 @@
 package be.kdg.prog6.waterside.adapters.in.dto;
 
+import be.kdg.prog6.waterside.domain.MaterialLine;
+
 public class MaterialLineDTO {
     private String material;
     private int amountInTons;
@@ -43,5 +45,12 @@ public class MaterialLineDTO {
                 ", amountInTons=" + amountInTons +
                 ", pricePerTonn=" + pricePerTonn +
                 '}';
+    }
+    public static MaterialLineDTO fromDomain(MaterialLine line) {
+        return new MaterialLineDTO(
+                line.material(),
+                line.amountInTons(),
+                line.pricePerTonn()
+        );
     }
 }

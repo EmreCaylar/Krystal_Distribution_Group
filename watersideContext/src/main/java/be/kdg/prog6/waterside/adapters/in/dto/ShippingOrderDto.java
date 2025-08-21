@@ -7,7 +7,6 @@ import java.util.UUID;
 public class ShippingOrderDto {
     private String shippingOrderId;
     private UUID vessel;
-    private PurchaseOrderDto purchaseOrder;
     private String status;
 
     private boolean inspectionOperation;
@@ -23,14 +22,13 @@ public class ShippingOrderDto {
 
     public ShippingOrderDto() {}
 
-    public ShippingOrderDto(String shippingOrderId, UUID vessel, PurchaseOrderDto purchaseOrderId, String status,
+    public ShippingOrderDto(String shippingOrderId, UUID vessel, String status,
                             boolean inspectionOperation, boolean bunkeringOperation,
                             LocalDateTime expectedTimeOfArrival, LocalDateTime actualTimeOfArrival,
                             LocalDateTime expectedTimeOfDeparture, LocalDateTime actualTimeOfDeparture,
                             String inspectorSignature, LocalDateTime signatureDateTime) {
         this.shippingOrderId = shippingOrderId;
         this.vessel = vessel;
-        this.purchaseOrder = purchaseOrderId;
         this.status = status;
         this.inspectionOperation = inspectionOperation;
         this.bunkeringOperation = bunkeringOperation;
@@ -49,8 +47,6 @@ public class ShippingOrderDto {
     public UUID getVessel() { return vessel; }
     public void setVessel(UUID vessel) { this.vessel = vessel; }
 
-    public PurchaseOrderDto getPurchaseOrder() { return purchaseOrder; }
-    public void setPurchaseOrder(PurchaseOrderDto purchaseOrder) { this.purchaseOrder = purchaseOrder; }
 
     public String getStatus() { return status; }
     public void setStatus(String status) { this.status = status; }
@@ -84,7 +80,6 @@ public class ShippingOrderDto {
         return "ShippingOrderDto{" +
                 "shippingOrderId='" + shippingOrderId + '\'' +
                 ", vessel=" + vessel +
-                ", purchaseOrder=" + purchaseOrder +
                 ", status='" + status + '\'' +
                 ", inspectionOperation=" + inspectionOperation +
                 ", bunkeringOperation=" + bunkeringOperation +
