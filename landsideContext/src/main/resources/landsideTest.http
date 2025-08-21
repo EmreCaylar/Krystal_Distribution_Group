@@ -1,6 +1,6 @@
 @sellerId = "b239f3d4-1c24-4a78-8dd3-3bb21f78e203"
-@licensePlateBody = "ABC123"
-@licensePlate = ABC123
+@licensePlateBody = "ABC12345"
+@licensePlate = ABC12345
 @appointmentTimeBody= "2025-08-20T12:00:00"
 @appointmentTime= 2025-08-20T12:00:00
 ### Set password token with normal user

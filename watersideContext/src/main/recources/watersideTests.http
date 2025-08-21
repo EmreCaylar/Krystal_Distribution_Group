@@ -24,7 +24,7 @@ Content-Type: application/json
 Authorization: Bearer {{access_token}}
 
 {
-  "id": "0a1d5f6c-7c9a-4e23-a3fc-bc184b1c2ac9",
+  "id": "0a1d5f6c-7c8c-4e23-a3fc-bc184b1c2ac9",
   "buyerId": "35d3f8eb-c5be-4e4f-92cd-f7c917f9330a",
   "materials": [
     {
@@ -38,7 +38,7 @@ Authorization: Bearer {{access_token}}
       "pricePerTonn": 2.5
     }
   ],
-  "pickUpDateTime": "2025-08-20T14:30:00",
+  "pickUpDateTime": "2025-08-21T14:30:00",
   "sellerId": "b239f3d4-1c24-4a78-8dd3-3bb21f78e203"
 }
 
