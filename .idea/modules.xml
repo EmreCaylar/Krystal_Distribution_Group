@@ -3,6 +3,7 @@
   <component name="ProjectModuleManager">
     <modules>
       <module fileurl="file://$PROJECT_DIR$/.idea/modules/invoicingContext/backend.invoicingContext.test.iml" filepath="$PROJECT_DIR$/.idea/modules/invoicingContext/backend.invoicingContext.test.iml" />
+      <module fileurl="file://$PROJECT_DIR$/.idea/modules/watersideContext/backend.watersideContext.test.iml" filepath="$PROJECT_DIR$/.idea/modules/watersideContext/backend.watersideContext.test.iml" />
     </modules>
   </component>
 </project>
