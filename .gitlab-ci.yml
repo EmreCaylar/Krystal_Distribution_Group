@@ -1,0 +1,34 @@
+stages:
+  - build
+  - test
+
+variables:
+  GRADLE_OPTS: "-Dorg.gradle.jvmargs='-Xmx1024m'"
+
+before_script:
+  - export GRADLE_USER_HOME=`pwd`/.gradle
+  - chmod +x ./gradlew
+
+# Build job
+build:
+  stage: build
+  image: gradle:jdk17
+  script:
+    - ./gradlew clean build -x test
+  artifacts:
+    paths:
+      - build/libs/
+    expire_in: 1 hour
+
+# Test job
+test:
+  stage: test
+  image: gradle:jdk17
+  services:
+    - name: docker:20-dind
+      alias: docker
+  variables:
+    DOCKER_HOST: tcp://docker:2375
+    DOCKER_TLS_CERTDIR: ""
+  script:
+    - ./gradlew clean test
