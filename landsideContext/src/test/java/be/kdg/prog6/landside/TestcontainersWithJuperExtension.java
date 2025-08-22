@@ -30,9 +30,4 @@ class TestcontainersWithJuperExtension {
         assertTrue(DATABASE.isCreated());
         assertTrue(DATABASE.isRunning());
     }
-
-    @Test
-    void test2() {
-        // test talking to postgres
-    }
 }

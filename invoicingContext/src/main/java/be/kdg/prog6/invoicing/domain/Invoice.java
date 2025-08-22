@@ -3,9 +3,9 @@ package be.kdg.prog6.invoicing.domain;
 
 import java.math.BigDecimal;
 import java.time.LocalDate;
-import java.util.HashSet;
-import java.util.Set;
-import java.util.UUID;
+import java.time.LocalDateTime;
+import java.util.*;
+
 public class Invoice {
     private final UUID id;
     private final LocalDate startDate;
@@ -61,6 +61,41 @@ public class Invoice {
 
     public void setPurchaseOrderLines(Set<PurchaseOrderLine> purchaseOrderLines) {
         this.purchaseOrderLines = purchaseOrderLines;
+    }
+    public void addMaterial(String material, double amount, LocalDateTime date, int pricePerTon) {
+        LineItem li = new LineItem(material, amount, date, pricePerTon);
+        this.addLineItem(li);
+    }
+
+    public void sellMaterial(String material, double amount, LocalDateTime date, int pricePerTon) {
+        double remainingToSell = amount;
+
+        List<LineItem> openItems = this.lineItems.stream()
+                .filter(li -> li.getEndDate() == null &&
+                        li.getMaterialName().equalsIgnoreCase(material))
+                .sorted(Comparator.comparing(LineItem::getDateOfArrival)) // FIFO
+                .toList();
+
+        for (LineItem openItem : openItems) {
+            if (remainingToSell <= 0) break;
+
+            double available = openItem.getAmountInTons();
+
+            if (available <= remainingToSell) {
+                // Sell full line
+                openItem.closeLine(date.toLocalDate());
+                remainingToSell -= available;
+            } else {
+                // Partial sell: close old line and create leftover
+                openItem.closeLine(date.toLocalDate());
+                double leftover = available - remainingToSell;
+
+                LineItem newLine = new LineItem(material, leftover, date, pricePerTon);
+                this.addLineItem(newLine);
+
+                remainingToSell = 0;
+            }
+        }
     }
 
     public boolean isPaid() {

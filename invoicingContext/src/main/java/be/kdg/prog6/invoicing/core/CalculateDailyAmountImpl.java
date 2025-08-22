@@ -32,7 +32,6 @@ public class CalculateDailyAmountImpl implements CalculateDailyAmountUseCase {
     }
 
     @Override
-//    @Scheduled(cron = "0 0 8 * * ?", zone = "Europe/Brussels")  // runs every day at 8 AM Brussels time
     @Scheduled(cron = "0 0 8 * * *")
     public void calculateDailyAmount() {
         log.warn("Calculating daily amount for all sellers, requesting warehouse data...");
@@ -40,176 +39,56 @@ public class CalculateDailyAmountImpl implements CalculateDailyAmountUseCase {
     }
 
     @Override
-    public void processReceivedData(SellerWarehousesEvent eventBody) {
-        Map<UUID, Map<UUID, WarehouseDto>> sellerWarehouses = eventBody.getSellerWarehouses();
-        if (sellerWarehouses == null) {
+    public void processReceivedData(SellerWarehousesEvent event) {
+        if (event.getSellerWarehouses() == null) {
             log.warn("Seller warehouses map is null!");
             return;
         }
 
-        sellerWarehouses.forEach((sellerId, warehouses) -> {
-            // Load existing invoice or create new one
-            Optional<Invoice> optionalInvoice = loadInvoicesPort.loadInvoicesForSeller(sellerId);
-            Invoice invoice;
-            if (optionalInvoice.isPresent()) {
-                invoice = optionalInvoice.get();
-                log.info("Processing seller: {}, invoice: {}", sellerId, invoice);
+        event.getSellerWarehouses().forEach((sellerId, warehouses) -> {
+            Invoice invoice = loadInvoicesPort.loadInvoicesForSeller(sellerId)
+                    .orElseGet(() -> new Invoice(LocalDate.now(), sellerId));
 
-                warehouses.forEach((warehouseId, warehouseDto) -> {
-                    log.info("Warehouse {}, material: {}, cost per day {}, activities {}",
-                            warehouseId, warehouseDto.getMaterial(),
-                            warehouseDto.getPricePerTon(),
-                            warehouseDto.getActivities());
-                    List<WarehouseActivityDto> yesterdaysActivities = new ArrayList<>();
-                    if (!loadInvoicesPort.loadAllPaidInvoices(sellerId).isEmpty()) {
-                        log.info("Found existing invoice for seller: {}", sellerId);
-                        // Filter yesterday's activities
-                        yesterdaysActivities = warehouseDto.getActivities().stream()
-                                .filter(a -> a.getDateTime().toLocalDate().isEqual(LocalDate.now().minusDays(1)))
-                                .toList();
+            warehouses.values().forEach(warehouse -> {
+                List<WarehouseActivityDto> activities = getRelevantActivities(sellerId, warehouse);
 
-                        if (yesterdaysActivities.isEmpty()) {
-                            log.warn("no activities yesterday");
-                            return;
-                        }
-                    } else {
-                        yesterdaysActivities = warehouseDto.getActivities().stream()
-                                .toList();
-                        log.error("No existing invoice found for seller: {}, processing all activities: {}", sellerId, yesterdaysActivities);
-                    }
+                if (activities.isEmpty()) {
+                    log.warn("No relevant activities for seller {} in warehouse {}", sellerId, warehouse.getMaterial());
+                    return;
+                }
 
-                    for (WarehouseActivityDto activity : yesterdaysActivities) {
-                        if ("SAVED".equalsIgnoreCase(activity.getAction())) {
-                            // Add new line item starting yesterday
-                            LineItem li = new LineItem(
-                                    warehouseDto.getMaterial(),
-                                    activity.getAmount(),
-                                    activity.getDateTime(),
-                                    warehouseDto.getPricePerTon()
-                            );
-                            invoice.addLineItem(li);
-                            log.info("Added SAVED line item: {} tons of {}", activity.getAmount(), warehouseDto.getMaterial());
+                activities.forEach(activity -> processActivity(invoice, warehouse, activity));
+            });
 
-                        } else if ("SOLD".equalsIgnoreCase(activity.getAction())) {
-                            double remainingToSell = activity.getAmount();
-
-                            // Get open (no endDate) items for same material, oldest first
-                            List<LineItem> openItems = invoice.getLineItems().stream()
-                                    .filter(li -> li.getEndDate() == null &&
-                                            li.getMaterialName().equalsIgnoreCase(warehouseDto.getMaterial()))
-                                    .sorted(Comparator.comparing(LineItem::getDateOfArrival))
-                                    .toList();
-
-                            while (remainingToSell != 0) {
-                                for (LineItem openItem : openItems) {
-                                    if (remainingToSell <= 0) break;
-
-                                    double amountRemainingInStorage = openItem.getAmountInTons();
-                                    if (amountRemainingInStorage <= remainingToSell) {
-                                        // Fully sell this item → close it
-                                        openItem.closeLine(activity.getDateTime().toLocalDate());
-                                        remainingToSell -= amountRemainingInStorage;
-                                        log.info("Closed full line item: {} tons of {}", amountRemainingInStorage, warehouseDto.getMaterial());
-                                    } else {
-                                        double leftover = amountRemainingInStorage - remainingToSell;
-
-                                        openItem.closeLine(activity.getDateTime().toLocalDate());
-
-                                        // Closed sold part
-                                        LineItem newLine = new LineItem(
-                                                openItem.getMaterialName(),
-                                                leftover,
-                                                activity.getDateTime(),
-                                                warehouseDto.getPricePerTon()
-                                        );
-                                        invoice.addLineItem(newLine);
-
-                                        log.info("Partially sold {} tons of {}, leftover {} tons still accruing",
-                                                remainingToSell, warehouseDto.getMaterial(), leftover);
-
-                                        remainingToSell = 0;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                });
-
-            }else {
-                log.warn("No invoice was found, creating one...");
-                // No existing invoice → create new one
-                invoice = new Invoice(LocalDate.now(), sellerId);
-                log.info("Created new invoice for seller: {}", sellerId);
-
-                warehouses.forEach((warehouseId, warehouseDto) -> {
-                    log.info("Warehouse {}, material: {}, cost per day {}, activities {}",
-                            warehouseId, warehouseDto.getMaterial(),
-                            warehouseDto.getPricePerTon(),
-                            warehouseDto.getActivities());
-
-                    for (WarehouseActivityDto activity : warehouseDto.getActivities()) {  // process all activities
-                        if ("SAVED".equalsIgnoreCase(activity.getAction())) {
-                            LineItem li = new LineItem(
-                                    warehouseDto.getMaterial(),
-                                    activity.getAmount(),
-                                    activity.getDateTime(),
-                                    warehouseDto.getPricePerTon()
-                            );
-                            invoice.addLineItem(li);
-                            log.info("Added SAVED line item: {} tons of {}", activity.getAmount(), warehouseDto.getMaterial());
-
-                        } else if ("SOLD".equalsIgnoreCase(activity.getAction())) {
-                            double remainingToSell = activity.getAmount();
-
-                            // Get open items (will be empty if this is first invoice)
-                            List<LineItem> openItems = invoice.getLineItems().stream()
-                                    .filter(li -> li.getEndDate() == null &&
-                                            li.getMaterialName().equalsIgnoreCase(warehouseDto.getMaterial()))
-                                    .sorted(Comparator.comparing(LineItem::getDateOfArrival))
-                                    .toList();
-
-                            if (openItems.isEmpty()) {
-                                log.warn("Sold {} tons of {} but no open inventory exists yet", remainingToSell, warehouseDto.getMaterial());
-                                // Optional: could create negative lines or skip
-                                continue;
-                            }
-
-                            while (remainingToSell != 0) {
-                                for (LineItem openItem : openItems) {
-                                    if (remainingToSell <= 0) break;
-
-                                    double amountRemainingInStorage = openItem.getAmountInTons();
-                                    if (amountRemainingInStorage <= remainingToSell) {
-                                        openItem.closeLine(activity.getDateTime().toLocalDate());
-                                        remainingToSell -= amountRemainingInStorage;
-                                        log.info("Closed full line item: {} tons of {}", amountRemainingInStorage, warehouseDto.getMaterial());
-                                    } else {
-                                        double leftover = amountRemainingInStorage - remainingToSell;
-                                        openItem.closeLine(activity.getDateTime().toLocalDate());
-
-                                        LineItem newLine = new LineItem(
-                                                openItem.getMaterialName(),
-                                                leftover,
-                                                activity.getDateTime(),
-                                                warehouseDto.getPricePerTon()
-                                        );
-                                        invoice.addLineItem(newLine);
-
-                                        log.info("Partially sold {} tons of {}, leftover {} tons still accruing",
-                                                remainingToSell, warehouseDto.getMaterial(), leftover);
-
-                                        remainingToSell = 0;
-                                    }
-                                }
-                            }
-                        }
-                    }
-                });
-            }
-            log.error("invoice: {}, total: {}", invoice, invoice.calculateTotal());
-            // Persist updated invoice
+            log.info("Processed invoice for seller {}: total={}", sellerId, invoice.calculateTotal());
             createInvoicePort.saveInvoice(invoice);
         });
     }
+    private List<WarehouseActivityDto> getRelevantActivities(UUID sellerId, WarehouseDto warehouse) {
+        boolean hasPaidInvoices = !loadInvoicesPort.loadAllPaidInvoices(sellerId).isEmpty();
+        LocalDate yesterday = LocalDate.now().minusDays(1);
+
+        return warehouse.getActivities().stream()
+                .filter(a -> !hasPaidInvoices || a.getDateTime().toLocalDate().isEqual(yesterday))
+                .toList();
+    }
+    private void processActivity(Invoice invoice, WarehouseDto warehouse, WarehouseActivityDto activity) {
+        switch (activity.getAction().toUpperCase()) {
+            case "SAVED" -> invoice.addMaterial(
+                    warehouse.getMaterial(),
+                    activity.getAmount(),
+                    activity.getDateTime(),
+                    warehouse.getPricePerTon()
+            );
+            case "SOLD" -> invoice.sellMaterial(
+                    warehouse.getMaterial(),
+                    activity.getAmount(),
+                    activity.getDateTime(),
+                    warehouse.getPricePerTon()
+            );
+            default -> log.warn("Unknown action: {}", activity.getAction());
+        }
+    }
+
 
 }
