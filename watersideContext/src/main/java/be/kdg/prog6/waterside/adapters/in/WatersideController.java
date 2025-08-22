@@ -1,6 +1,5 @@
 package be.kdg.prog6.waterside.adapters.in;
 import be.kdg.prog6.waterside.adapters.in.dto.*;
-import be.kdg.prog6.waterside.adapters.in.dto.mapper.ShippingOrderDtoMapper;
 import be.kdg.prog6.waterside.domain.*;
 import be.kdg.prog6.waterside.events.CreatePurchaseOrderCommand;
 import be.kdg.prog6.waterside.events.MaterialLineCommand;
@@ -14,14 +13,11 @@ import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import be.kdg.prog6.waterside.events.PurchaseOrderDto;
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.ArrayList;
 import java.util.List;
-import java.util.Map;
 import java.util.UUID;
-import java.util.function.Function;
-import java.util.stream.Collectors;
 
 @RestController
 @RequestMapping("/waterside")

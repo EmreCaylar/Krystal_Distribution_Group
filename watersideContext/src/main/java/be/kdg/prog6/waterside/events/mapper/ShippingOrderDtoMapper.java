@@ -1,9 +1,8 @@
-package be.kdg.prog6.waterside.adapters.in.dto.mapper;
+package be.kdg.prog6.waterside.events.mapper;
 
-import be.kdg.prog6.waterside.adapters.in.dto.ShippingOrderDto;
-import be.kdg.prog6.waterside.adapters.out.persistance.mappers.PurchaseOrderMapper;
+
 import be.kdg.prog6.waterside.domain.ShippingOrder;
-import be.kdg.prog6.waterside.domain.ShippingOrderStatus;
+import be.kdg.prog6.waterside.events.ShippingOrderDto;
 
 public class ShippingOrderDtoMapper {
 

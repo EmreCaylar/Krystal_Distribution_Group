@@ -1,6 +1,6 @@
 package be.kdg.prog6.waterside.ports.in;
 
-import be.kdg.prog6.waterside.adapters.in.dto.PurchaseOrderDto;
+import be.kdg.prog6.waterside.events.PurchaseOrderDto;
 import be.kdg.prog6.waterside.domain.PurchaseOrder;
 import be.kdg.prog6.waterside.domain.ShippingOrder;
 import org.springframework.cglib.core.Local;

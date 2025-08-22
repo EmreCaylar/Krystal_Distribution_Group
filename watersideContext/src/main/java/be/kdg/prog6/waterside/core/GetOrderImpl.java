@@ -1,8 +1,8 @@
 package be.kdg.prog6.waterside.core;
 
-import be.kdg.prog6.waterside.adapters.in.dto.MaterialLineDTO;
-import be.kdg.prog6.waterside.adapters.in.dto.PurchaseOrderDto;
-import be.kdg.prog6.waterside.adapters.in.dto.mapper.ShippingOrderDtoMapper;
+import be.kdg.prog6.waterside.events.MaterialLineDTO;
+import be.kdg.prog6.waterside.events.PurchaseOrderDto;
+import be.kdg.prog6.waterside.events.mapper.ShippingOrderDtoMapper;
 import be.kdg.prog6.waterside.domain.PurchaseOrder;
 import be.kdg.prog6.waterside.domain.ShippingOrder;
 import be.kdg.prog6.waterside.ports.in.GetOrderUseCase;
