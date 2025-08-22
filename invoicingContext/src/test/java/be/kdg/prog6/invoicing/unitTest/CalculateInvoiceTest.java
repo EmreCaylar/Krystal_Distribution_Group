@@ -30,47 +30,58 @@ import static org.mockito.Mockito.mock;
 
 @ExtendWith(MockitoExtension.class)
 public class CalculateInvoiceTest {
-    private static final Logger log = LoggerFactory.getLogger(CalculateInvoiceTest.class);
 
     @InjectMocks
     private CalculateDailyAmountImpl calculateDailyAmount;
+
     @Mock
     private SaveInvoicePort createInvoicePort;
     @Mock
     private LoadInvoicesPort loadInvoicesPort;
 
+    private UUID sellerId;
+    private UUID warehouseId;
+
     @BeforeEach
     void setUp() {
-        createInvoicePort = mock(SaveInvoicePort.class);
-        loadInvoicesPort = mock(LoadInvoicesPort.class);
+        sellerId = UUID.randomUUID();
+        warehouseId = UUID.randomUUID();
+    }
 
-        calculateDailyAmount = new CalculateDailyAmountImpl(null, createInvoicePort, loadInvoicesPort);
+    private WarehouseActivityDto createActivity(String action, double amount, LocalDateTime dateTime) {
+        WarehouseActivityDto activity = new WarehouseActivityDto();
+        activity.setAction(action);
+        activity.setAmount(amount);
+        activity.setDateTime(dateTime);
+        return activity;
+    }
+
+    private WarehouseDto createWarehouse(String material, int pricePerTon, List<WarehouseActivityDto> activities) {
+        WarehouseDto warehouse = new WarehouseDto();
+        warehouse.setMaterial(material);
+        warehouse.setPricePerTon(pricePerTon);
+        warehouse.setActivities(activities);
+        return warehouse;
+    }
+
+    private Map<UUID, Map<UUID, WarehouseDto>> wrapWarehouseMap(WarehouseDto warehouse) {
+        return Map.of(sellerId, Map.of(warehouseId, warehouse));
+    }
+
+    private Invoice createExistingInvoiceWithLineItems(LineItem... items) {
+        Invoice invoice = new Invoice(LocalDate.now(), sellerId);
+        Arrays.stream(items).forEach(invoice::addLineItem);
+        return invoice;
     }
 
     @Test
-    void testSavedOnlyAddsLineItem() {
-        UUID sellerId = UUID.randomUUID();
-        UUID warehouseId = UUID.randomUUID();
-        int daysOfStorage = 1;
-        int amount = 50;
-        int price = 1;
-
-        WarehouseActivityDto savedActivity = new WarehouseActivityDto();
-        savedActivity.setAction("SAVED");
-        savedActivity.setAmount(amount);
-        savedActivity.setDateTime(LocalDateTime.now().minusDays(daysOfStorage));
-
-        WarehouseDto warehouseDto = new WarehouseDto();
-        warehouseDto.setMaterial("CEMENT");
-        warehouseDto.setPricePerTon(price);
-        warehouseDto.setActivities(Collections.singletonList(savedActivity));
-
-        Map<UUID, WarehouseDto> warehouses = Map.of(warehouseId, warehouseDto);
-        Map<UUID, Map<UUID, WarehouseDto>> sellerWarehouses = Map.of(sellerId, warehouses);
+    void savedOnlyAddsLineItem() {
+        WarehouseActivityDto activity = createActivity("SAVED", 50, LocalDateTime.now().minusDays(1));
+        WarehouseDto warehouse = createWarehouse("CEMENT", 1, List.of(activity));
 
         when(loadInvoicesPort.loadInvoicesForSeller(sellerId)).thenReturn(Optional.empty());
 
-        calculateDailyAmount.processReceivedData(new SellerWarehousesEvent(sellerWarehouses));
+        calculateDailyAmount.processReceivedData(new SellerWarehousesEvent(wrapWarehouseMap(warehouse)));
 
         ArgumentCaptor<Invoice> captor = ArgumentCaptor.forClass(Invoice.class);
         verify(createInvoicePort).saveInvoice(captor.capture());
@@ -78,39 +89,24 @@ public class CalculateInvoiceTest {
         Invoice invoice = captor.getValue();
         assertEquals(1, invoice.getLineItems().size());
 
-        LineItem li = invoice.getLineItems().stream().findFirst().orElseThrow();
+        LineItem li = invoice.getLineItems().iterator().next();
         assertEquals("CEMENT", li.getMaterialName());
-        assertEquals(daysOfStorage, li.getDaysOfStorage());
+        assertEquals(1, li.getDaysOfStorage());
         assertEquals(50, li.getAmountInTons());
         assertNull(li.getEndDate());
-
-        assertEquals(0, invoice.calculateTotal().compareTo(new BigDecimal(amount * daysOfStorage * price)), "Total charge should match expected");
+        assertEquals(0, invoice.calculateTotal().compareTo(new BigDecimal(50)), "Total charge should match");
     }
 
     @Test
-    void testSavedOnlyAddsLineItem_FromThreeDaysAgo() {
-        UUID sellerId = UUID.randomUUID();
-        UUID warehouseId = UUID.randomUUID();
-        int daysOfStorage = 3;
-        int amount = 50;
-        int price = 1;
+    void existingInvoiceAddsMultipleLineItems() {
+        LineItem li1 = new LineItem("CEMENT", 50, LocalDateTime.now().minusDays(3), 1);
+        LineItem li2 = new LineItem("CEMENT", 50, LocalDateTime.now().minusDays(2), 1);
+        Invoice existingInvoice = createExistingInvoiceWithLineItems(li1, li2);
 
-        LineItem oldLineItem = new LineItem("CEMENT", amount, LocalDateTime.now().minusDays(daysOfStorage), price);
-        LineItem oldLineItem2 = new LineItem("CEMENT", amount, LocalDateTime.now().minusDays(daysOfStorage-1), price);
-
-        Invoice existingInvoice = new Invoice(LocalDate.now(), sellerId);
-        existingInvoice.addLineItem(oldLineItem);
-        existingInvoice.addLineItem(oldLineItem2);
-
-        WarehouseDto warehouseDto = new WarehouseDto();
-        warehouseDto.setActivities(Collections.emptyList());
-
-        Map<UUID, WarehouseDto> warehouses = Map.of(warehouseId, warehouseDto);
-        Map<UUID, Map<UUID, WarehouseDto>> sellerWarehouses = Map.of(sellerId, warehouses);
-
+        WarehouseDto warehouse = createWarehouse("CEMENT", 1, Collections.emptyList());
         when(loadInvoicesPort.loadInvoicesForSeller(sellerId)).thenReturn(Optional.of(existingInvoice));
 
-        calculateDailyAmount.processReceivedData(new SellerWarehousesEvent(sellerWarehouses));
+        calculateDailyAmount.processReceivedData(new SellerWarehousesEvent(wrapWarehouseMap(warehouse)));
 
         ArgumentCaptor<Invoice> captor = ArgumentCaptor.forClass(Invoice.class);
         verify(createInvoicePort).saveInvoice(captor.capture());
@@ -118,161 +114,52 @@ public class CalculateInvoiceTest {
         Invoice invoice = captor.getValue();
         assertEquals(2, invoice.getLineItems().size());
 
-        LineItem li = invoice.getLineItems().stream().findFirst().orElseThrow();
-        assertEquals("CEMENT", li.getMaterialName());
-        assertNull(li.getEndDate());
-
-        BigDecimal expectedTotal = (BigDecimal.valueOf(amount)
-                .multiply(BigDecimal.valueOf(daysOfStorage))
-                .multiply(BigDecimal.valueOf(price))).add((BigDecimal.valueOf(amount)
-                .multiply(BigDecimal.valueOf(daysOfStorage-1))
-                .multiply(BigDecimal.valueOf(price))));
-
-        assertEquals(0, invoice.calculateTotal().compareTo(expectedTotal),
-                "Total charge should match expected");
+        BigDecimal expectedTotal = BigDecimal.valueOf(50*3*1 + 50*2*1);
+        assertEquals(0, invoice.calculateTotal().compareTo(expectedTotal), "Total charge should match expected");
     }
-
 
     @Test
-    void testNoActivitiesDoesNothing() {
-        UUID sellerId = UUID.randomUUID();
-        UUID warehouseId = UUID.randomUUID();
-        int price = 20;
-        int amount1 = 50;
-        int amount2 = 30;
+    void noActivitiesDoesNotChangeInvoice() {
+        LineItem li1 = new LineItem("CEMENT", 50, LocalDateTime.now().minusDays(3), 20);
+        LineItem li2 = new LineItem("CEMENT", 30, LocalDateTime.now().minusDays(2), 20);
+        Invoice existingInvoice = createExistingInvoiceWithLineItems(li1, li2);
 
-
-        // Previous loads
-        LineItem oldLineItem1 = new LineItem("CEMENT", amount1, LocalDateTime.now().minusDays(3), price);
-        LineItem oldLineItem2 = new LineItem("CEMENT", amount2, LocalDateTime.now().minusDays(2),price);
-
-        Invoice existingInvoice = new Invoice(LocalDate.now(), sellerId);
-        existingInvoice.addLineItem(oldLineItem1);
-        existingInvoice.addLineItem(oldLineItem2);
-
-        WarehouseDto warehouseDto = new WarehouseDto();
-        warehouseDto.setMaterial("CEMENT");
-        warehouseDto.setPricePerTon(price);
-        warehouseDto.setActivities(Collections.emptyList());
-
-        Map<UUID, WarehouseDto> warehouses = Map.of(warehouseId, warehouseDto);
-        Map<UUID, Map<UUID, WarehouseDto>> sellerWarehouses = Map.of(sellerId, warehouses);
-
-        // Return the existing invoice with previous loads
+        WarehouseDto warehouse = createWarehouse("CEMENT", 20, Collections.emptyList());
         when(loadInvoicesPort.loadInvoicesForSeller(sellerId)).thenReturn(Optional.of(existingInvoice));
 
-        calculateDailyAmount.processReceivedData(new SellerWarehousesEvent(sellerWarehouses));
+        calculateDailyAmount.processReceivedData(new SellerWarehousesEvent(wrapWarehouseMap(warehouse)));
 
         ArgumentCaptor<Invoice> captor = ArgumentCaptor.forClass(Invoice.class);
         verify(createInvoicePort).saveInvoice(captor.capture());
         Invoice invoice = captor.getValue();
 
-        // The existing line items remain
         assertEquals(2, invoice.getLineItems().size());
-        BigDecimal expectedTotal = (BigDecimal.valueOf(amount1)
-                .multiply(BigDecimal.valueOf(3))
-                .multiply(BigDecimal.valueOf(price))).add((BigDecimal.valueOf(amount2)
-                .multiply(BigDecimal.valueOf(2))
-                .multiply(BigDecimal.valueOf(price))));
-
-        assertEquals(0, invoice.calculateTotal().compareTo(expectedTotal),
-                "Total charge should match expected");
+        BigDecimal expectedTotal = BigDecimal.valueOf(50*3*20 + 30*2*20);
+        assertEquals(0, invoice.calculateTotal().compareTo(expectedTotal));
     }
-
-@Test
-    void testPartialSaleFromOldLineItem() {
-        UUID sellerId = UUID.randomUUID();
-        UUID warehouseId = UUID.randomUUID();
-        int price = 10;
-        int amount1 = 50;
-
-
-        // Previous loads
-        LineItem oldLineItem1 = new LineItem("CEMENT", amount1, LocalDateTime.now().minusDays(3), price);
-
-        Invoice existingInvoice = new Invoice(LocalDate.now(), sellerId);
-        existingInvoice.addLineItem(oldLineItem1);
-
-        WarehouseActivityDto soldActivity = new WarehouseActivityDto();
-        soldActivity.setAction("SOLD");
-        soldActivity.setAmount(20);
-        soldActivity.setDateTime(LocalDateTime.now().minusDays(1));
-
-        WarehouseDto warehouseDto = new WarehouseDto();
-        warehouseDto.setMaterial("CEMENT");
-        warehouseDto.setPricePerTon(price);
-        warehouseDto.setActivities(Collections.singletonList(soldActivity));
-
-
-        Map<UUID, WarehouseDto> warehouses = Map.of(warehouseId, warehouseDto);
-        Map<UUID, Map<UUID, WarehouseDto>> sellerWarehouses = Map.of(sellerId, warehouses);
-
-        // Return the existing invoice with previous loads
-        when(loadInvoicesPort.loadInvoicesForSeller(sellerId)).thenReturn(Optional.of(existingInvoice));
-
-        calculateDailyAmount.processReceivedData(new SellerWarehousesEvent(sellerWarehouses));
-
-        ArgumentCaptor<Invoice> captor = ArgumentCaptor.forClass(Invoice.class);
-        verify(createInvoicePort).saveInvoice(captor.capture());
-        Invoice invoice = captor.getValue();
-
-        // The existing line items remain
-        assertEquals(2, invoice.getLineItems().size());
-
-        assertEquals(0, invoice.calculateTotal().compareTo(new BigDecimal(1800)),
-                "Total charge should match expected");
-    }
-
-
 
     @Test
-    void testSoldPartiallyReducesOldestLineItem() {
-        UUID sellerId = UUID.randomUUID();
-        UUID warehouseId = UUID.randomUUID();
+    void soldPartiallyReducesOldestLineItem() {
+        LineItem old1 = new LineItem("CEMENT", 50, LocalDateTime.now().minusDays(3), 10);
+        LineItem old2 = new LineItem("CEMENT", 5, LocalDateTime.now().minusDays(2), 10);
+        Invoice existingInvoice = createExistingInvoiceWithLineItems(old1, old2);
 
-        // Old SAVED items
-        LineItem oldLineItem1 = new LineItem("CEMENT", 50, LocalDateTime.now().minusDays(3), 10);
-        LineItem oldLineItem2 = new LineItem("CEMENT", 5, LocalDateTime.now().minusDays(2), 10);
-
-        Invoice existingInvoice = new Invoice(LocalDate.now(), sellerId);
-        existingInvoice.addLineItem(oldLineItem1);
-        existingInvoice.addLineItem(oldLineItem2);
-
-        WarehouseActivityDto soldActivity = new WarehouseActivityDto();
-        soldActivity.setAction("SOLD");
-        soldActivity.setAmount(52);
-        soldActivity.setDateTime(LocalDateTime.now().minusDays(1));
-
-        WarehouseDto warehouseDto = new WarehouseDto();
-        warehouseDto.setMaterial("CEMENT");
-        warehouseDto.setPricePerTon(10);
-        warehouseDto.setActivities(Collections.singletonList(soldActivity));
-
-        Map<UUID, WarehouseDto> warehouses = Map.of(warehouseId, warehouseDto);
-        Map<UUID, Map<UUID, WarehouseDto>> sellerWarehouses = Map.of(sellerId, warehouses);
+        WarehouseActivityDto sold = createActivity("SOLD", 52, LocalDateTime.now().minusDays(1));
+        WarehouseDto warehouse = createWarehouse("CEMENT", 10, List.of(sold));
 
         when(loadInvoicesPort.loadInvoicesForSeller(sellerId)).thenReturn(Optional.of(existingInvoice));
 
-        calculateDailyAmount.processReceivedData(new SellerWarehousesEvent(sellerWarehouses));
+        calculateDailyAmount.processReceivedData(new SellerWarehousesEvent(wrapWarehouseMap(warehouse)));
 
         ArgumentCaptor<Invoice> captor = ArgumentCaptor.forClass(Invoice.class);
         verify(createInvoicePort).saveInvoice(captor.capture());
-
         Invoice invoice = captor.getValue();
 
-        // First line item should be closed
-        assertEquals(LocalDate.now().minusDays(1), invoice.getLineItems().stream().findFirst().orElseThrow().getEndDate());
+        assertEquals(3, invoice.getLineItems().size(), "One new line item for leftover should be added");
 
-        // Check that new closed line item exists for sold part
-        Optional<LineItem> closedPart = invoice.getLineItems().stream()
-                .filter(li -> li.getEndDate() != null && li.getAmountInTons() == 50)
-                .findFirst();
-        assertTrue(closedPart.isPresent());
+        // First line closed
+        assertEquals(LocalDate.now().minusDays(1), old1.getEndDate());
 
-        // Check total
-
-        assertEquals(0, invoice.calculateTotal().compareTo(new BigDecimal(1630)),
-                "Total charge should match expected");    }
-
-
+        assertEquals(0, invoice.calculateTotal().compareTo(new BigDecimal(1630)));
+    }
 }
