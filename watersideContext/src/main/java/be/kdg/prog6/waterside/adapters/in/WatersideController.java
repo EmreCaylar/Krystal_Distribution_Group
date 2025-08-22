@@ -151,34 +151,8 @@ public class WatersideController {
         if (date == null) {
             date = LocalDate.now();
         }
-        List<PurchaseOrderDto> pos = new ArrayList<>();
 
-        List<PurchaseOrder> purchaseOrders = getOrderUseCase.getAllPurchaseOrdersOfDate(date);
-        List<ShippingOrder> shippingOrders = getOrderUseCase.getAllShippingOrdersOfDate(date);
-
-        Map<UUID, ShippingOrder> shippingOrderMap = shippingOrders.stream()
-                .collect(Collectors.toMap(
-                        so -> so.getPurchaseOrder().getId(),
-                        Function.identity()
-                ));
-
-        for (PurchaseOrder po : purchaseOrders) {
-            PurchaseOrderDto dto = new PurchaseOrderDto();
-            dto.setId(po.getId());
-            dto.setBuyerId(po.getBuyer().id());
-            dto.setMaterials(po.getMaterials().stream()
-                    .map(MaterialLineDTO::fromDomain)
-                    .collect(Collectors.toList()));
-            dto.setPickUpDateTime(po.getPickUpDateTime());
-            dto.setSellerId(po.getSellerId());
-
-            ShippingOrder shippingOrder = shippingOrderMap.get(po.getId());
-            if (shippingOrder != null) {
-                dto.setShippingOrderDto(ShippingOrderDtoMapper.toDto(shippingOrder));
-            }
-            pos.add(dto);
-        }
-
+        List<PurchaseOrderDto> pos = getOrderUseCase.getPurchaseOrdersByDate(date);
         return ResponseEntity.ok(pos);
     }
 
