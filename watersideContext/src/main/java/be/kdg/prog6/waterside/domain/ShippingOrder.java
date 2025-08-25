@@ -1,5 +1,6 @@
 package be.kdg.prog6.waterside.domain;
 
+import be.kdg.prog6.waterside.events.LoadingStatus;
 import com.fasterxml.jackson.annotation.JsonCreator;
 
 import java.time.LocalDateTime;
@@ -47,17 +48,14 @@ public class ShippingOrder {
         return inspectorSignature;
     }
 
-    public boolean performInspection(String inspectorSignature){
+    public void performInspection(String inspectorSignature){
         this.inspectionOperation = true;
         this.inspectorSignature = inspectorSignature;
         this.signatureDateTime = LocalDateTime.now();
-        return true;
+        this.bunkeringOperation = true;
+        this.status = ShippingOrderStatus.READY_FOR_LOADING;
     }
 
-    public boolean performBunkering(){
-        this.bunkeringOperation = true;
-        return true;
-    }
     public void setInspectorSignature(String inspectorSignature) {
         this.inspectorSignature = inspectorSignature;
     }
@@ -211,16 +209,31 @@ public class ShippingOrder {
                 purchaseOrder.getPickUpDateTime().getYear() == actualTimeOfArrival.getYear();
     }
 
-    public void boatLoaded(){
-        this.status = ShippingOrderStatus.READY_FOR_DEPARTURE;
-    }
-
-    public void boatFailedToLoad(){
-        this.status = ShippingOrderStatus.ISSUE_DURING_LOADING;
-    }
 
     public void departure(){
         this.actualTimeOfDeparture = LocalDateTime.now();
         this.status = ShippingOrderStatus.DEPARTED;
+    }
+
+    public boolean tryDepart() {
+        if (!canDepart()) {
+            return false;
+        }
+        this.actualTimeOfDeparture = LocalDateTime.now();
+        this.status = ShippingOrderStatus.DEPARTED;
+        return true;
+    }
+
+    private boolean canDepart() {
+        return inspectionOperation && bunkeringOperation;
+    }
+
+    public void wrapUpLoading(LoadingStatus loadingStatus) {
+        if (loadingStatus == LoadingStatus.SUCCESS) {
+            this.status = ShippingOrderStatus.READY_FOR_DEPARTURE;
+            this.expectedTimeOfDeparture = LocalDateTime.now().plusHours(2);
+        } else {
+            this.status = ShippingOrderStatus.ISSUE_DURING_LOADING;
+        }
     }
 }

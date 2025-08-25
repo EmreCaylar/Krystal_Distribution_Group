@@ -39,6 +39,6 @@ public class LoadingStatusListener implements EventHandler<LoadingCompletedEvent
     @Override
     public void handle(Event eventBody) {
         log.info("Handling loading event completed");
-        wrapUpLoadingShipUseCase.WrapUpShip((LoadingCompletedEvent) eventBody);
+        wrapUpLoadingShipUseCase.wrapUpShip((LoadingCompletedEvent) eventBody);
     }
 }

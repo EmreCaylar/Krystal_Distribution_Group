@@ -95,7 +95,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
     public void processWarehouseEvent(WarehouseStorageEvent command) {
         DeliveryAppointment appointment = appointmentPort.getAppointmentById(command.getAppointmentId());
         if (!command.isHasSpace()){
-            appointment.setRejected();
+            appointment.reject();
             updateAppointmentPort.updateAppointment(appointment);
         }
         log.debug("Appointment has space, proceeding with confirmation.");
@@ -103,8 +103,7 @@ public class MakeAppointmentImpl implements MakeAppointmentUseCase, MaterialUseC
 
         // Check if the maximum number of appointments has been reached
         if (amountOfAppointments(roundedTime)){
-            appointment.setConfirmed();
-            appointment.setDesignatedWarehouse(command.getWarehouseId());
+            appointment.confirm(command.getWarehouseId());
             updateAppointmentPort.updateAppointment(appointment);
         } else {
             log.debug("Maximum number of appointments reached for time: {}", roundedTime);

@@ -80,7 +80,7 @@ public class Truck {
                 '}';
     }
 
-    public void setCompleted() {
+    public void Complete() {
         this.isCompleted = true;
     }
 }

@@ -22,10 +22,7 @@ public class OperationsImpl implements OperationsUseCase{
     public boolean startBunkeringAndInspection(OperationRequestCommand command) {
         ShippingOrder shippingOrder = shippingOrderLoadPort.loadShippingOrderById(command.shippingOrderId());
 
-        shippingOrder.setStatus(ShippingOrderStatus.BUNKERING_AND_INSPECTION);
-        if (shippingOrder.performInspection(command.inspectorSignature()) && shippingOrder.performBunkering()){
-            shippingOrder.setStatus(ShippingOrderStatus.READY_FOR_LOADING);
-        }
+        shippingOrder.performInspection(command.inspectorSignature());
         shippingOrderSavePort.saveShippingOrder(shippingOrder);
         return shippingOrder.isReadyToLoad();
     }

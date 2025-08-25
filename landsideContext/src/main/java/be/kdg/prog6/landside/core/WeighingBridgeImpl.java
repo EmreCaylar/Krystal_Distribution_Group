@@ -9,7 +9,6 @@ import org.slf4j.Logger;
 import org.slf4j.LoggerFactory;
 import org.springframework.stereotype.Service;
 
-import java.time.LocalDateTime;
 import java.util.UUID;
 
 @Service
@@ -35,7 +34,7 @@ public class WeighingBridgeImpl implements WeighingBridgeUseCase {
     public boolean weightIn(String licensePlate, float weight) {
         Truck truck = truckPort.findByLicensePlateAndInProgress(licensePlate);
         DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
-        appointment.setWeight(weight);
+        appointment.weighIn(weight);
         updateAppointmentPort.updateAppointment(appointment);
         if (appointment.weightChecksOnIn()){
             log.info("Weight is correct according to appointment. Truck is ready for loading. Truck: {}, Weight: {}", licensePlate, weight);
@@ -49,16 +48,15 @@ public class WeighingBridgeImpl implements WeighingBridgeUseCase {
     @Override
     public boolean weighOut(UUID pdt, String licensePlate, float weight) {
         PayloadDeliveryTicket payloadDeliveryTicket = loadPDTPort.loadPDT(pdt);
-        payloadDeliveryTicket.setAmount(weight);
+        payloadDeliveryTicket.recordWeight(weight);
         updatePDTPort.updatePDT(payloadDeliveryTicket);
+
         Truck truck = truckPort.findByLicensePlateAndInProgress(licensePlate);
-        truck.setCompleted();
+        truck.Complete();
+
         DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
-        appointment.setTruckWeightOnDeparture(weight);
-        appointment.setCompleted(true);
-        appointment.setOnSite(false);
-        appointment.setDepartureTime(LocalDateTime.now());
-        appointment.setNetWeightDelivered(appointment.getTruckWeightOnArrival() - weight);
+        appointment.weightOut(weight);
+
         updateAppointmentPort.updateAppointment(appointment);
         saveLoadedTruck.saveTruck(truck);
         return appointment.weightChecksOnOut();

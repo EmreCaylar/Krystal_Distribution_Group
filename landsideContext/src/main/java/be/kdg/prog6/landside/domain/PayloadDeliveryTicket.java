@@ -63,6 +63,12 @@ public class PayloadDeliveryTicket {
     public UUID getWarehouseId() {
         return warehouseId;
     }
+    public void recordWeight(float weight) {
+        if (weight <= 0) {
+            throw new IllegalArgumentException("Weight must be positive.");
+        }
+        this.amount = weight;
+    }
 
     public void setWarehouseId(UUID warehouseId) {
         this.warehouseId = warehouseId;

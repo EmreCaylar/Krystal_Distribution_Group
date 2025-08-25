@@ -36,8 +36,10 @@ public class ConveyorFunctionImpl implements ConveyorUseCase {
         DeliveryAppointment appointment = appointmentPort.getAppointment(truck);
         PayloadDeliveryTicket pdt = new PayloadDeliveryTicket(UUID.randomUUID(), appointment.getMaterialToBeDelivered(), LocalDateTime.now(), appointment.getDesignatedWarehouse());
         conveyorPort.savePDT(pdt);
-        appointment.setPayloadDeliveryTicket(pdt);
+
+        appointment.addPdt(pdt);
         updateAppointmentPort.updateAppointment(appointment);
+
         DeliveryEvent delivery = new DeliveryEvent(UUID.randomUUID(), appointment.getAmountToBeDelivered(), appointment.getDesignatedWarehouse(), LocalDateTime.now());
         try {
             deliveryEvent.publishDelivery(delivery);

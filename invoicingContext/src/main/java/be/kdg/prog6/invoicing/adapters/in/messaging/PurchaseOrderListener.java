@@ -41,7 +41,7 @@ public class PurchaseOrderListener implements EventHandler<PurchaseOrderInvoiceC
 
     @Override
     public void handle(Event eventBody) {
-        log.error("Event body recieved: {}", eventBody);
+        log.info("Event body recieved: {}", eventBody);
         calculatePOCharge.addNewPo((PurchaseOrderInvoiceCommand) eventBody);
     }
 }

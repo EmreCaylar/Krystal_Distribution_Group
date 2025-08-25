@@ -57,7 +57,7 @@ public class StubbingWeighingBridgeImplTest {
         boolean result = weighingBridge.weightIn(licensePlate, weight);
 
         assertTrue(result);
-        verify(mockAppointment).setWeight(weight);
+        verify(mockAppointment).weighIn(weight);
         verify(updateAppointmentPort).updateAppointment(mockAppointment);
     }
 
@@ -75,7 +75,7 @@ public class StubbingWeighingBridgeImplTest {
         boolean result = weighingBridge.weightIn(licensePlate, weight);
 
         assertFalse(result);
-        verify(mockAppointment).setWeight(weight);
+        verify(mockAppointment).weighIn(weight);
         verify(updateAppointmentPort).updateAppointment(mockAppointment);
     }
 
@@ -97,11 +97,7 @@ public class StubbingWeighingBridgeImplTest {
         boolean result = weighingBridge.weighOut(pdt.getPDTId(), licensePlate, weight);
 
         assertTrue(result);
-        verify(mockAppointment).setTruckWeightOnDeparture(weight);
-        verify(mockAppointment).setCompleted(true);
-        verify(mockAppointment).setOnSite(false);
-        verify(mockAppointment).setDepartureTime(any(LocalDateTime.class));
-        verify(mockAppointment).setNetWeightDelivered(300f);
+        verify(mockAppointment).weightOut(weight);
         verify(updateAppointmentPort).updateAppointment(mockAppointment);
     }
 

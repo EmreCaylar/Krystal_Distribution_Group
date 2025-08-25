@@ -259,4 +259,37 @@ public class DeliveryAppointment {
     public boolean weightChecksOnOut(){
         return amountToBeDelivered == netWeightDelivered && truckWeightOnArrival - truckWeightOnDeparture == netWeightDelivered;
     }
+
+    public void weightOut(float weight){
+        this.truckWeightOnDeparture = weight;
+        this.completed = true;
+        this.isOnSite = false;
+        this.departureTime = LocalDateTime.now();
+        this.netWeightDelivered = this.getTruckWeightOnArrival() - weight;
+    }
+
+    public void weighIn(float weight){
+        this.truckWeightOnArrival = weight;
+    }
+
+    public void addPdt(PayloadDeliveryTicket pdt){
+        this.payloadDeliveryTicket = pdt;
+    }
+
+    public void reject() {
+        if (appointmentStatus == AppointmentStatus.CONFIRMED) {
+            throw new IllegalStateException("Cannot reject a confirmed appointment.");
+        }
+        this.appointmentStatus = AppointmentStatus.REJECTED;
+    }
+
+    public void confirm(UUID warehouseId) {
+        if (appointmentStatus != AppointmentStatus.PENDING) {
+            throw new IllegalStateException("Only pending appointments can be confirmed.");
+        }
+        this.appointmentStatus = AppointmentStatus.CONFIRMED;
+        this.designatedWarehouse = warehouseId;
+    }
+
+
 }

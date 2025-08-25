@@ -1,4 +1,4 @@
-package be.kdg.prog6.common.events;
+package be.kdg.prog6.warehousing.events.events;
 
 import java.util.UUID;
 
@@ -46,3 +46,4 @@ public class WarehouseEvent {
                 '}';
     }
 }
+

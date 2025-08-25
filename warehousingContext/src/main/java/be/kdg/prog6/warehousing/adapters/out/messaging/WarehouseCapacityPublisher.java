@@ -3,7 +3,7 @@ package be.kdg.prog6.warehousing.adapters.out.messaging;
 import be.kdg.prog6.common.events.EventCatalog;
 import be.kdg.prog6.common.events.EventHeader;
 import be.kdg.prog6.common.events.EventMessage;
-import be.kdg.prog6.common.events.WarehouseEvent;
+import be.kdg.prog6.warehousing.events.events.WarehouseEvent;
 import be.kdg.prog6.warehousing.ports.out.PublishWarehousePort;
 import com.fasterxml.jackson.databind.ObjectMapper;
 import org.slf4j.Logger;

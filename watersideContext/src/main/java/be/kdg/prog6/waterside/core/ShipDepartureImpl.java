@@ -24,14 +24,12 @@ public class ShipDepartureImpl implements ShipDepartureUseCase {
     @Override
     public boolean isAllowedToDepart(UUID shippingOrderId) {
         ShippingOrder shippingOrder = shippingOrderLoadPort.loadShippingOrderById(shippingOrderId);
-        if (shippingOrder.isAllowedToDeport()){
-            shippingOrder.departure();
+        boolean departed = shippingOrder.tryDepart();
+        if (departed) {
             shippingOrderSavePort.saveShippingOrder(shippingOrder);
-            return true;
         } else {
-            log.warn("Ship is not allowed to leave: {}. shipping order: {}",
-                    shippingOrderId, shippingOrder);
-            return false;
+            log.warn("Ship is not allowed to leave: {}. shipping order: {}", shippingOrderId, shippingOrder);
         }
+        return departed;
     }
 }
