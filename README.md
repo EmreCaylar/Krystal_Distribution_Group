@@ -1,7 +1,5 @@
 # Krystal Distribution Group - Backend
 
-Short readme on how to run the application
-
 ## Landside Domain
 
 The **Landside** module manages deliveries arriving at a facility, focusing on **delivery appointments**, **trucks**, and tracking the materials delivered. It follows **hexagonal architecture principles**, keeping domain logic independent from infrastructure concerns.
